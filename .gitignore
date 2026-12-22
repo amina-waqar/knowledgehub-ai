@@ -9,6 +9,7 @@ __pycache__/
 # Uploaded files
 uploads/
 uploaded_files/
+manual_check_uploads/
 
 # Editor settings
 .vscode/

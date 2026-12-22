@@ -1,3 +1,5 @@
+import { capitalise, severityTone } from '../format'
+
 type IncidentCardProps = {
   title: string
   description: string | null
@@ -6,14 +8,21 @@ type IncidentCardProps = {
   onSelect: () => void
 }
 
-function IncidentCard({ title, description, severity, status, onSelect, }: IncidentCardProps) {
+// A real button, so the whole row works from the keyboard too.
+function IncidentCard({ title, description, severity, status, onSelect }: IncidentCardProps) {
   return (
-    <div className="incident-card" onClick={onSelect}>
-      <h3>{title}</h3>
-      {description && <p>{description}</p>}
-      {severity && <p>Severity: {severity}</p>}
-      <p>Status: {status}</p>
-    </div>
+    <button type="button" className="incident-row" onClick={onSelect}>
+      <span className="incident-row-title">{title}</span>
+      {description && <span className="incident-row-description">{description}</span>}
+      <span className="incident-row-badges">
+        {severity && (
+          <span className={`badge ${severityTone(severity)}`}>
+            Severity: {capitalise(severity)}
+          </span>
+        )}
+        <span className="badge">Status: {capitalise(status)}</span>
+      </span>
+    </button>
   )
 }
 

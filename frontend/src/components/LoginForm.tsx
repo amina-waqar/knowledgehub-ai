@@ -122,7 +122,7 @@ function LoginForm({
             </div>
 
             {error && (
-              <p className="login-error">
+              <p className="login-error" role="alert">
                 {error}
               </p>
             )}

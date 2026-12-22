@@ -82,9 +82,44 @@ class Settings:
     LLM_MAX_TOKENS: int = _get_int("LLM_MAX_TOKENS", 800)
     #temp = 0.2, Node: change it if needed after testing
     LLM_TEMPERATURE: float = _get_float("LLM_TEMPERATURE", 0.2)
+    # Context window requested from Ollama. A full prompt (rag.py) plus the answer must fit.
+    OLLAMA_NUM_CTX: int = _get_int("OLLAMA_NUM_CTX", 8192)
+    # How long GET /health/llm reuses its last answer.
+    LLM_HEALTH_CACHE_SECONDS: float = _get_float("LLM_HEALTH_CACHE_SECONDS", 30.0)
  
     
     CORS_ORIGINS: str = os.environ.get("CORS_ORIGINS", "")
+
+    # Uploads. Anything over a request limit is refused before the body is parsed.
+    # Where runbook files are kept. A relative path is taken from the working
+    # directory. Use one directory per database: recover_uploads.py can delete
+    # files that its database does not know about.
+    UPLOAD_DIR: str = os.environ.get("UPLOAD_DIR", "").strip() or "uploaded_files"
+    MAX_UPLOAD_REQUEST_MB: float = _get_float("MAX_UPLOAD_REQUEST_MB", 25)  # POST /admin/upload
+    MAX_REQUEST_KB: float = _get_float("MAX_REQUEST_KB", 1024)  # every other route
+    MAX_LOG_UPLOAD_MB: float = _get_float("MAX_LOG_UPLOAD_MB", 20)
+    MAX_LOG_LINES: int = _get_int("MAX_LOG_LINES", 200_000)
+    MAX_DOCUMENTS_PER_WORKSPACE: int = _get_int("MAX_DOCUMENTS_PER_WORKSPACE", 100)
+    MAX_LOG_ENTRIES_PER_WORKSPACE: int = _get_int("MAX_LOG_ENTRIES_PER_WORKSPACE", 1_000_000)
+    # Set to true on a public deployment to keep uploads for global admins only.
+    UPLOADS_REQUIRE_GLOBAL_ADMIN: bool = _get_bool("UPLOADS_REQUIRE_GLOBAL_ADMIN", False)
+    # Uploads parsed at once, and how many may wait for a turn before getting a 503.
+    MAX_CONCURRENT_INGESTIONS: int = _get_int("MAX_CONCURRENT_INGESTIONS", 2)
+    MAX_QUEUED_INGESTIONS: int = _get_int("MAX_QUEUED_INGESTIONS", 8)
+    INGEST_QUEUE_TIMEOUT_SECONDS: float = _get_float("INGEST_QUEUE_TIMEOUT_SECONDS", 30.0)
+    INGEST_LOCK_TIMEOUT_SECONDS: float = _get_float("INGEST_LOCK_TIMEOUT_SECONDS", 15.0)
+    INGEST_BATCH_SIZE: int = _get_int("INGEST_BATCH_SIZE", 1000)
+    # Upload requests admitted at once, counted from the moment the headers arrive until
+    # the work has finished (reading the body, queueing and parsing). Per process.
+    MAX_INFLIGHT_UPLOADS: int = _get_int("MAX_INFLIGHT_UPLOADS", 10)
+    # A client that sends no body bytes for this long, or takes this long overall, is cut off.
+    UPLOAD_BODY_IDLE_TIMEOUT_SECONDS: float = _get_float("UPLOAD_BODY_IDLE_TIMEOUT_SECONDS", 30.0)
+    UPLOAD_BODY_TOTAL_TIMEOUT_SECONDS: float = _get_float("UPLOAD_BODY_TOTAL_TIMEOUT_SECONDS", 120.0)
+    # A document still "processing" after this long is treated as abandoned (the process
+    # died) and no longer counts toward the document quota. See recover_uploads.py.
+    STALE_PROCESSING_MINUTES: float = _get_float("STALE_PROCESSING_MINUTES", 60.0)
+    # How long SQLite waits for another writer before the request gets a 503.
+    SQLITE_BUSY_TIMEOUT_SECONDS: float = _get_float("SQLITE_BUSY_TIMEOUT_SECONDS", 30.0)
  
     @property
     def is_postgres(self) -> bool:

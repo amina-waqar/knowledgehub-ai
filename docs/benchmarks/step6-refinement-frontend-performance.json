@@ -1,0 +1,39 @@
+{
+  "entries": 50000,
+  "repeats": 10,
+  "initial_load": {
+    "median_ms": 127,
+    "max_ms": 176,
+    "requests": 3
+  },
+  "open_documents": {
+    "ms": 153,
+    "inPageMs": 145.80000001192093,
+    "requests": 1
+  },
+  "open_explorer": {
+    "ms": 338,
+    "inPageMs": 211.59999999403954,
+    "requests": 2
+  },
+  "entries_api_median_ms": 58,
+  "severity_filter": {
+    "median_ms": 169,
+    "max_ms": 236,
+    "in_page_median_ms": 153,
+    "requests": 1
+  },
+  "typed_search": {
+    "median_ms": 1020,
+    "max_ms": 1060,
+    "in_page_median_ms": 945,
+    "requests": 1
+  },
+  "next_page": {
+    "median_ms": 115,
+    "max_ms": 168,
+    "in_page_median_ms": 103,
+    "requests": 1
+  },
+  "entries_response_bytes": 10481
+}

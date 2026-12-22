@@ -5,6 +5,27 @@ export type Citation = {
   chunk_id: number
   chunk_order: number
   similarity: number
+  truncated?: boolean
+  withheld?: boolean
+}
+
+export type LogPattern = {
+  reference: string
+  message: string
+  level: string
+  occurrence_count: number
+  document_id: number
+  document_title: string
+  latest_timestamp: string | null
+  line_number: number | null
+  truncated?: boolean
+  withheld?: boolean
+}
+
+export type SafetyReport = {
+  status: 'passed' | 'warning' | 'command_removed' | 'blocked'
+  destructive_commands: { origin: string; source_number: number | null }[]
+  withheld_evidence: string[]
 }
 
 export type InvestigationResponse = {
@@ -12,6 +33,7 @@ export type InvestigationResponse = {
   question_log_id: number
   question: string
   answer: string
+  safety?: SafetyReport
   citations: Citation[]
   grounded: boolean
 
@@ -29,6 +51,6 @@ export type InvestigationResponse = {
     historical_log_patterns_used: number
   }
 
-  historical_log_patterns: unknown[]
+  historical_log_patterns: LogPattern[]
   message: string
 }

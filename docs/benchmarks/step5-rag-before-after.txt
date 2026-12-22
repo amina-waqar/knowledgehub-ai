@@ -1,0 +1,56 @@
+# Stage 3 Step 5 RAG benchmarks (2026-12-15), raw output
+# python scripts/benchmark_rag.py [--provider ollama --repeat 3] [--postgres-url <empty db>] [--app-dir <old code>]
+
+=== BEFORE sqlite (mock, then ollama)
+sqlite | provider mock (no model: fixed 50 ms sleep) | Python 3.11.8 | 8 logical CPUs
+seed 4321 | 50,000 entries per workspace + 5,000 old ones in the measured one | 100 runbook chunks per workspace | 15 requests per case | medians in ms
+| Case | chunks | logs | context | llm | total | SQL | prompt chars | est. tokens (chars/4) | output tokens | response KB | log retrieval peak MB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| typical | 67.4 | 862.4 | 0.4 | 60 | 1075 | 7 | 5,682 | 1,420 | - | 2.2 | 20.7 |
+| common words | 81.2 | 823.6 | 0.4 | 59 | 1019 | 7 | 1,564 | 391 | - | 1.7 | 20.7 |
+| no evidence | 67.5 | 763.8 | 0.4 | 56 | 937 | 7 | 760 | 190 | - | 0.6 | 20.7 |
+| oversized | 57.3 | 800.8 | 0.4 | 59 | 974 | 7 | 126,891 | 31,723 | - | 26.4 | 20.9 |
+sqlite | provider ollama (llama3.2:3b) | Python 3.11.8 | 8 logical CPUs
+seed 4321 | 50,000 entries per workspace + 5,000 old ones in the measured one | 100 runbook chunks per workspace | 3 requests per case | medians in ms
+| Case | chunks | logs | context | llm | total | SQL | prompt chars | input tokens | output tokens | response KB | log retrieval peak MB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| typical | 108.0 | 895.1 | 0.5 | 33395 | 34448 | 7 | 5,705 | 1,150 | 168 | 4.6 | 20.7 |
+| common words | 66.3 | 806.6 | 0.5 | 22725 | 23654 | 7 | 1,576 | 427 | 250 | 2.9 | 20.7 |
+| no evidence | 68.2 | 890.6 | 0.4 | 15613 | 16627 | 7 | 1,529 | 428 | 142 | 2.1 | 20.7 |
+| oversized | 64.7 | 824.7 | 0.4 | 25880 | 26705 | 7 | 101,541 | 2,050 | 185 | 2.5 | 20.9 |
+=== AFTER sqlite mock
+sqlite | provider mock (no model: fixed 50 ms sleep) | Python 3.11.8 | 8 logical CPUs
+seed 4321 | 50,000 entries per workspace + 5,000 old ones in the measured one | 100 runbook chunks per workspace | 15 requests per case | medians in ms
+| Case | chunks | logs | context | llm | total | SQL | prompt chars | est. tokens (chars/4) | output tokens | response KB | log retrieval peak MB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| typical | 80.3 | 432.4 | 2.1 | 58 | 662 | 9 | 6,431 | 1,608 | - | 2.9 | 0.5 |
+| common words | 86.1 | 367.5 | 1.0 | 57 | 594 | 9 | 2,086 | 522 | - | 2.3 | 0.5 |
+| no evidence | 84.0 | 210.6 | 0.8 | 53 | 443 | 9 | 1,119 | 280 | - | 0.6 | 0.0 |
+| oversized | 88.0 | 300.7 | 36.6 | 57 | 567 | 9 | 5,672 | 1,418 | - | 4.4 | 1.2 |
+=== AFTER sqlite ollama
+sqlite | provider ollama (llama3.2:3b) | Python 3.11.8 | 8 logical CPUs
+seed 4321 | 50,000 entries per workspace + 5,000 old ones in the measured one | 100 runbook chunks per workspace | 3 requests per case | medians in ms
+| Case | chunks | logs | context | llm | total | SQL | prompt chars | input tokens | output tokens | response KB | log retrieval peak MB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| typical | 90.4 | 610.2 | 2.6 | 61205 | 61933 | 9 | 6,454 | 1,378 | 534 | 6.7 | 0.5 |
+| common words | 64.3 | 361.6 | 1.0 | 25051 | 25601 | 9 | 2,098 | 594 | 267 | 3.5 | 0.5 |
+| no evidence | 62.2 | 311.2 | 0.9 | 19780 | 20227 | 9 | 2,035 | 588 | 196 | 3.1 | 0.0 |
+| oversized | 63.7 | 390.0 | 30.9 | 41196 | 41565 | 9 | 3,536 | 884 | 434 | 4.2 | 1.2 |
+=== BEFORE postgres mock
+postgresql | provider mock (no model: fixed 50 ms sleep) | Python 3.11.8 | 8 logical CPUs
+seed 4321 | 50,000 entries per workspace + 5,000 old ones in the measured one | 100 runbook chunks per workspace | 15 requests per case | medians in ms
+| Case | chunks | logs | context | llm | total | SQL | prompt chars | est. tokens (chars/4) | output tokens | response KB | log retrieval peak MB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| typical | 101.5 | 760.9 | 0.5 | 55 | 1000 | 7 | 5,712 | 1,428 | - | 2.3 | 20.8 |
+| common words | 60.7 | 762.7 | 0.5 | 54 | 976 | 7 | 1,603 | 401 | - | 1.7 | 21.0 |
+| no evidence | 60.3 | 630.2 | 0.5 | 53 | 803 | 7 | 760 | 190 | - | 0.6 | 18.8 |
+| oversized | 84.6 | 655.9 | 0.6 | 57 | 887 | 7 | 126,890 | 31,722 | - | 26.4 | 19.0 |
+=== AFTER postgres mock
+postgresql | provider mock (no model: fixed 50 ms sleep) | Python 3.11.8 | 8 logical CPUs
+seed 4321 | 50,000 entries per workspace + 5,000 old ones in the measured one | 100 runbook chunks per workspace | 15 requests per case | medians in ms
+| Case | chunks | logs | context | llm | total | SQL | prompt chars | est. tokens (chars/4) | output tokens | response KB | log retrieval peak MB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| typical | 57.3 | 608.9 | 5.0 | 63 | 822 | 8 | 6,431 | 1,608 | - | 2.9 | 0.5 |
+| common words | 58.7 | 527.4 | 3.9 | 59 | 743 | 8 | 2,086 | 522 | - | 2.3 | 0.5 |
+| no evidence | 98.8 | 601.6 | 3.2 | 61 | 835 | 8 | 1,119 | 280 | - | 0.6 | 0.0 |
+| oversized | 61.5 | 412.1 | 39.1 | 60 | 676 | 8 | 5,672 | 1,418 | - | 4.4 | 1.2 |

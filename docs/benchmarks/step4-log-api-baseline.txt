@@ -1,0 +1,51 @@
+# Stage 3 Step 4 log API baseline (2026-12-15), raw output
+# Command: python scripts/benchmark_logs_api.py [--postgres-url <empty database>]
+
+---- SQLITE
+
+sqlite 3.43.1 | Python 3.11.8 | Windows 10 | 8 logical CPUs
+seed 1234 | measured log 100,000 entries | 305,000 rows in log_entries | 30 requests per scenario
+ingest of the measured log: 30.4 s
+
+| Scenario | p50 ms | p95 ms | max ms | SQL statements | Response KB |
+|---|---:|---:|---:|---:|---:|
+| entries: first page (50) | 17.7 | 26.5 | 29.1 | 4 | 11.7 |
+| entries: middle page | 49.8 | 126.4 | 184.6 | 4 | 11.7 |
+| entries: last page | 77.5 | 93.3 | 96.2 | 4 | 12.0 |
+| entries: 200 with raw | 45.4 | 53.3 | 158.5 | 4 | 74.7 |
+| entries: first page + total | 88.0 | 135.3 | 178.3 | 5 | 11.7 |
+| entries: level=ERROR | 21.5 | 25.9 | 26.4 | 4 | 11.8 |
+| entries: level=FATAL + total | 96.5 | 145.9 | 149.3 | 5 | 12.0 |
+| entries: service | 18.4 | 23.6 | 24.8 | 4 | 11.7 |
+| entries: 1 hour in the middle | 52.1 | 63.6 | 69.5 | 4 | 11.7 |
+| entries: q, common text | 17.8 | 21.2 | 33.0 | 4 | 12.0 |
+| entries: q, no match (worst case) | 130.3 | 166.5 | 173.1 | 4 | 0.1 |
+| entries: q on legacy log (5,000), no match | 136.3 | 170.1 | 223.2 | 4 | 0.1 |
+| summary | 457.0 | 531.7 | 541.2 | 6 | 1.2 |
+| document list | 12.9 | 17.9 | 18.6 | 4 | 1.1 |
+
+delete a log of 25,000 entries (4 runs): median 684 ms, max 848 ms
+---- POSTGRES
+
+postgresql 16.15 (Debian 16.15-1.pgdg12+2) | Python 3.11.8 | Windows 10 | 8 logical CPUs
+seed 1234 | measured log 100,000 entries | 305,000 rows in log_entries | 30 requests per scenario
+ingest of the measured log: 34.4 s
+
+| Scenario | p50 ms | p95 ms | max ms | SQL statements | Response KB |
+|---|---:|---:|---:|---:|---:|
+| entries: first page (50) | 37.8 | 44.6 | 44.7 | 4 | 11.7 |
+| entries: middle page | 30.7 | 37.5 | 50.3 | 4 | 11.7 |
+| entries: last page | 58.6 | 76.1 | 90.2 | 4 | 12.0 |
+| entries: 200 with raw | 70.4 | 83.7 | 86.9 | 4 | 74.7 |
+| entries: first page + total | 60.3 | 69.9 | 87.5 | 5 | 11.7 |
+| entries: level=ERROR | 37.3 | 46.6 | 66.2 | 4 | 11.8 |
+| entries: level=FATAL + total | 42.6 | 52.3 | 134.9 | 5 | 12.0 |
+| entries: service | 36.0 | 40.2 | 40.5 | 4 | 11.7 |
+| entries: 1 hour in the middle | 44.3 | 69.1 | 113.5 | 4 | 11.7 |
+| entries: q, common text | 39.6 | 57.4 | 64.8 | 4 | 12.0 |
+| entries: q, no match (worst case) | 53.2 | 97.9 | 103.4 | 4 | 0.1 |
+| entries: q on legacy log (5,000), no match | 113.0 | 125.3 | 128.5 | 4 | 0.1 |
+| summary | 73.7 | 91.3 | 174.1 | 6 | 1.2 |
+| document list | 12.6 | 17.1 | 18.8 | 4 | 1.2 |
+
+delete a log of 25,000 entries (4 runs): median 30 ms, max 37 ms

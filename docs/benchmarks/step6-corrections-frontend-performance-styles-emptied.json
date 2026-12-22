@@ -1,0 +1,522 @@
+{
+  "conditions": {
+    "entries": 50000,
+    "warm_samples": 30,
+    "cold_loads": 10,
+    "api_samples": 50,
+    "styles": "emptied",
+    "machine": "Intel(R) Core(TM) Ultra 9 288V x8",
+    "node": "v24.13.1",
+    "browser": "156.0.8078.4",
+    "calibration_ms": {
+      "start": 14.8,
+      "after_loads": 13.8,
+      "after_actions": 18.9,
+      "end": 14.1
+    },
+    "readings": "visible = input event to text in the document; painted = to the second frame after that; polled = Playwright wait, which checks at 0, 100, 250 and 500 ms (the method the first baseline used)."
+  },
+  "page_load": {
+    "cold": {
+      "visible_ms": {
+        "n": 10,
+        "median": 68.6,
+        "p95": 152.5,
+        "min": 62.9,
+        "max": 152.5
+      },
+      "painted_ms": {
+        "n": 10,
+        "median": 92.3,
+        "p95": 158.3,
+        "min": 83.8,
+        "max": 158.3
+      },
+      "first_contentful_paint_ms": {
+        "n": 10,
+        "median": 56,
+        "p95": 108,
+        "min": 56,
+        "max": 108
+      },
+      "document_received_ms": {
+        "n": 10,
+        "median": 4.3,
+        "p95": 46.7,
+        "min": 4.1,
+        "max": 46.7
+      }
+    },
+    "warm": {
+      "visible_ms": {
+        "n": 30,
+        "median": 107.5,
+        "p95": 127.8,
+        "min": 71,
+        "max": 150.4
+      },
+      "painted_ms": {
+        "n": 30,
+        "median": 124.8,
+        "p95": 153.5,
+        "min": 96.2,
+        "max": 180.1
+      },
+      "polled_ms": {
+        "n": 30,
+        "median": 133,
+        "p95": 163,
+        "min": 89,
+        "max": 191
+      },
+      "polled_samples_ms": [
+        90,
+        124,
+        89,
+        104,
+        135,
+        135,
+        133,
+        133,
+        163,
+        150,
+        109,
+        144,
+        106,
+        114,
+        191,
+        92,
+        123,
+        134,
+        147,
+        132,
+        112,
+        141,
+        136,
+        123,
+        146,
+        139,
+        126,
+        134,
+        144,
+        121
+      ],
+      "first_contentful_paint_ms": {
+        "n": 30,
+        "median": 72,
+        "p95": 96,
+        "min": 40,
+        "max": 96
+      },
+      "document_received_ms": {
+        "n": 30,
+        "median": 11.2,
+        "p95": 24,
+        "min": 5.3,
+        "max": 37.1
+      },
+      "requests": {
+        "/workspaces": {
+          "sent_at_ms": 54.2,
+          "backend_wait_ms": 9.5,
+          "answered_at_ms": 72.2
+        },
+        "/me": {
+          "sent_at_ms": 54.4,
+          "backend_wait_ms": 9.5,
+          "answered_at_ms": 71.1
+        },
+        "/incidents": {
+          "sent_at_ms": 93.4,
+          "backend_wait_ms": 7.5,
+          "answered_at_ms": 105.4
+        }
+      }
+    }
+  },
+  "first_open_documents": {
+    "visible_ms": 20.6,
+    "requests": 1
+  },
+  "first_open_explorer": {
+    "visible_ms": 66.8,
+    "requests": 1
+  },
+  "open_documents": {
+    "visible_ms": {
+      "n": 30,
+      "median": 16.9,
+      "p95": 20.5,
+      "min": 12.4,
+      "max": 23.9
+    },
+    "painted_ms": {
+      "n": 30,
+      "median": 42.5,
+      "p95": 44.6,
+      "min": 32,
+      "max": 44.7
+    },
+    "polled_ms": {
+      "n": 30,
+      "median": 67,
+      "p95": 97,
+      "min": 45,
+      "max": 100
+    },
+    "requests_per_action": 1,
+    "first_request_sent_ms": {
+      "n": 30,
+      "median": 0.8,
+      "p95": 1.8,
+      "min": 0.6,
+      "max": 1.9
+    },
+    "render_after_last_response_ms": {
+      "n": 30,
+      "median": 4,
+      "p95": 6.5,
+      "min": 1.9,
+      "max": 6.5
+    },
+    "requests": {
+      "/documents": {
+        "sent_at_ms": 0.8,
+        "backend_wait_ms": 8.4,
+        "download_ms": 0.6,
+        "answered_at_ms": 12.7
+      }
+    }
+  },
+  "open_explorer": {
+    "visible_ms": {
+      "n": 30,
+      "median": 50.8,
+      "p95": 61,
+      "min": 26.1,
+      "max": 75.8
+    },
+    "painted_ms": {
+      "n": 30,
+      "median": 75.5,
+      "p95": 78.3,
+      "min": 42.4,
+      "max": 88
+    },
+    "polled_ms": {
+      "n": 30,
+      "median": 104,
+      "p95": 154,
+      "min": 68,
+      "max": 164
+    },
+    "requests_per_action": 1,
+    "first_request_sent_ms": {
+      "n": 30,
+      "median": 1.7,
+      "p95": 3.1,
+      "min": 1.2,
+      "max": 3.2
+    },
+    "render_after_last_response_ms": {
+      "n": 30,
+      "median": 2.7,
+      "p95": 5.1,
+      "min": 1.5,
+      "max": 5.3
+    },
+    "requests": {
+      "/logs/:id/entries": {
+        "sent_at_ms": 1.7,
+        "backend_wait_ms": 39.7,
+        "download_ms": 0.6,
+        "answered_at_ms": 47
+      }
+    }
+  },
+  "severity_filter": {
+    "visible_ms": {
+      "n": 30,
+      "median": 47.4,
+      "p95": 64.5,
+      "min": 29.4,
+      "max": 66.5
+    },
+    "painted_ms": {
+      "n": 30,
+      "median": 74.5,
+      "p95": 91.5,
+      "min": 45.6,
+      "max": 95.2
+    },
+    "polled_ms": {
+      "n": 30,
+      "median": 112,
+      "p95": 144,
+      "min": 57,
+      "max": 163
+    },
+    "requests_per_action": 1,
+    "first_request_sent_ms": {
+      "n": 30,
+      "median": 1.1,
+      "p95": 1.8,
+      "min": 0.7,
+      "max": 1.9
+    },
+    "render_after_last_response_ms": {
+      "n": 30,
+      "median": 8,
+      "p95": 16.3,
+      "min": 2.1,
+      "max": 16.6
+    },
+    "requests": {
+      "/logs/:id/entries": {
+        "sent_at_ms": 1.1,
+        "backend_wait_ms": 35.7,
+        "download_ms": 0.6,
+        "answered_at_ms": 41
+      }
+    }
+  },
+  "typed_search": {
+    "visible_ms": {
+      "n": 30,
+      "median": 872.8,
+      "p95": 906.5,
+      "min": 826.6,
+      "max": 912.9
+    },
+    "painted_ms": {
+      "n": 30,
+      "median": 879.9,
+      "p95": 920.4,
+      "min": 832.7,
+      "max": 928.7
+    },
+    "polled_ms": {
+      "n": 30,
+      "median": 956,
+      "p95": 1006,
+      "min": 897,
+      "max": 1022
+    },
+    "requests_per_action": 1,
+    "first_request_sent_ms": {
+      "n": 30,
+      "median": 786.8,
+      "p95": 808.7,
+      "min": 739.2,
+      "max": 811
+    },
+    "render_after_last_response_ms": {
+      "n": 30,
+      "median": 2.5,
+      "p95": 5.2,
+      "min": 1.6,
+      "max": 5.5
+    },
+    "requests": {
+      "/logs/:id/entries": {
+        "sent_at_ms": 786.8,
+        "backend_wait_ms": 74.7,
+        "download_ms": 0.5,
+        "answered_at_ms": 870.3
+      }
+    }
+  },
+  "next_page": {
+    "visible_ms": {
+      "n": 30,
+      "median": 23.5,
+      "p95": 31,
+      "min": 14.9,
+      "max": 42
+    },
+    "painted_ms": {
+      "n": 30,
+      "median": 41.7,
+      "p95": 57.4,
+      "min": 36.1,
+      "max": 59.7
+    },
+    "polled_ms": {
+      "n": 30,
+      "median": 86,
+      "p95": 108,
+      "min": 57,
+      "max": 137
+    },
+    "requests_per_action": 1,
+    "first_request_sent_ms": {
+      "n": 30,
+      "median": 1.1,
+      "p95": 1.4,
+      "min": 0.5,
+      "max": 2.3
+    },
+    "render_after_last_response_ms": {
+      "n": 30,
+      "median": 5.8,
+      "p95": 10.2,
+      "min": 3,
+      "max": 22.5
+    },
+    "requests": {
+      "/logs/:id/entries": {
+        "sent_at_ms": 1.1,
+        "backend_wait_ms": 12.5,
+        "download_ms": 0.6,
+        "answered_at_ms": 17.5
+      }
+    }
+  },
+  "backend_alone": {
+    "first_pass_before_browser": {
+      "documents": {
+        "n": 50,
+        "median": 4.3,
+        "p95": 5.4,
+        "min": 3.8,
+        "max": 10.3
+      },
+      "summary": {
+        "n": 50,
+        "median": 86,
+        "p95": 101.3,
+        "min": 80.9,
+        "max": 156.7
+      },
+      "first_page": {
+        "n": 50,
+        "median": 15.6,
+        "p95": 20,
+        "min": 14.4,
+        "max": 31.1
+      },
+      "error_filter": {
+        "n": 50,
+        "median": 15.9,
+        "p95": 17.3,
+        "min": 15.1,
+        "max": 19.5
+      },
+      "search": {
+        "n": 50,
+        "median": 43.7,
+        "p95": 47.5,
+        "min": 41.2,
+        "max": 68.8
+      },
+      "second_page": {
+        "n": 50,
+        "median": 6.2,
+        "p95": 7,
+        "min": 5.4,
+        "max": 7.5
+      },
+      "first_page_paced": {
+        "n": 30,
+        "median": 36.5,
+        "p95": 41.1,
+        "min": 27.3,
+        "max": 47.1
+      },
+      "error_filter_paced": {
+        "n": 30,
+        "median": 38.8,
+        "p95": 43.2,
+        "min": 28.5,
+        "max": 57.4
+      },
+      "first_page_while_summary_runs": {
+        "n": 50,
+        "median": 19.1,
+        "p95": 21.3,
+        "min": 17.2,
+        "max": 22.8
+      },
+      "summary_while_first_page_runs": {
+        "n": 50,
+        "median": 90.8,
+        "p95": 104.5,
+        "min": 84.6,
+        "max": 139.3
+      }
+    },
+    "second_pass_after_browser": {
+      "documents": {
+        "n": 50,
+        "median": 4.4,
+        "p95": 5.1,
+        "min": 3.8,
+        "max": 5.5
+      },
+      "summary": {
+        "n": 50,
+        "median": 86.8,
+        "p95": 91.7,
+        "min": 80.6,
+        "max": 151.2
+      },
+      "first_page": {
+        "n": 50,
+        "median": 15.5,
+        "p95": 17.8,
+        "min": 14.5,
+        "max": 18.1
+      },
+      "error_filter": {
+        "n": 50,
+        "median": 16.6,
+        "p95": 18.4,
+        "min": 15.2,
+        "max": 24.4
+      },
+      "search": {
+        "n": 50,
+        "median": 43.9,
+        "p95": 45.9,
+        "min": 41.7,
+        "max": 47.9
+      },
+      "second_page": {
+        "n": 50,
+        "median": 6.5,
+        "p95": 7.6,
+        "min": 5.5,
+        "max": 18
+      },
+      "first_page_paced": {
+        "n": 30,
+        "median": 37.9,
+        "p95": 42.7,
+        "min": 19.2,
+        "max": 47
+      },
+      "error_filter_paced": {
+        "n": 30,
+        "median": 38.7,
+        "p95": 46.4,
+        "min": 23.3,
+        "max": 46.9
+      },
+      "first_page_while_summary_runs": {
+        "n": 50,
+        "median": 18.9,
+        "p95": 21.8,
+        "min": 17.5,
+        "max": 36.4
+      },
+      "summary_while_first_page_runs": {
+        "n": 50,
+        "median": 89.4,
+        "p95": 138.5,
+        "min": 83.8,
+        "max": 278.4
+      }
+    }
+  },
+  "entries_response_bytes": 10481
+}
