@@ -1,0 +1,490 @@
+{
+ "environment": {
+  "date": "2026-12-15",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.8",
+  "logical_cpus": 8,
+  "ollama": "0.40.22",
+  "model": {
+   "name": "llama3.2:3b",
+   "model": "llama3.2:3b",
+   "modified_at": "2026-07-31T15:25:56.789669-07:00",
+   "size": 2019393189,
+   "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+   "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "llama",
+    "families": [
+     "llama"
+    ],
+    "parameter_size": "3.2B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 131072,
+    "embedding_length": 3072,
+    "runner": "ggml"
+   },
+   "capabilities": [
+    "completion",
+    "tools"
+   ]
+  },
+  "loaded_bytes": 3131981167,
+  "loaded_bytes_on_gpu": 0
+ },
+ "settings": {
+  "temperature": 0.2,
+  "num_predict": 800,
+  "num_ctx": 8192,
+  "seed": 1234
+ },
+ "retrieval": [
+  {
+   "case": "database pool",
+   "ms": {
+    "median": 63.55799999437295,
+    "min": 31.462599989026785,
+    "max": 169.2753000097582,
+    "n": 10
+   }
+  },
+  {
+   "case": "redis latency",
+   "ms": {
+    "median": 30.51424999284791,
+    "min": 25.107399982516654,
+    "max": 42.141799989622086,
+    "n": 10
+   }
+  },
+  {
+   "case": "nginx 502",
+   "ms": {
+    "median": 25.715950003359467,
+    "min": 23.380999991786666,
+    "max": 28.93299999414012,
+    "n": 10
+   }
+  },
+  {
+   "case": "payment timeouts",
+   "ms": {
+    "median": 29.396400015684776,
+    "min": 23.540499998489395,
+    "max": 374.4234000041615,
+    "n": 10
+   }
+  },
+  {
+   "case": "auth failures",
+   "ms": {
+    "median": 25.99494998139562,
+    "min": 23.3581999927992,
+    "max": 65.17620000522584,
+    "n": 10
+   }
+  }
+ ],
+ "cold": [
+  {
+   "case": "database pool",
+   "load_s": 3.7232021,
+   "prompt_s": 13.056422,
+   "ttft_s": 16.78892540000379,
+   "generation_s": 3.670758,
+   "total_s": 20.45969750000222,
+   "input_tokens": 697,
+   "output_tokens": 51,
+   "tokens_per_s": 13.893588190776946,
+   "prompt_tokens_per_s": 53.383691182775806
+  },
+  {
+   "case": "redis latency",
+   "load_s": 3.4697975,
+   "prompt_s": 13.47216,
+   "ttft_s": 16.96749720000662,
+   "generation_s": 6.690578,
+   "total_s": 23.657733300002292,
+   "input_tokens": 628,
+   "output_tokens": 90,
+   "tokens_per_s": 13.451752598953334,
+   "prompt_tokens_per_s": 46.61464828208691
+  },
+  {
+   "case": "nginx 502",
+   "load_s": 3.4391718,
+   "prompt_s": 18.505449,
+   "ttft_s": 21.960330200003227,
+   "generation_s": 5.764085,
+   "total_s": 27.722488200000953,
+   "input_tokens": 840,
+   "output_tokens": 73,
+   "tokens_per_s": 12.66462933839456,
+   "prompt_tokens_per_s": 45.3920356107004
+  }
+ ],
+ "warm": [
+  {
+   "case": "database pool",
+   "load_s": 0.0077477,
+   "prompt_s": 14.374511,
+   "ttft_s": 14.425726999994367,
+   "generation_s": 4.628983,
+   "total_s": 19.05462599999737,
+   "input_tokens": 696,
+   "output_tokens": 66,
+   "tokens_per_s": 14.257991442180712,
+   "prompt_tokens_per_s": 48.41903839372345
+  },
+  {
+   "case": "redis latency",
+   "load_s": 0.0076933,
+   "prompt_s": 13.028872,
+   "ttft_s": 13.06872260000091,
+   "generation_s": 5.480762,
+   "total_s": 18.54914820000704,
+   "input_tokens": 631,
+   "output_tokens": 75,
+   "tokens_per_s": 13.684228579894546,
+   "prompt_tokens_per_s": 48.430900234494594
+  },
+  {
+   "case": "nginx 502",
+   "load_s": 0.0090764,
+   "prompt_s": 17.939144,
+   "ttft_s": 17.97835780000605,
+   "generation_s": 5.712782,
+   "total_s": 23.691221500004758,
+   "input_tokens": 837,
+   "output_tokens": 73,
+   "tokens_per_s": 12.778362626125066,
+   "prompt_tokens_per_s": 46.65774465046939
+  },
+  {
+   "case": "payment timeouts",
+   "load_s": 0.0070209,
+   "prompt_s": 15.183321,
+   "ttft_s": 15.23251820000587,
+   "generation_s": 6.651372,
+   "total_s": 21.883734799994272,
+   "input_tokens": 698,
+   "output_tokens": 87,
+   "tokens_per_s": 13.080008154708532,
+   "prompt_tokens_per_s": 45.9714972765181
+  },
+  {
+   "case": "auth failures",
+   "load_s": 0.0113614,
+   "prompt_s": 11.2694,
+   "ttft_s": 11.316088699997636,
+   "generation_s": 3.560868,
+   "total_s": 14.876904399992782,
+   "input_tokens": 549,
+   "output_tokens": 48,
+   "tokens_per_s": 13.479859405066405,
+   "prompt_tokens_per_s": 48.715991978277465
+  },
+  {
+   "case": "database pool",
+   "load_s": 0.0094118,
+   "prompt_s": 14.190039,
+   "ttft_s": 14.22707170000649,
+   "generation_s": 4.852596,
+   "total_s": 19.079464500013273,
+   "input_tokens": 692,
+   "output_tokens": 66,
+   "tokens_per_s": 13.600967399717595,
+   "prompt_tokens_per_s": 48.76660310799709
+  },
+  {
+   "case": "redis latency",
+   "load_s": 0.0080162,
+   "prompt_s": 13.312565,
+   "ttft_s": 13.351508699997794,
+   "generation_s": 5.924733,
+   "total_s": 19.27609020000091,
+   "input_tokens": 631,
+   "output_tokens": 81,
+   "tokens_per_s": 13.671502158831462,
+   "prompt_tokens_per_s": 47.39882960195875
+  },
+  {
+   "case": "nginx 502",
+   "load_s": 0.0065898,
+   "prompt_s": 17.937156,
+   "ttft_s": 17.974807199992938,
+   "generation_s": 7.421168,
+   "total_s": 25.39588329999242,
+   "input_tokens": 836,
+   "output_tokens": 93,
+   "tokens_per_s": 12.531720074252464,
+   "prompt_tokens_per_s": 46.60716559525935
+  },
+  {
+   "case": "payment timeouts",
+   "load_s": 0.0079608,
+   "prompt_s": 14.6195,
+   "ttft_s": 14.671748399996432,
+   "generation_s": 5.570334,
+   "total_s": 20.24200819998805,
+   "input_tokens": 699,
+   "output_tokens": 74,
+   "tokens_per_s": 13.284661207029956,
+   "prompt_tokens_per_s": 47.812852696740656
+  },
+  {
+   "case": "auth failures",
+   "load_s": 0.006862,
+   "prompt_s": 11.308401,
+   "ttft_s": 11.354100199998356,
+   "generation_s": 4.784392,
+   "total_s": 16.137983499997063,
+   "input_tokens": 549,
+   "output_tokens": 66,
+   "tokens_per_s": 13.794856274318658,
+   "prompt_tokens_per_s": 48.54797773796667
+  },
+  {
+   "case": "database pool",
+   "load_s": 0.0493629,
+   "prompt_s": 14.341143,
+   "ttft_s": 14.418122000002768,
+   "generation_s": 4.880581,
+   "total_s": 19.298584899996058,
+   "input_tokens": 693,
+   "output_tokens": 66,
+   "tokens_per_s": 13.522980153387476,
+   "prompt_tokens_per_s": 48.32250818501705
+  },
+  {
+   "case": "redis latency",
+   "load_s": 0.009517,
+   "prompt_s": 13.159004,
+   "ttft_s": 13.199516200009384,
+   "generation_s": 6.384891,
+   "total_s": 19.584267800004454,
+   "input_tokens": 630,
+   "output_tokens": 85,
+   "tokens_per_s": 13.312678321368368,
+   "prompt_tokens_per_s": 47.875963864742346
+  },
+  {
+   "case": "nginx 502",
+   "load_s": 0.0075646,
+   "prompt_s": 18.072124,
+   "ttft_s": 18.110106099993573,
+   "generation_s": 5.938713,
+   "total_s": 24.048770699999295,
+   "input_tokens": 836,
+   "output_tokens": 73,
+   "tokens_per_s": 12.292225605110064,
+   "prompt_tokens_per_s": 46.25908941306512
+  },
+  {
+   "case": "payment timeouts",
+   "load_s": 0.0160897,
+   "prompt_s": 14.218663,
+   "ttft_s": 14.268363700000918,
+   "generation_s": 5.932653,
+   "total_s": 20.20057459999225,
+   "input_tokens": 700,
+   "output_tokens": 78,
+   "tokens_per_s": 13.147574955083332,
+   "prompt_tokens_per_s": 49.23107046000035
+  },
+  {
+   "case": "auth failures",
+   "load_s": 0.0115534,
+   "prompt_s": 11.502697,
+   "ttft_s": 11.554630700004054,
+   "generation_s": 4.042935,
+   "total_s": 15.599868999997852,
+   "input_tokens": 546,
+   "output_tokens": 53,
+   "tokens_per_s": 13.109288178019186,
+   "prompt_tokens_per_s": 47.46712879596846
+  },
+  {
+   "case": "database pool",
+   "load_s": 0.0175419,
+   "prompt_s": 14.793274,
+   "ttft_s": 14.834774799994193,
+   "generation_s": 5.03181,
+   "total_s": 19.866278499990585,
+   "input_tokens": 693,
+   "output_tokens": 66,
+   "tokens_per_s": 13.116552493039284,
+   "prompt_tokens_per_s": 46.84561375663021
+  },
+  {
+   "case": "redis latency",
+   "load_s": 0.0074627,
+   "prompt_s": 13.266963,
+   "ttft_s": 13.307101500002318,
+   "generation_s": 7.016691,
+   "total_s": 20.324125800005277,
+   "input_tokens": 633,
+   "output_tokens": 95,
+   "tokens_per_s": 13.53914544619394,
+   "prompt_tokens_per_s": 47.71250210014153
+  },
+  {
+   "case": "nginx 502",
+   "load_s": 0.0110453,
+   "prompt_s": 18.107421,
+   "ttft_s": 18.15185389999533,
+   "generation_s": 5.933509,
+   "total_s": 24.08501160000742,
+   "input_tokens": 837,
+   "output_tokens": 73,
+   "tokens_per_s": 12.303006534581813,
+   "prompt_tokens_per_s": 46.22414202442192
+  },
+  {
+   "case": "payment timeouts",
+   "load_s": 0.0069712,
+   "prompt_s": 14.81629,
+   "ttft_s": 14.864301599998726,
+   "generation_s": 5.977221,
+   "total_s": 20.841330399998697,
+   "input_tokens": 695,
+   "output_tokens": 78,
+   "tokens_per_s": 13.049542588437001,
+   "prompt_tokens_per_s": 46.9078291529121
+  },
+  {
+   "case": "auth failures",
+   "load_s": 0.0075249,
+   "prompt_s": 11.462208,
+   "ttft_s": 11.503607000006014,
+   "generation_s": 3.798749,
+   "total_s": 15.303052400005981,
+   "input_tokens": 549,
+   "output_tokens": 50,
+   "tokens_per_s": 13.162227880810235,
+   "prompt_tokens_per_s": 47.896530930166335
+  },
+  {
+   "case": "database pool",
+   "load_s": 0.01468,
+   "prompt_s": 14.724052,
+   "ttft_s": 14.76771529999678,
+   "generation_s": 3.875952,
+   "total_s": 18.643756399993435,
+   "input_tokens": 695,
+   "output_tokens": 51,
+   "tokens_per_s": 13.158057684924891,
+   "prompt_tokens_per_s": 47.20168062432814
+  },
+  {
+   "case": "redis latency",
+   "load_s": 0.0102224,
+   "prompt_s": 13.125106,
+   "ttft_s": 13.166804599997704,
+   "generation_s": 6.256513,
+   "total_s": 19.423160199992708,
+   "input_tokens": 628,
+   "output_tokens": 82,
+   "tokens_per_s": 13.106342142979644,
+   "prompt_tokens_per_s": 47.847232624254616
+  },
+  {
+   "case": "nginx 502",
+   "load_s": 0.0077809,
+   "prompt_s": 18.2509,
+   "ttft_s": 18.292292400001315,
+   "generation_s": 10.303028,
+   "total_s": 28.595182900011423,
+   "input_tokens": 838,
+   "output_tokens": 128,
+   "tokens_per_s": 12.42353218878955,
+   "prompt_tokens_per_s": 45.91554389098619
+  },
+  {
+   "case": "payment timeouts",
+   "load_s": 0.0072246,
+   "prompt_s": 14.724883,
+   "ttft_s": 14.775785899997572,
+   "generation_s": 5.324786,
+   "total_s": 20.10034689999884,
+   "input_tokens": 699,
+   "output_tokens": 70,
+   "tokens_per_s": 13.146068217577195,
+   "prompt_tokens_per_s": 47.47066581106281
+  },
+  {
+   "case": "auth failures",
+   "load_s": 0.0071379,
+   "prompt_s": 11.574227,
+   "ttft_s": 11.613729199991212,
+   "generation_s": 3.687986,
+   "total_s": 15.301601399987703,
+   "input_tokens": 548,
+   "output_tokens": 50,
+   "tokens_per_s": 13.557535196717124,
+   "prompt_tokens_per_s": 47.346574419181515
+  }
+ ],
+ "cached": [
+  {
+   "case": "database pool",
+   "load_s": 0.0079925,
+   "prompt_s": 0.081935,
+   "ttft_s": 0.09781459999794606,
+   "generation_s": 10.564141,
+   "total_s": 10.661800499990932,
+   "input_tokens": 694,
+   "output_tokens": 138,
+   "tokens_per_s": 13.063059268141158,
+   "prompt_tokens_per_s": 8470.128760602918
+  },
+  {
+   "case": "redis latency",
+   "load_s": 0.0500538,
+   "prompt_s": 0.078572,
+   "ttft_s": 0.1380224000022281,
+   "generation_s": 7.695041,
+   "total_s": 7.832775800008676,
+   "input_tokens": 631,
+   "output_tokens": 102,
+   "tokens_per_s": 13.25528999780508,
+   "prompt_tokens_per_s": 8030.8506847222925
+  },
+  {
+   "case": "nginx 502",
+   "load_s": 0.062286,
+   "prompt_s": 0.076368,
+   "ttft_s": 0.14668689999962226,
+   "generation_s": 7.319268,
+   "total_s": 7.465824700004305,
+   "input_tokens": 837,
+   "output_tokens": 96,
+   "tokens_per_s": 13.116065704931149,
+   "prompt_tokens_per_s": 10960.087994971715
+  },
+  {
+   "case": "payment timeouts",
+   "load_s": 0.0118296,
+   "prompt_s": 0.07555,
+   "ttft_s": 0.09288250000099652,
+   "generation_s": 5.869418,
+   "total_s": 5.960681199998362,
+   "input_tokens": 696,
+   "output_tokens": 78,
+   "tokens_per_s": 13.289222202269459,
+   "prompt_tokens_per_s": 9212.442091330244
+  },
+  {
+   "case": "auth failures",
+   "load_s": 0.0083074,
+   "prompt_s": 0.067955,
+   "ttft_s": 0.08641060000809375,
+   "generation_s": 3.748807,
+   "total_s": 3.8348946000041906,
+   "input_tokens": 548,
+   "output_tokens": 51,
+   "tokens_per_s": 13.604327990211287,
+   "prompt_tokens_per_s": 8064.160105952468
+  }
+ ]
+}

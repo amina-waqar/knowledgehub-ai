@@ -1,9 +1,10 @@
 from conftest import SAMPLE_LOG, SAMPLE_RUNBOOK, upload
 
 
-def test_upload_requires_admin(client, user_headers):
-    response = upload(client, user_headers, "app.log", SAMPLE_LOG)
-    assert response.status_code == 403
+def test_upload_needs_workspace_admin_not_global_admin(client, make_user, user_headers):
+    """A non-global-admin owns their personal workspace, so they may upload there."""
+    assert upload(client, user_headers, "app.log", SAMPLE_LOG).status_code == 201
+    assert upload(client, user_headers, "guide.md", SAMPLE_RUNBOOK).status_code == 201
 
 
 def test_upload_requires_login(client):
@@ -23,7 +24,7 @@ def test_log_upload_parses_lines_and_skips_blank_ones(client, admin_headers, upl
     assert body["type"] == "log"
     assert body["status"] == "processed"
     assert body["log_entries_created"] == 4
-    assert len(list(upload_dir.iterdir())) == 1
+    assert list(upload_dir.iterdir()) == [], "original log files are not kept"
 
 
 def test_log_summary_counts_levels_and_time_range(client, admin_headers):
@@ -34,7 +35,7 @@ def test_log_summary_counts_levels_and_time_range(client, admin_headers):
     assert response.status_code == 200
     summary = response.json()
     assert summary["total_log_entries"] == 4
-    assert summary["level_counts"] == {"INFO": 1, "ERROR": 1, "WARN": 1, "UNKNOWN_LEVEL": 1}
+    assert summary["level_counts"] == {"INFO": 1, "ERROR": 1, "WARN": 1, "UNKNOWN": 1}
     assert summary["first_log_entry_at"].startswith("2024-06-01T10:42:11")
     assert summary["last_log_entry_at"].startswith("2024-06-01T10:45:00")
 

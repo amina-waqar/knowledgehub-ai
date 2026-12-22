@@ -1,13 +1,19 @@
-from fastapi import FastAPI, UploadFile, File, Form, Depends, HTTPException, status
+from fastapi import FastAPI, Request, Response, UploadFile, File, Form, Depends, HTTPException, Path, Query, status
 from fastapi.responses import JSONResponse, FileResponse
+from fastapi.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from typing import Annotated, Optional
 from fastapi.middleware.cors import CORSMiddleware #to connect origins (react , Fastapi)
 import os
 import uuid
-import re  # for log parsing
+import re
+import shutil
+import logging
+import heapq
+import time
+import tempfile
 
 from auth import (
     create_access_token,
@@ -19,14 +25,17 @@ from auth import (
 )
 from database import (
     DbSessionDep,
+    get_database,
     engine,
     SessionLocal,
     wait_for_database,
 )
-from migrate import is_up_to_date
-from workspaces import MembershipDep, create_personal_workspace, require_role
+from migrate import is_up_to_date, missing_triggers
+from workspaces import ROLE_RANK, MembershipDep, create_personal_workspace, find_membership, require_role
 from workspaces import router as workspaces_router
-from sqlalchemy import func, select
+from logs import router as logs_router, same_workspace
+from sqlalchemy import delete, func, select, update
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 import models
 
@@ -42,6 +51,18 @@ from pydantic import BaseModel, EmailStr, Field
 
 from config import settings
 import llm
+import log_ingestion
+import log_privacy
+import rag
+from rag import retrieve_relevant_log_patterns  # noqa: F401 (used by tests)
+import safety
+import upload_access
+from request_limits import (
+    SCOPE_SLOT,
+    RequestRejected,
+    RequestSizeLimitMiddleware,
+    install_multipart_cleanup,
+)
 
 
 def bootstrap_admin() -> None:
@@ -122,6 +143,13 @@ async def lifespan(app: FastAPI):
     wait_for_database()
     if not is_up_to_date(engine):
         raise RuntimeError("Database schema is out of date. Run: python migrate.py")
+    missing = missing_triggers(engine)
+    if missing:
+        raise RuntimeError(
+            f"Database is missing required triggers: {', '.join(missing)}. Without them log "
+            "entries are not protected between workspaces. Running migrate.py again will not "
+            "recreate them; follow docs/sqlite-migrations.md."
+        )
     bootstrap_admin()
     bootstrap_demo_user()
 
@@ -141,6 +169,16 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(workspaces_router)
+app.include_router(logs_router)
+
+# Uvicorn's access log would otherwise record search text.
+log_privacy.install()
+
+# Starlette closes spooled upload files only for some errors; this makes it close them for all.
+install_multipart_cleanup()
+
+# Added first so it sits inside the CORS middleware: a refused request still gets CORS headers.
+app.add_middleware(RequestSizeLimitMiddleware)
 
 app.add_middleware( 
     CORSMiddleware,
@@ -160,7 +198,7 @@ if settings.cors_origin_list:
     )
 
 # ensuring upload directory exists
-UPLOAD_DIR = "uploaded_files"
+UPLOAD_DIR = settings.UPLOAD_DIR
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 
@@ -209,12 +247,19 @@ def health_check():
 @app.get("/health/llm")
 async def health_check_llm():
     """
-    Readiness probe that actually calls the LLM.
-
-    Worth having separately: the API can be perfectly healthy while the model
-    endpoint is unreachable, and you want to know which one is broken.
+    Can the LLM provider be reached and is the model there? Runs no model, so it
+    is safe to leave open: the API can be healthy while the model endpoint is
+    down, and you want to know which one is broken.
     """
-    return await llm.health_check()
+    return await llm.availability()
+
+
+@app.post("/health/llm/inference")
+async def health_check_llm_inference(
+    current_admin: Annotated[models.User, Depends(get_current_admin)],
+):
+    """Run the model once, end to end. Global admins only: it costs real compute."""
+    return await llm.inference_check()
 
 @app.get("/hello")
 def hello(name: str = "there"):
@@ -395,16 +440,41 @@ def _incident_to_dict(i: models.Incident) -> dict:
 def list_documents(
     db: DbSessionDep,
     membership: MembershipDep,
+    current_user: Annotated[models.User, Depends(get_current_user)],
     type: Optional[str] = None,
 ):
     """List the current workspace's documents, optionally filtered by type (log / runbook)."""
     q = db.query(models.Document).filter(models.Document.workspace_id == membership.workspace_id)
     if type:
         q = q.filter(models.Document.type == type)
-    docs = q.order_by(models.Document.uploaded_at.desc()).limit(200).all()
+    docs = q.order_by(models.Document.uploaded_at.desc(), models.Document.id.desc()).limit(200).all()
+
+    # Counted in one grouped query per kind, instead of loading each document's rows.
+    def counts_for(model, ids: list[int]) -> dict:
+        if not ids:
+            return {}
+        rows = db.execute(
+            select(model.document_id, func.count())
+            .where(same_workspace(model, membership.workspace_id), model.document_id.in_(ids))
+            .group_by(model.document_id)
+        )
+        return dict(rows.all())
+
+    chunk_counts = counts_for(models.DocumentChunk, [d.id for d in docs if d.type == models.DocumentType.RUNBOOK])
+    # The ingest stats already hold the number of entries, which never changes
+    # afterwards. Only logs stored before there were stats need counting.
+    logs = [d for d in docs if d.type == models.DocumentType.LOG]
+    entry_counts = counts_for(models.LogEntry, [d.id for d in logs if not d.ingest_stats])
+    entry_counts.update({d.id: d.ingest_stats["records"] for d in logs if d.ingest_stats})
+
+    # So the UI offers upload and delete to exactly the people the server lets do them.
+    can_manage = ROLE_RANK.get(membership.role, -1) >= ROLE_RANK[models.WorkspaceRole.ADMIN] and (
+        current_user.is_admin or not settings.UPLOADS_REQUIRE_GLOBAL_ADMIN
+    )
 
     return {
         "count": len(docs),
+        "can_manage": can_manage,
         "documents": [
             {
                 "id": d.id,
@@ -412,11 +482,84 @@ def list_documents(
                 "type": d.type,
                 "status": d.status,
                 "uploaded_at": d.uploaded_at.isoformat() if d.uploaded_at else None,
-                "chunk_count": len(d.chunks) if d.type == models.DocumentType.RUNBOOK else None,
+                "chunk_count": chunk_counts.get(d.id, 0) if d.type == models.DocumentType.RUNBOOK else None,
+                "entry_count": entry_counts.get(d.id, 0) if d.type == models.DocumentType.LOG else None,
+                "original_filename": d.original_filename,
+                "size_bytes": d.size_bytes,
             }
             for d in docs
         ],
     }
+
+
+def _remove_stored_file(db: Session, path: str) -> None:
+    """
+    Delete a runbook's file once its document is gone. Left alone if it is
+    outside the upload directory or another document still refers to it.
+    """
+    directory, target = os.path.realpath(UPLOAD_DIR), os.path.realpath(path)
+    if os.path.dirname(target) != directory:
+        return
+    if db.scalar(select(models.Document.id).where(models.Document.file_path == path).limit(1)) is None:
+        _remove_file(target)
+
+
+@app.delete("/documents/{document_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_document(
+    document_id: Annotated[int, Path(ge=1, le=2**31 - 1)],
+    db: DbSessionDep,
+    membership: MembershipDep,
+):
+    """
+    Delete a log or runbook together with its entries and chunks.
+
+    Allowed for the same people as uploading: workspace owners and admins, and
+    only global admins among them when UPLOADS_REQUIRE_GLOBAL_ADMIN is set.
+    """
+    require_role(membership, models.WorkspaceRole.ADMIN)
+    user_id, workspace_id = membership.user_id, membership.workspace_id
+
+    # The workspace lock has to open the transaction, so end the one the
+    # membership lookup started. Uploads take the same lock.
+    db.rollback()
+    try:
+        log_ingestion.lock_workspace(db, workspace_id)
+        # Checked again under the lock: access may have been withdrawn while waiting.
+        upload_access.check_workspace_access(db, user_id, workspace_id)
+
+        document = db.execute(
+            select(models.Document.status, models.Document.uploaded_at, models.Document.file_path).where(
+                models.Document.id == document_id, models.Document.workspace_id == workspace_id
+            )
+        ).first()
+        if document is None:
+            raise log_ingestion.IngestError(404, "Document not found.", code="document_not_found")
+        if document.status == "processing" and not log_ingestion.is_stale(document.uploaded_at):
+            raise log_ingestion.IngestError(
+                409, "The document is still being processed. Try again shortly.", code="document_processing"
+            )
+
+        # Set-based deletes: the ORM cascade would load every entry into memory first.
+        # Children go first, which both the foreign keys and the SQLite triggers require.
+        for child in (models.LogEntry, models.DocumentChunk):
+            db.execute(
+                delete(child).where(child.document_id == document_id, same_workspace(child, workspace_id)),
+                # Nothing is loaded in this session, so there is nothing to synchronise.
+                execution_options={"synchronize_session": False},
+            )
+        db.execute(
+            delete(models.Document).where(
+                models.Document.id == document_id, models.Document.workspace_id == workspace_id
+            )
+        )
+        db.commit()
+    except log_ingestion.IngestError as exc:
+        db.rollback()
+        return exc.response()
+
+    if document.file_path:
+        _remove_stored_file(db, document.file_path)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 # SECTION: Debug endpoints (disabled unless ENABLE_DEBUG_ENDPOINTS=true)
@@ -460,59 +603,6 @@ def detect_document_type(file: UploadFile) -> str:
         return models.DocumentType.RUNBOOK
 
     return models.DocumentType.OTHER
-
-
-# SECTION: Simple log line parser
-LOG_LINE_REGEX = re.compile(
-    r"^(?P<timestamp>\S+)\s+(?P<level>[A-Z]+)\s+(?P<message>.+)$"
-)
-
-
-def parse_log_line(line: str) -> dict:
-    """
-    Parsing a single log line into structured data.
-    Expected format (simple style):
-      2024-06-01T10:42:11Z INFO User 123 logged in
-
-    Returns a dict with keys:
-      - timestamp (datetime or None)
-      - level (str or None)
-      - message (str)
-      - raw (str)
-    """
-    line = line.strip()
-    if not line:
-        return {}
-
-    match = LOG_LINE_REGEX.match(line)
-    if not match:
-        # If it doesn't match the simple pattern,
-        # treat the whole line as message
-        return {
-            "timestamp": None,
-            "level": None,
-            "message": line,
-            "raw": line,
-        }
-
-    ts_str = match.group("timestamp")
-    level = match.group("level")
-    message = match.group("message")
-
-    # parsing timestamp
-    ts = None
-    try:
-        # to handle ISO 8601-like timestamps such as 2024-06-01T10:42:11Z
-        ts = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
-    except Exception:
-        pass
-
-    return {
-        "timestamp": ts,
-        "level": level,
-        "message": message,
-        "raw": line,
-    }
 
 
 # SECTION: Embedding Model Initialization
@@ -658,471 +748,359 @@ def retrieve_relevant_chunks(
     """
     Semantic search over runbook chunks.
 
-    On Postgres with pgvector this is a single indexed SQL query: the database
-    does the distance maths and returns only top_k rows.
-
-    On SQLite we fall back to loading every chunk and scoring in Python, which
-    is what the original code did everywhere. That is O(n) in both rows and
-    memory and is the main reason this project needed Postgres.
+    On Postgres with pgvector the database compares the workspace's vectors and
+    returns only top_k rows. On SQLite the comparison is done in Python. Both
+    look at every chunk of the workspace, which the document quota keeps bounded.
     """
     top_k = top_k or settings.TOP_K_CHUNKS
     threshold = settings.SIMILARITY_THRESHOLD if threshold is None else threshold
 
     query_embedding = generate_embedding(query)
 
+    chunk, document = models.DocumentChunk, models.Document
+    in_workspace = (
+        chunk.workspace_id == workspace_id,
+        document.workspace_id == workspace_id,
+        document.type == models.DocumentType.RUNBOOK,
+        chunk.embedding.isnot(None),
+    )
+    same_document = (document.id == chunk.document_id) & (document.workspace_id == chunk.workspace_id)
+    details = select(
+        chunk.id, chunk.chunk_order, chunk.chunk_text, document.id.label("document_id"), document.title
+    ).join(document, same_document)
+
     if settings.use_pgvector:
-        # cosine_distance = 1 - cosine_similarity
-        distance = models.DocumentChunk.embedding.cosine_distance(query_embedding)
-        rows = (
-            db.query(
-                models.DocumentChunk,
-                models.Document,
-                distance.label("distance"),
-            )
-            .join(models.Document, models.Document.id == models.DocumentChunk.document_id)
-            .filter(
-                models.Document.workspace_id == workspace_id,
-                models.Document.type == models.DocumentType.RUNBOOK,
-                models.DocumentChunk.embedding.isnot(None),
-            )
-            .order_by(distance)
-            .limit(top_k)
-            .all()
-        )
-        scored = [
-            {
-                "similarity": 1.0 - float(dist),
-                "chunk_id": chunk.id,
-                "document_id": doc.id,
-                "document_title": doc.title,
-                "chunk_order": chunk.chunk_order,
-                "chunk_text": chunk.chunk_text,
-            }
-            for chunk, doc, dist in rows
-        ]
+        # cosine_distance = 1 - cosine_similarity. The "+ 0" keeps PostgreSQL from
+        # using the HNSW index, which searches every workspace's vectors first and
+        # filters afterwards, and so can return nothing for a small workspace.
+        distance = chunk.embedding.cosine_distance(query_embedding)
+        rows = db.execute(
+            details.add_columns(distance.label("distance")).where(*in_workspace)
+            .order_by(distance + 0, chunk.id).limit(top_k)
+        ).all()
+        ranked = [(1.0 - float(row.distance), row) for row in rows]
     else:
-        chunks_with_docs = (
-            db.query(models.DocumentChunk, models.Document)
-            .join(models.Document, models.Document.id == models.DocumentChunk.document_id)
-            .filter(
-                models.Document.workspace_id == workspace_id,
-                models.Document.type == models.DocumentType.RUNBOOK,
-                models.DocumentChunk.embedding.isnot(None),
-            )
-            .all()
-        )
-        scored = []
-        for chunk, doc in chunks_with_docs:
-            vec = deserialize_embedding(chunk.embedding)
-            if not vec:
-                continue
-            scored.append(
-                {
-                    "similarity": cosine_similarity(query_embedding, vec),
-                    "chunk_id": chunk.id,
-                    "document_id": doc.id,
-                    "document_title": doc.title,
-                    "chunk_order": chunk.chunk_order,
-                    "chunk_text": chunk.chunk_text,
-                }
-            )
-        scored.sort(key=lambda item: item["similarity"], reverse=True)
-        scored = scored[:top_k]
+        # Scores vectors a batch at a time and keeps only the best ids; the text
+        # of just those is read afterwards.
+        def scores():
+            statement = select(chunk.id, chunk.embedding).join(document, same_document).where(*in_workspace)
+            with db.execute(statement.execution_options(yield_per=200)) as result:
+                for chunk_id, stored in result:
+                    vector = deserialize_embedding(stored)
+                    if vector:
+                        yield cosine_similarity(query_embedding, vector), -chunk_id
 
-    return [s for s in scored if s["similarity"] >= threshold]
+        best = heapq.nlargest(top_k, scores())
+        by_id = {}
+        if best:
+            ids = [-negated for _, negated in best]
+            by_id = {row.id: row for row in db.execute(details.where(chunk.id.in_(ids), *in_workspace))}
+        ranked = [(similarity, by_id[-negated]) for similarity, negated in best if -negated in by_id]
 
-
-
-def retrieve_relevant_log_patterns(
-    db: Session,
-    query: str,
-    incident: models.Incident,
-    top_k: int = 5,
-) -> list[dict]:
-    """
-    Find related historical log patterns for the current incident.
-
-    This is intentionally lightweight: it groups repeated uploaded log messages
-    and ranks them by keyword overlap, severity, and frequency. Runbooks remain
-    the primary grounded source; logs are supporting historical evidence.
-    """
-    search_text = " ".join(
-        [
-            query,
-            incident.title or "",
-            incident.description or "",
-        ]
-    ).lower()
-
-    stop_words = {
-        "the", "a", "an", "and", "or", "is", "are", "was", "were",
-        "to", "of", "in", "on", "for", "with", "what", "why", "how",
-        "do", "does", "did", "this", "that", "it", "my", "our",
-    }
-
-    search_terms = {
-        word
-        for word in re.findall(r"[a-zA-Z0-9_-]+", search_text)
-        if len(word) >= 3 and word not in stop_words
-    }
-
-    if not search_terms:
-        return []
-
-    rows = (
-        db.query(
-            models.LogEntry.message,
-            models.LogEntry.level,
-            models.Document.id.label("document_id"),
-            models.Document.title.label("document_title"),
-            func.count(models.LogEntry.id).label("occurrence_count"),
-            func.max(models.LogEntry.timestamp).label("latest_timestamp"),
-        )
-        .join(
-            models.Document,
-            models.Document.id == models.LogEntry.document_id,
-        )
-        .filter(
-            models.Document.workspace_id == incident.workspace_id,
-            models.Document.type == models.DocumentType.LOG,
-        )
-        .group_by(
-            models.LogEntry.message,
-            models.LogEntry.level,
-            models.Document.id,
-            models.Document.title,
-        )
-        .all()
-    )
-
-    level_weights = {
-        "FATAL": 4,
-        "CRITICAL": 4,
-        "ERROR": 3,
-        "ERR": 3,
-        "WARN": 2,
-        "WARNING": 2,
-        "INFO": 0,
-        "DEBUG": 0,
-    }
-
-    scored_patterns = []
-
-    for row in rows:
-        message = row.message or ""
-        message_terms = set(re.findall(r"[a-zA-Z0-9_-]+", message.lower()))
-        matching_terms = search_terms.intersection(message_terms)
-
-        if not matching_terms:
-            continue
-
-        level = (row.level or "UNKNOWN").upper()
-        score = (
-            len(matching_terms) * 3
-            + level_weights.get(level, 1)
-            + min(int(row.occurrence_count or 0), 10) * 0.1
-        )
-
-        scored_patterns.append(
-            {
-                "score": round(score, 2),
-                "message": message,
-                "level": level,
-                "occurrence_count": int(row.occurrence_count or 0),
-                "document_id": row.document_id,
-                "document_title": row.document_title,
-                "latest_timestamp": (
-                    row.latest_timestamp.isoformat()
-                    if row.latest_timestamp
-                    else None
-                ),
-                "matching_terms": sorted(matching_terms),
-            }
-        )
-
-    scored_patterns.sort(key=lambda item: item["score"], reverse=True)
-    return scored_patterns[:top_k]
-
-
-def build_log_context(log_patterns: list[dict]) -> str:
-    """Format related historical log patterns for the LLM prompt."""
-    if not log_patterns:
-        return "No related historical log patterns were found."
-
-    sections = []
-    for index, pattern in enumerate(log_patterns, start=1):
-        sections.append(
-            f"[Historical Log Pattern {index}]\n"
-            f"Source file: {pattern['document_title']}\n"
-            f"Level: {pattern['level']}\n"
-            f"Message: {pattern['message']}\n"
-            f"Occurrences: {pattern['occurrence_count']}\n"
-            f"Most recent occurrence: "
-            f"{pattern['latest_timestamp'] or 'unknown'}"
-        )
-
-    return "\n\n".join(sections)
-
-@app.post("/admin/upload", status_code=status.HTTP_201_CREATED)
-async def upload_document(
-    title: Annotated[str, Form(...)] ,
-    file: Annotated[UploadFile, File(...)] ,
-    db: DbSessionDep,
-    current_admin: Annotated[models.User, Depends(get_current_admin)],
-    membership: MembershipDep,
-    ):
-    """
-    Admin endpoint to upload a file into the current workspace.
-
-    - For log files (.log/.jsonl/.ndjson): parses lines into LogEntry records.
-    - For runbooks/docs (pdf/txt/md): parses text, chunks it, and generates embeddings for each chunk.
-    """
-
-    require_role(membership, models.WorkspaceRole.ADMIN)
-
-    if not file.filename:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="File must have a name.",
-        )
-
-    doc_type = detect_document_type(file)
-
-    # For now, only allow log and runbook/doc types
-    if doc_type not in (models.DocumentType.LOG, models.DocumentType.RUNBOOK):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Unsupported file type. Please upload .log, .jsonl, .ndjson, .pdf, .txt, or .md files.",
-        )
-
-    # Generating safe unique filename
-    file_extension = os.path.splitext(file.filename)[1] or ""
-    unique_id = str(uuid.uuid4())
-    safe_filename = f"{unique_id}{file_extension}"
-    file_path = os.path.join(UPLOAD_DIR, safe_filename)
-
-    # Save to disk
-    try:
-        with open(file_path, "wb") as f:
-            while chunk := await file.read(1024 * 1024):
-                f.write(chunk)
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to save file: {e}",
-        )
-
-    # Create Document record with initial status
-    document = models.Document(
-        title=title,
-        file_path=file_path,
-        type=doc_type,
-        status="processing",
-        uploader_id=current_admin.id,
-        workspace_id=membership.workspace_id,
-    )
-    db.add(document)
-    db.commit()
-    db.refresh(document)
-
-    # --- Document Type Specific Processing ---
-
-    # If it's a log file, parse into LogEntry
-    if doc_type == models.DocumentType.LOG:
-        created_count = 0
-
-        try:
-            with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
-                for line in f:
-                    parsed = parse_log_line(line)
-                    if not parsed:
-                        continue
-
-                    log_entry = models.LogEntry(
-                        document_id=document.id,
-                        incident_id=None,  # Later we may link to an Incident
-                        timestamp=parsed["timestamp"],
-                        level=parsed["level"],
-                        message=parsed["message"],
-                        raw=parsed["raw"],
-                    )
-                    db.add(log_entry)
-                    created_count += 1
-
-            document.status = "processed"
-            db.add(document)
-            db.commit()
-            db.refresh(document)
-
-        except Exception as e:
-            document.status = "failed"
-            db.add(document)
-            db.commit()
-            raise HTTPException(
-                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to parse log file: {e}",
-            )
-
-        return {
-            "id": document.id,
-            "title": document.title,
-            "type": document.type,
-            "status": document.status,
-            "log_entries_created": created_count,
+    return [
+        {
+            "similarity": similarity,
+            "chunk_id": row.id,
+            "document_id": row.document_id,
+            "document_title": row.title,
+            "chunk_order": row.chunk_order,
+            "chunk_text": row.chunk_text,
         }
+        for similarity, row in ranked
+        if similarity >= threshold
+    ]
 
-    # If it's a runbook/doc, parse text, chunk, and embed
-    elif doc_type == models.DocumentType.RUNBOOK:
-        full_text = ""
+
+logger = logging.getLogger("loglens.upload")
+ask_logger = logging.getLogger("loglens.ask")
+
+
+@app.exception_handler(RequestRejected)
+async def request_rejected_handler(request: Request, exc: RequestRejected):
+    return JSONResponse(
+        status_code=exc.status_code, content={"detail": exc.detail, "code": exc.code}, headers=exc.headers
+    )
+
+
+@app.exception_handler(DBAPIError)
+async def database_error_handler(request: Request, exc: DBAPIError):
+    """Any database error, on any route: a short safe answer, never the driver's message or SQL."""
+    return log_ingestion.database_error_response(exc)
+
+
+def _remove_file(path: Optional[str]) -> None:
+    if path:
         try:
-            # Check file extension before trying pypdf
-            if file_extension.lower() == ".pdf":
-                reader = PdfReader(file_path)
-                for page_num, page in enumerate(reader.pages):
-                    extracted = page.extract_text() or ""
-                    full_text += extracted + "\n"
-            else:  # For .txt, .md, etc., just read the raw file
-                with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
-                    full_text = f.read()
+            os.remove(path)
+        except OSError:
+            pass
 
-        except Exception as e:
-            document.status = "failed"
-            db.add(document)
-            db.commit()
-            os.remove(file_path)
-            raise HTTPException(
-                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to parse document content: {e}",
-            )
+
+@contextmanager
+def worker_session():
+    """
+    A database session owned by one worker thread: created, used, rolled back
+    and closed there. The request's own session is never shared with a worker,
+    so a cancelled request cannot close it from under the worker.
+    """
+    provider = app.dependency_overrides.get(get_database, get_database)
+    generator = provider()
+    db = next(generator)
+    try:
+        yield db
+    finally:
+        try:
+            db.rollback()
+        finally:
+            generator.close()  # runs the provider's cleanup, which closes the session
+
+
+def _ingest_runbook(
+    db: Session,
+    *,
+    file,
+    extension: str,
+    title: str,
+    original_filename: str,
+    workspace_id: int,
+    uploader_id: int,
+    recheck,
+) -> dict:
+    """
+    Store, parse, chunk and embed a runbook. Blocking: runs in a worker thread.
+    Runbooks keep their file on disk (unlike logs) and are not deduplicated.
+    """
+    log_ingestion.check_runbook_content(file, extension)
+
+    file_path = os.path.join(UPLOAD_DIR, f"{uuid.uuid4()}{extension}")
+    document_id = None
+    try:
+        with open(file_path, "wb") as out:
+            shutil.copyfileobj(file, out, 1024 * 1024)
+        size_bytes = os.path.getsize(file_path)
+
+        # Same per-workspace lock as logs, so the document quota holds under concurrency.
+        db.rollback()
+        log_ingestion.lock_and_check_documents(db, workspace_id, None, recheck)
+        document = models.Document(
+            title=title,
+            file_path=file_path,
+            type=models.DocumentType.RUNBOOK,
+            status="processing",
+            uploader_id=uploader_id,
+            workspace_id=workspace_id,
+            original_filename=original_filename,
+            size_bytes=size_bytes,
+        )
+        db.add(document)
+        db.commit()
+        document_id = document.id
+        result = {"id": document_id, "title": title, "type": models.DocumentType.RUNBOOK, "status": "processed"}
+    except BaseException:
+        db.rollback()
+        _remove_file(file_path)
+        raise
+
+    # From here the document exists as "processing". Any failure before the final
+    # commit marks it failed (which frees its place in the quota) and removes the file.
+    try:
+        full_text = ""
+        if extension.lower() == ".pdf":
+            reader = PdfReader(file_path)
+            for page in reader.pages:
+                full_text += (page.extract_text() or "") + "\n"
+        else:
+            with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
+                full_text = f.read()
 
         # Overlapping chunking. See chunk_text() for why this replaced the
         # old split-on-blank-line-and-truncate approach.
         raw_chunks = chunk_text(full_text)
-
         if not raw_chunks and full_text.strip():
             raw_chunks = [full_text.strip()]
         elif not raw_chunks:
-            document.status = "failed"
-            db.add(document)
-            db.commit()
-            os.remove(file_path)
-            raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail="Document contains no extractable text content.",
+            raise log_ingestion.IngestError(
+                422, "Document contains no extractable text content.", code="no_text_content"
             )
 
-        document_chunks = []
-        for i, text_piece in enumerate(raw_chunks):
-            chunk_embedding = generate_embedding(text_piece)
-
-            db_chunk = models.DocumentChunk(
-                document_id=document.id,
+        db.add_all(
+            models.DocumentChunk(
+                document_id=document_id,
+                workspace_id=workspace_id,
                 chunk_text=text_piece,
                 chunk_order=i,
-                embedding=serialize_embedding(chunk_embedding),
+                embedding=serialize_embedding(generate_embedding(text_piece)),
                 embedding_model=settings.EMBEDDING_MODEL,
             )
-            document_chunks.append(db_chunk)
-
-        db.add_all(document_chunks)
-        document.status = "processed"
-        db.add(document)
+            for i, text_piece in enumerate(raw_chunks)
+        )
+        db.execute(update(models.Document).where(models.Document.id == document_id).values(status="processed"))
+        # Embedding can take a while: confirm the uploader still has access before persisting.
+        if recheck is not None:
+            recheck(db)
+        result["chunk_count"] = len(raw_chunks)
+        result["message"] = "Runbook/document uploaded, parsed, chunked, and embeddings generated."
         db.commit()
-        db.refresh(document)
+    except BaseException as exc:
+        db.rollback()
+        try:
+            db.execute(update(models.Document).where(models.Document.id == document_id).values(status="failed"))
+            db.commit()
+        except Exception:
+            # Left as "processing": it stops counting toward the quota once it is stale.
+            db.rollback()
+        _remove_file(file_path)
+        if isinstance(exc, log_ingestion.IngestError):
+            raise
+        logger.error("runbook processing failed: %s", log_ingestion.safe_summary(exc))
+        if isinstance(exc, Exception):
+            raise log_ingestion.IngestError(500, "Failed to process the document.", code="upload_failed") from None
+        raise
 
-        return {
-            "id": document.id,
-            "title": document.title,
-            "type": document.type,
-            "status": document.status,
-            "chunk_count": len(document_chunks),
-            "message": "Runbook/document uploaded, parsed, chunked, and embeddings generated.",
-        }
-
-    # Should not happen due to prior type check, but here for safety
-    else:
-        document.status = "failed"
-        db.add(document)
-        db.commit()
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Unexpected document type encountered.",
-        )
+    # Committed: the upload succeeded and its file is kept. Nothing below may undo that.
+    return result
 
 
-@app.get("/logs/{document_id}/summary", response_model=dict)
-def get_log_summary(document_id: int, db: DbSessionDep, membership: MembershipDep):
+def _worker(doc_type: str, owned_file, slot, user_id: int, workspace_id: int, **kwargs) -> dict:
     """
-    Retrieves a summary of log entries for a given document.
-
-    Includes:
-    - Total log entries
-    - Count by log level (INFO, WARN, ERROR, etc.)
-    - Clustered common messages (top N most frequent messages)
-    - Time range of logs
+    Runs in a worker thread and owns everything it touches: its own database
+    session, the uploaded file and the admission slot. All three are released
+    here, when the work has actually finished, whether or not the request that
+    started it is still around.
     """
-    # Verifying document exists and is a log file
-    document = (
-        db.query(models.Document)
-        .filter(models.Document.id == document_id, models.Document.workspace_id == membership.workspace_id)
-        .first()
-    )
-    if not document:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
-    if document.type != models.DocumentType.LOG:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Document is not a log file.")
+    try:
+        with worker_session() as db:
+            def recheck(session: Session) -> None:
+                upload_access.check_workspace_access(session, user_id, workspace_id)
 
-    # 1. Basic count
-    total_entries = db.query(models.LogEntry).filter(models.LogEntry.document_id == document_id).count()
+            with log_ingestion.gate.slot():
+                if doc_type == models.DocumentType.LOG:
+                    return log_ingestion.ingest_log(
+                        db,
+                        file=owned_file,
+                        workspace_id=workspace_id,
+                        uploader_id=user_id,
+                        title=kwargs["title"],
+                        original_filename=kwargs["original_filename"],
+                        service=kwargs["service"],
+                        recheck=recheck,
+                    )
+                return _ingest_runbook(
+                    db,
+                    file=owned_file,
+                    extension=kwargs["extension"],
+                    title=kwargs["title"],
+                    original_filename=kwargs["original_filename"],
+                    workspace_id=workspace_id,
+                    uploader_id=user_id,
+                    recheck=recheck,
+                )
+    finally:
+        try:
+            owned_file.close()
+        finally:
+            if slot is not None:
+                slot.release()
 
-    # 2. Get min/max timestamps for the log entries
-    time_range = (
-        db.query(
-            func.min(models.LogEntry.timestamp),
-            func.max(models.LogEntry.timestamp),
+
+def _worker_finished(state: dict, future) -> None:
+    """Retrieves the worker's outcome so it is never lost; logs it if nobody is waiting for it."""
+    if future.cancelled():
+        return
+    exc = future.exception()
+    if exc is not None and state["abandoned"] and not isinstance(exc, log_ingestion.IngestError):
+        logger.error("upload failed after its request ended: %s", log_ingestion.safe_summary(exc))
+
+
+@app.post("/admin/upload", status_code=status.HTTP_201_CREATED)
+async def upload_document(
+    request: Request,
+    title: Annotated[str, Form(...)],
+    file: Annotated[UploadFile, File(...)],
+    current_user: Annotated[models.User, Depends(get_current_user)],
+    membership: MembershipDep,
+    service: Annotated[Optional[str], Form()] = None,
+):
+    """
+    Upload a log file or a runbook into the current workspace.
+
+    Allowed for workspace owners and admins. Set UPLOADS_REQUIRE_GLOBAL_ADMIN
+    to additionally require a global admin (for a public demo).
+
+    Before the body is read, RequestSizeLimitMiddleware has already admitted the
+    request, authenticated it and checked this permission. Here it is checked
+    again, then the work is handed to a worker thread that owns it from then on.
+
+    - Logs (.log/.jsonl/.ndjson): checked, parsed and stored as LogEntry rows in
+      one transaction. The original file is not kept.
+    - Runbooks (.pdf/.txt/.md): saved, chunked and embedded.
+    """
+    try:
+        require_role(membership, models.WorkspaceRole.ADMIN)
+        if settings.UPLOADS_REQUIRE_GLOBAL_ADMIN and not current_user.is_admin:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Not enough permissions (admin required)",
+            )
+
+        if not file.filename:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="File must have a name.")
+
+        doc_type = detect_document_type(file)
+        if doc_type not in (models.DocumentType.LOG, models.DocumentType.RUNBOOK):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Unsupported file type. Please upload .log, .jsonl, .ndjson, .pdf, .txt, or .md files.",
+            )
+
+        try:
+            clean_title = log_ingestion.clean_title(title)
+            clean_service = log_ingestion.clean_upload_service(service)
+        except log_ingestion.IngestError as exc:
+            return exc.response()
+        original_filename = log_ingestion.clean_filename(file.filename)
+        extension = os.path.splitext(file.filename)[1][:10]
+        if not re.fullmatch(r"\.[A-Za-z0-9]*", extension):
+            extension = ""
+
+        # Hand the file to the worker. FastAPI closes the form's files when this request
+        # ends, even if it is cancelled; a stand-in takes the original's place so that
+        # cannot close the file under the worker, which closes it itself.
+        owned_file = file.file
+        file.file = tempfile.SpooledTemporaryFile(max_size=1024)
+        slot = request.scope.get(SCOPE_SLOT)
+        if slot is not None:
+            slot.handed_off = True  # the worker releases it when the work is done
+
+        # Everything below blocks (hashing, parsing, embeddings, database), so it
+        # runs in a worker thread. shield(): if this request is cancelled the worker
+        # carries on and finishes (or rolls back) on its own.
+        state = {"abandoned": False}
+        worker = asyncio.ensure_future(
+            run_in_threadpool(
+                _worker,
+                doc_type,
+                owned_file,
+                slot,
+                current_user.id,
+                membership.workspace_id,
+                extension=extension,
+                title=clean_title,
+                original_filename=original_filename,
+                service=clean_service,
+            )
         )
-        .filter(models.LogEntry.document_id == document_id)
-        .first()
-    )
-    first_log_time, last_log_time = time_range if time_range else (None, None)
+        worker.add_done_callback(lambda future: _worker_finished(state, future))
+        try:
+            return await asyncio.shield(worker)
+        except asyncio.CancelledError:
+            state["abandoned"] = True
+            raise
+        except Exception as exc:
+            return log_ingestion.error_response(exc)
+    finally:
+        await file.close()
 
-    # 3. Count by log level
-    level_counts = (
-        db.query(models.LogEntry.level, func.count(models.LogEntry.id))
-        .filter(models.LogEntry.document_id == document_id)
-        .group_by(models.LogEntry.level)
-        .order_by(func.count(models.LogEntry.id).desc())
-        .all()
-    )
-
-    # Format: {"INFO": 100, "ERROR": 20, "WARN": 5}
-    formatted_level_counts = {level: count for level, count in level_counts if level is not None}
-    # Include entries without a recognized level
-    if None in [lc[0] for lc in level_counts]:
-        formatted_level_counts["UNKNOWN_LEVEL"] = next(
-            (lc[1] for lc in level_counts if lc[0] is None), 0
-        )
-
-    # 4. Cluster common messages (top N)
-    message_clusters = (
-        db.query(models.LogEntry.message, func.count(models.LogEntry.id))
-        .filter(models.LogEntry.document_id == document_id)
-        .group_by(models.LogEntry.message)
-        .order_by(func.count(models.LogEntry.id).desc())
-        .limit(10)  # Get top 10 most frequent messages
-        .all()
-    )
-    # Format: [{"message": "Database timeout", "count": 150}, ...]
-    formatted_message_clusters = [{"message": msg, "count": count} for msg, count in message_clusters]
-
-    return {
-        "document_id": document_id,
-        "total_log_entries": total_entries,
-        "first_log_entry_at": first_log_time.isoformat() if first_log_time else None,
-        "last_log_entry_at": last_log_time.isoformat() if last_log_time else None,
-        "level_counts": formatted_level_counts,
-        "top_message_clusters": formatted_message_clusters,
-    }
 
 #phase 3
 @app.get("/search/runbooks", response_model=dict)
@@ -1130,7 +1108,7 @@ def search_runbooks(
     query: str,
     db: DbSessionDep,
     membership: MembershipDep,
-    top_k: int = 5,
+    top_k: Annotated[int, Query(ge=1, le=20)] = 5,
     threshold: float = 0.0,
 ):
     """
@@ -1163,14 +1141,15 @@ async def ask_incident_assistant(
     question: Annotated[str, Form(...)],
     db: DbSessionDep,
     membership: MembershipDep,
-    top_k_chunks: int = None,
+    top_k_chunks: Annotated[Optional[int], Query(ge=1, le=rag.MAX_RUNBOOK_CHUNKS)] = None,
 ):
     """
-    Ask a question about an incident, answered from the runbook corpus.
+    Ask a question about an incident, answered from the workspace's runbooks and logs.
 
-    Flow: retrieve -> build a numbered context block -> call the configured LLM
-    -> persist the question and answer for analytics.
+    Flow: check access -> retrieve -> build a bounded, redacted prompt (rag.py)
+    -> call the configured LLM -> check access again -> save the question and answer.
     """
+    began = time.perf_counter()
     incident = _incident_in_workspace_or_404(db, incident_id, membership.workspace_id)
     require_role(membership, models.WorkspaceRole.MEMBER)
 
@@ -1180,91 +1159,130 @@ async def ask_incident_assistant(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Question cannot be empty.",
         )
+    if len(question) > rag.MAX_QUESTION_CHARS:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=f"The question is too long. The limit is {rag.MAX_QUESTION_CHARS} characters.",
+        )
+    # Masked before anything else, so a pasted secret is neither sent nor stored.
+    question = rag.clean(question)
 
-    top_k = top_k_chunks or settings.TOP_K_CHUNKS
+    top_k = min(top_k_chunks or settings.TOP_K_CHUNKS, rag.MAX_RUNBOOK_CHUNKS)
 
     # Retrieval happens off the event loop: embedding a query is CPU-bound and
     # would otherwise block every other request on this worker.
     relevant_chunks = await asyncio.to_thread(
         retrieve_relevant_chunks, db, question, incident.workspace_id, top_k
     )
-
-    # Searching previously uploaded logs for related historical patterns.
-    relevant_log_patterns = await asyncio.to_thread(
-        retrieve_relevant_log_patterns,
-        db,
-        question,
-        incident,
-        5,
+    found_patterns = await asyncio.to_thread(
+        retrieve_relevant_log_patterns, db, question, incident, rag.MAX_LOG_PATTERNS
     )
-    log_context = build_log_context(relevant_log_patterns)
 
-    if relevant_chunks:
-        context_block, citations = llm.build_context_block(relevant_chunks)
+    incident_record, incident_withheld = rag.build_incident(incident.title, incident.description)
+    runbook_records, citations, omitted_chunks = rag.build_runbook_context(relevant_chunks)
+    patterns, log_records = rag.select_log_evidence(found_patterns)
+    evidence = rag.build_evidence(incident_record, runbook_records, log_records)
+    workspace_id, user_id = membership.workspace_id, membership.user_id
+    # Give the connection back: the model can take minutes, and nothing is pending.
+    db.rollback()
+
+    # Only our own words and the engineer's question; everything else is evidence.
+    if citations:
         system_prompt = llm.GROUNDED_SYSTEM_PROMPT
-        user_prompt = (
-            f"Incident: {incident.title}\n"
-            f"Incident description: {incident.description or 'not provided'}\n\n"
-            f"Question: {question}\n\n"
-            f"Official runbook context:\n{context_block}\n\n"
-            f"Related historical log patterns:\n{log_context}\n\n"
-            "Use the runbook as the primary troubleshooting source. "
-            "Use historical logs only as supporting evidence about patterns "
-            "that occurred before. Do not claim a historical pattern is the "
-            "confirmed cause of the current incident."
+        task = (
+            "Use the runbook excerpts as the primary troubleshooting source and cite "
+            "them like [1]. Use log records only as supporting evidence about patterns "
+            "that occurred before. Do not claim a log pattern is the confirmed cause "
+            "of the current incident."
         )
         grounded = True
         message = (
             "Answer generated from runbook context and related historical "
             "log patterns."
-            if relevant_log_patterns
+            if patterns
             else "Answer generated from runbook context."
         )
     else:
-        context_block, citations = "", []
         system_prompt = llm.UNGROUNDED_SYSTEM_PROMPT
-        user_prompt = (
-            f"Incident: {incident.title}\n"
-            f"Incident description: {incident.description or 'not provided'}\n\n"
-            f"Question: {question}\n\n"
-            "No relevant runbook guidance was retrieved.\n\n"
-            f"Related historical log patterns:\n{log_context}\n\n"
-            "Historical logs are supporting evidence only. Explain that no "
-            "official runbook guidance was found, and do not present a "
-            "historical pattern as the confirmed cause of the current incident."
+        task = (
+            "No relevant runbook guidance was retrieved. Say that no official runbook "
+            "guidance was found. Log records are supporting evidence only; do not "
+            "present a log pattern as the confirmed cause of the current incident."
         )
         grounded = False
         message = (
             "No runbook content cleared the similarity threshold. "
             "Related historical log patterns were included as supporting evidence."
-            if relevant_log_patterns
+            if patterns
             else (
                 "No runbook content or related historical log patterns were found. "
                 "Answer is general guidance only."
             )
         )
+    user_prompt = f"Question from the engineer: {question}\n\n{task}"
+    prompt_chars = len(system_prompt) + len(evidence) + len(user_prompt)
 
-    result = await llm.generate(system_prompt, user_prompt)
+    retrieved = time.perf_counter()
+    result = await llm.generate(system_prompt, user_prompt, evidence)
+    generated = time.perf_counter()
 
-    # Persist once, after we have the answer. The old code committed the
-    # question first and then committed again with the answer, doubling the
-    # writes on every single request.
+    # What the model wrote is not trusted either.
+    checked = safety.check_answer(
+        result.text,
+        [(int(record["ref"]), record["text"]) for record in runbook_records],
+        "\n".join(
+            [question, incident_record["title"], incident_record["description"]]
+            + [record["recorded_message"] for record in log_records]
+        ),
+    )
+    answer = checked.answer
+    withheld = (
+        (["incident"] if incident_withheld else [])
+        + [str(c["source_number"]) for c in citations if c["withheld"]]
+        + [p["reference"] for p in patterns if p["withheld"]]
+    )
+    if withheld and not result.degraded:
+        answer += (
+            "\n\nSafety notice: some evidence contained text addressed to an AI assistant "
+            f"({', '.join(withheld)}). That text was not sent to the model. Check the source."
+        )
+
+    # Access may have been withdrawn while the model was working.
+    current = find_membership(db, user_id, workspace_id)
+    if current is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Workspace not found.")
+    require_role(current, models.WorkspaceRole.MEMBER)
+
+    # Persist once, after we have the answer.
     question_log = models.QuestionLog(
         incident_id=incident_id,
-        user_id=membership.user_id,
+        user_id=user_id,
         question=question,
-        ai_answer=result.text,
-        workspace_id=incident.workspace_id,
+        ai_answer=answer,
+        workspace_id=workspace_id,
     )
     db.add(question_log)
     db.commit()
     db.refresh(question_log)
 
+    # Sizes and timings only: never the question, the evidence or the answer.
+    ask_logger.info(
+        "ask workspace=%s incident=%s chunks=%d patterns=%d prompt_chars=%d retrieval_ms=%.0f llm_ms=%.0f "
+        "degraded=%s safety=%s withheld=%d",
+        workspace_id, incident_id, len(citations), len(patterns), prompt_chars,
+        (retrieved - began) * 1000, (generated - retrieved) * 1000, result.degraded, checked.status, len(withheld),
+    )
+
     return {
         "incident_id": incident_id,
         "question_log_id": question_log.id,
         "question": question,
-        "answer": result.text,
+        "answer": answer,
+        "safety": {
+            "status": checked.status,
+            "destructive_commands": checked.findings,
+            "withheld_evidence": withheld,
+        },
         "citations": citations,
         "grounded": grounded,
         "llm": {
@@ -1272,14 +1290,18 @@ async def ask_incident_assistant(
             "model": result.model,
             "degraded": result.degraded,
             "error": result.error,
+            "input_tokens": result.input_tokens,
+            "output_tokens": result.output_tokens,
         },
         "retrieval": {
             "backend": "pgvector" if settings.use_pgvector else "python",
             "threshold": settings.SIMILARITY_THRESHOLD,
             "chunks_used": len(citations),
-            "historical_log_patterns_used": len(relevant_log_patterns),
+            "historical_log_patterns_used": len(patterns),
+            "chunks_omitted": omitted_chunks,
+            "prompt_chars": prompt_chars,
         },
-        "historical_log_patterns": relevant_log_patterns,
+        "historical_log_patterns": patterns,
         "message": message,
     }
 
@@ -1367,15 +1389,19 @@ def analytics_summary(
 
     total_chunks = (
         db.query(func.count(models.DocumentChunk.id))
-        .join(models.Document, models.Document.id == models.DocumentChunk.document_id)
-        .filter(models.Document.workspace_id == workspace_id)
+        .join(
+            models.Document,
+            (models.Document.id == models.DocumentChunk.document_id)
+            & (models.Document.workspace_id == models.DocumentChunk.workspace_id),
+        )
+        .filter(models.DocumentChunk.workspace_id == workspace_id, models.Document.workspace_id == workspace_id)
         .scalar()
         or 0
     )
     total_log_entries = (
         db.query(func.count(models.LogEntry.id))
         .join(models.Document, models.Document.id == models.LogEntry.document_id)
-        .filter(models.Document.workspace_id == workspace_id)
+        .filter(models.LogEntry.workspace_id == workspace_id, models.Document.workspace_id == workspace_id)
         .scalar()
         or 0
     )

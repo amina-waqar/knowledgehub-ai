@@ -2,6 +2,7 @@ import pytest
 from fastapi.routing import APIRoute
 
 import main
+from config import settings
 from auth import get_current_user
 from conftest import SAMPLE_LOG, SAMPLE_RUNBOOK, ask, create_incident, login, upload
 
@@ -160,7 +161,7 @@ def test_member_management_rules(client, make_user, user_headers, other_user_hea
     assert client.delete(f"/workspaces/{team}/members/{alice_id}", headers=carol).status_code == 400
 
 
-def test_upload_needs_global_admin_and_workspace_admin(client, make_user, admin_headers, user_headers):
+def test_upload_needs_workspace_admin(client, make_user, admin_headers, user_headers):
     team = new_workspace(client, user_headers)
     add_member(client, user_headers, team, "admin_user", role="member")
 
@@ -168,9 +169,17 @@ def test_upload_needs_global_admin_and_workspace_admin(client, make_user, admin_
     as_non_admin_owner = upload(client, in_workspace(user_headers, team), "app.log", SAMPLE_LOG)
     in_own_workspace = upload(client, admin_headers, "app.log", SAMPLE_LOG)
 
-    assert as_plain_member.status_code == 403
-    assert as_non_admin_owner.status_code == 403
+    assert as_plain_member.status_code == 403, "a global admin is still only a member here"
+    assert as_non_admin_owner.status_code == 201
     assert in_own_workspace.status_code == 201
+
+
+def test_global_admin_switch_restricts_uploads(client, make_user, admin_headers, user_headers, monkeypatch):
+    monkeypatch.setattr(settings, "UPLOADS_REQUIRE_GLOBAL_ADMIN", True)
+
+    assert upload(client, user_headers, "app.log", SAMPLE_LOG).status_code == 403
+    assert upload(client, user_headers, "guide.md", SAMPLE_RUNBOOK).status_code == 403
+    assert upload(client, admin_headers, "app.log", SAMPLE_LOG).status_code == 201
 
 
 def test_documents_and_summaries_are_isolated(client, admin_headers, user_headers):

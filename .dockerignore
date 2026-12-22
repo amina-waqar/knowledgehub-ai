@@ -6,5 +6,6 @@ venv/
 *.sqlite
 *.db
 uploaded_files/
+manual_check_uploads/
 .vscode/
 .env

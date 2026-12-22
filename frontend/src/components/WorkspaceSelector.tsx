@@ -9,6 +9,8 @@ type WorkspaceSelectorProps = {
   onCreate: (name: string) => Promise<void>
 }
 
+const LONG_NAME = 20
+
 function WorkspaceSelector({
   workspaces,
   currentWorkspaceId,
@@ -62,6 +64,7 @@ function WorkspaceSelector({
         value={currentWorkspaceId ?? ''}
         onChange={(event) => onSelect(Number(event.target.value))}
         disabled={workspaces.length === 0}
+        title={currentWorkspace?.name}
       >
         {workspaces.map((workspace) => (
           <option key={workspace.id} value={workspace.id}>
@@ -69,6 +72,11 @@ function WorkspaceSelector({
           </option>
         ))}
       </select>
+
+      {/* A select cuts a long name short; show the whole of it. */}
+      {currentWorkspace && currentWorkspace.name.length > LONG_NAME && (
+        <p className="workspace-full-name">{currentWorkspace.name}</p>
+      )}
 
       {currentWorkspace && (
         <p className="workspace-role">Your role: {currentWorkspace.role}</p>

@@ -57,7 +57,8 @@ describe('App workspaces', () => {
     expect(await screen.findByText('Checkout latency')).toBeInTheDocument()
     const incidentCalls = fetchMock.mock.calls.filter(([url]) => url === '/incidents')
     expect(incidentCalls.every(([, init]) => header(init, 'X-Workspace-Id') === '1')).toBe(true)
-    expect(screen.getByText("alice's workspace", { selector: 'strong' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Workspace')).toHaveDisplayValue("alice's workspace")
+    expect(screen.getByText('Your role: owner')).toBeInTheDocument()
   })
 
   it('switching workspace reloads incidents and remembers the choice', async () => {

@@ -127,7 +127,8 @@ def test_me_rejects_token_whose_username_does_not_match_user_id(client, make_use
     assert response.status_code == 401
 
 
-def test_admin_claim_in_token_is_not_trusted(client, make_user):
+def test_admin_claim_in_token_is_not_trusted(client, make_user, monkeypatch):
+    monkeypatch.setattr(settings, "UPLOADS_REQUIRE_GLOBAL_ADMIN", True)
     user = make_user("alice")
     token = main.create_access_token({"sub": "alice", "user_id": user.id, "is_admin": True})
     headers = {"Authorization": f"Bearer {token}"}

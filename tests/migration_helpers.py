@@ -68,6 +68,8 @@ def reset_postgres(url: str) -> None:
         raise RuntimeError(f"Refusing to reset '{database}': TEST_POSTGRES_URL must name a test database.")
     engine = create_engine(url)
     with engine.begin() as connection:
+        # A test that leaves a transaction open would otherwise make this wait forever.
+        connection.execute(text("SET LOCAL lock_timeout = '30s'"))
         connection.execute(text("DROP SCHEMA public CASCADE"))
         connection.execute(text("CREATE SCHEMA public"))
     engine.dispose()

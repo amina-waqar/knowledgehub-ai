@@ -17,16 +17,21 @@ async function logIn(page: Page, username: string) {
   await expect(page.getByLabel('Workspace', { exact: true })).toBeEnabled()
 }
 
+// The sidebar's select shows the active workspace.
+async function expectWorkspace(page: Page, name: string) {
+  await expect(page.getByLabel('Workspace', { exact: true }).locator('option:checked')).toHaveText(name)
+}
+
 async function createIncident(page: Page, title: string) {
   await page.getByLabel('Title', { exact: true }).fill(title)
   await page.getByRole('button', { name: 'Create Incident' }).click()
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
-  await page.getByRole('button', { name: '← Back to incidents' }).click()
+  await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('button', { name: 'Incidents' }).click()
 }
 
 async function switchWorkspace(page: Page, name: string) {
   await page.getByLabel('Workspace', { exact: true }).selectOption({ label: name })
-  await expect(page.locator('.workspace-context')).toContainText(name)
+  await expectWorkspace(page, name)
 }
 
 async function apiAs(page: Page, request: APIRequestContext) {
@@ -51,7 +56,7 @@ test('incidents stay private to a workspace until it is shared', async ({ browse
 
   // Alice works in her personal workspace.
   await logIn(alice, 'alice')
-  await expect(alice.locator('.workspace-context')).toContainText("alice's workspace")
+  await expectWorkspace(alice, "alice's workspace")
   await createIncident(alice, 'Alice checkout outage')
   await expect(alice.getByText('Alice checkout outage')).toBeVisible()
 
@@ -70,7 +75,7 @@ test('incidents stay private to a workspace until it is shared', async ({ browse
   await alice.getByRole('button', { name: '+ New workspace' }).click()
   await alice.getByLabel('New workspace name').fill('Payments team')
   await alice.getByRole('button', { name: 'Create', exact: true }).click()
-  await expect(alice.locator('.workspace-context')).toContainText('Payments team')
+  await expectWorkspace(alice, 'Payments team')
   await expect(alice.getByText('No incidents found.')).toBeVisible()
   await createIncident(alice, 'Card declines')
 
@@ -103,7 +108,7 @@ test('incidents stay private to a workspace until it is shared', async ({ browse
   await expect(alice.getByRole('heading', { name: 'bob' })).toHaveCount(0)
 
   await bob.reload()
-  await expect(bob.locator('.workspace-context')).toContainText("bob's workspace")
+  await expectWorkspace(bob, "bob's workspace")
   await expect(bob.getByLabel('Workspace', { exact: true }).locator('option')).toHaveText(["bob's workspace"])
   expect((await bobApi('GET', '/incidents', teamId)).status()).toBe(404)
 })

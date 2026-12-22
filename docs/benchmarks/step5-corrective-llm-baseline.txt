@@ -1,0 +1,9 @@
+LLM latency baseline, 2026-12-15. llama3.2:3b Q4_K_M, Ollama 0.40.22, CPU only (0 bytes on GPU), 8 logical CPUs, Windows.
+temperature 0.2, num_predict 800, num_ctx 8192, seed 1234. Per-request data: step5-corrective-llm-baseline.json
+python scripts/benchmark_llm.py <out.json>
+| | load s | prompt eval s | first token s | generation s | total s | input tok | output tok | tok/s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| cold n=3 | 3.5 (3.4–3.7) | 13.5 (13.1–18.5) | 17.0 (16.8–22.0) | 5.8 (3.7–6.7) | 23.7 (20.5–27.7) | 697.0 (628.0–840.0) | 73.0 (51.0–90.0) | 13.5 (12.7–13.9) |
+| warm n=25 | 0.0 (0.0–0.0) | 14.3 (11.3–18.3) | 14.4 (11.3–18.3) | 5.6 (3.6–10.3) | 19.6 (14.9–28.6) | 693.0 (546.0–838.0) | 73.0 (48.0–128.0) | 13.2 (12.3–14.3) |
+| cached n=5 | 0.0 (0.0–0.1) | 0.1 (0.1–0.1) | 0.1 (0.1–0.1) | 7.3 (3.7–10.6) | 7.5 (3.8–10.7) | 694.0 (548.0–837.0) | 96.0 (51.0–138.0) | 13.3 (13.1–13.6) |
+Retrieval ms (median of 10): database pool 64, redis latency 31, nginx 502 26, payment timeouts 29, auth failures 26

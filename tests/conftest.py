@@ -9,6 +9,7 @@ import zlib
 TEST_ENV = {
     "SECRET_KEY": "test-only-secret-key",
     "DATABASE_URL": "sqlite:///:memory:",
+    "UPLOAD_DIR": "",
     "USE_PGVECTOR": "false",
     "LLM_PROVIDER": "mock",
     "LLM_MODEL": "",

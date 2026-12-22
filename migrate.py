@@ -13,9 +13,10 @@ from alembic import command
 from alembic.config import Config
 from alembic.runtime.migration import MigrationContext
 from alembic.script import ScriptDirectory
-from sqlalchemy import create_engine, inspect
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import Engine
 
+import models
 from config import settings
 from database import wait_for_database
 
@@ -57,6 +58,18 @@ def current_revision(engine: Engine) -> str | None:
 def is_up_to_date(engine: Engine) -> bool:
     head = ScriptDirectory.from_config(alembic_config()).get_current_head()
     return current_revision(engine) == head
+
+
+def missing_triggers(engine: Engine) -> list[str]:
+    """
+    Required SQLite triggers the database does not have. Migrations are recorded
+    by revision only, so a database can be at head and still lack them.
+    """
+    if engine.dialect.name != "sqlite":
+        return []
+    with engine.connect() as connection:
+        existing = set(connection.execute(text("SELECT name FROM sqlite_master WHERE type = 'trigger'")).scalars())
+    return sorted(set(models.WORKSPACE_SQLITE_TRIGGERS) - existing)
 
 
 def missing_baseline_columns(engine: Engine) -> list[str]:

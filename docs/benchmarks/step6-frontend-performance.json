@@ -1,0 +1,33 @@
+{
+  "entries": 50000,
+  "repeats": 10,
+  "initial_load": {
+    "median_ms": 63,
+    "max_ms": 92,
+    "requests": 3
+  },
+  "open_documents": {
+    "ms": 65,
+    "requests": 1
+  },
+  "open_explorer": {
+    "ms": 205,
+    "requests": 2
+  },
+  "severity_filter": {
+    "median_ms": 92,
+    "max_ms": 112,
+    "requests": 1
+  },
+  "typed_search": {
+    "median_ms": 935,
+    "max_ms": 979,
+    "requests": 1
+  },
+  "next_page": {
+    "median_ms": 100,
+    "max_ms": 125,
+    "requests": 1
+  },
+  "entries_response_bytes": 10481
+}

@@ -13,6 +13,8 @@ type WorkspaceMembersProps = {
   token: string
   workspace: Workspace
   currentUserId: number | null
+  // Told the status of a refused request, to end the session or reload access.
+  onRefused?: (status: number) => void
 }
 
 // The parent renders this with key={workspace.id}, so switching workspaces
@@ -21,6 +23,7 @@ function WorkspaceMembers({
   token,
   workspace,
   currentUserId,
+  onRefused,
 }: WorkspaceMembersProps) {
   const [members, setMembers] = useState<WorkspaceMember[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -40,6 +43,7 @@ function WorkspaceMembers({
     })
       .then(async (response) => {
         if (!response.ok) {
+          onRefused?.(response.status)
           throw new Error(await errorMessage(response, 'Could not load members'))
         }
         return response.json()
@@ -54,7 +58,7 @@ function WorkspaceMembers({
       .finally(() => {
         setIsLoading(false)
       })
-  }, [token, workspace.id])
+  }, [token, workspace.id, onRefused])
 
   useEffect(() => {
     loadMembers()
@@ -84,6 +88,7 @@ function WorkspaceMembers({
       )
 
       if (!response.ok) {
+        onRefused?.(response.status)
         throw new Error(await errorMessage(response, 'Could not add member'))
       }
 
@@ -111,6 +116,7 @@ function WorkspaceMembers({
     )
 
     if (!response.ok) {
+      onRefused?.(response.status)
       setActionError(await errorMessage(response, 'Could not remove member'))
       return
     }
@@ -129,73 +135,81 @@ function WorkspaceMembers({
   }
 
   return (
-    <section className="workspace-members">
+    <>
       {canManage && (
-        <form className="upload-form" onSubmit={addMember}>
+        <form className="panel section" onSubmit={addMember}>
           <h2>Add Member</h2>
 
-          <label htmlFor="member-username">Username</label>
-          <input
-            id="member-username"
-            type="text"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-            placeholder="Example: jsmith"
-          />
+          <div className="member-form">
+            <div className="field">
+              <label htmlFor="member-username">Username</label>
+              <input
+                id="member-username"
+                className="input"
+                type="text"
+                value={username}
+                onChange={(event) => setUsername(event.target.value)}
+                placeholder="Example: jsmith"
+              />
+            </div>
 
-          <label htmlFor="member-role">Role</label>
-          <select
-            id="member-role"
-            value={role}
-            onChange={(event) => setRole(event.target.value as WorkspaceRole)}
-          >
-            <option value="member">Member: can create incidents and ask</option>
-            <option value="viewer">Viewer: read only</option>
-            {isOwner && (
-              <option value="admin">Admin: can also manage members</option>
-            )}
-          </select>
+            <div className="field">
+              <label htmlFor="member-role">Role</label>
+              <select
+                id="member-role"
+                className="select"
+                value={role}
+                onChange={(event) => setRole(event.target.value as WorkspaceRole)}
+              >
+                <option value="member">Member: can create incidents and ask</option>
+                <option value="viewer">Viewer: read only</option>
+                {isOwner && <option value="admin">Admin: can also manage members</option>}
+              </select>
+            </div>
 
-          <button type="submit" disabled={isSaving || !username.trim()}>
-            {isSaving ? 'Adding...' : 'Add Member'}
-          </button>
+            <button type="submit" className="btn btn-primary" disabled={isSaving || !username.trim()}>
+              {isSaving ? 'Adding...' : 'Add Member'}
+            </button>
+          </div>
         </form>
       )}
 
       {actionError && <p className="error-message">{actionError}</p>}
 
-      <h2>Members</h2>
+      <section className="section" aria-label="Members">
+        <h2>Members</h2>
 
-      {isLoading ? (
-        <p>Loading members...</p>
-      ) : loadError ? (
-        <p className="error-message">{loadError}</p>
-      ) : members.length === 0 ? (
-        <p>No members found.</p>
-      ) : (
-        <ul className="member-list">
-          {members.map((member) => (
-            <li key={member.user_id} className="document-card member-card">
-              <h3>{member.username}</h3>
-              <p>
-                <strong>Role:</strong> {member.role}
-              </p>
+        {isLoading ? (
+          <p className="state" role="status">
+            Loading members...
+          </p>
+        ) : loadError ? (
+          <p className="error-message">{loadError}</p>
+        ) : members.length === 0 ? (
+          <p className="state">No members found.</p>
+        ) : (
+          <ul className="member-list">
+            {members.map((member) => (
+              <li key={member.user_id} className="member-row">
+                <h3>{member.username}</h3>
+                <span className="role">Role: {member.role}</span>
 
-              {canRemove(member) && (
-                <button
-                  type="button"
-                  className="member-remove-button"
-                  onClick={() => removeMember(member)}
-                  aria-label={`Remove ${member.username}`}
-                >
-                  Remove
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+                {canRemove(member) && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-danger-outline"
+                    onClick={() => removeMember(member)}
+                    aria-label={`Remove ${member.username}`}
+                  >
+                    Remove
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </>
   )
 }
 

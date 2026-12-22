@@ -21,7 +21,7 @@ from migration_helpers import (
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LOCAL_DATABASE = PROJECT_ROOT / "policy_assistant.db"
-HEAD_REVISION = "0002_workspaces"
+HEAD_REVISION = "0003_log_ingestion"
 
 
 def make_legacy_database(path: Path) -> str:
@@ -178,10 +178,10 @@ def test_fresh_postgres_database_migrates_twice_with_pgvector(monkeypatch):
         for order, vector in enumerate([far, near]):
             connection.execute(
                 text(
-                    "INSERT INTO document_chunks (document_id, chunk_text, chunk_order, embedding) "
-                    "VALUES (:document_id, :chunk_text, :chunk_order, CAST(:embedding AS vector))"
+                    "INSERT INTO document_chunks (document_id, workspace_id, chunk_text, chunk_order, embedding) "
+                    "VALUES (:document_id, :workspace_id, :chunk_text, :chunk_order, CAST(:embedding AS vector))"
                 ),
-                {"document_id": document_id, "chunk_text": f"chunk {order}", "chunk_order": order, "embedding": str(vector)},
+                {"document_id": document_id, "workspace_id": workspace_id, "chunk_text": f"chunk {order}", "chunk_order": order, "embedding": str(vector)},
             )
         closest = connection.execute(
             text(

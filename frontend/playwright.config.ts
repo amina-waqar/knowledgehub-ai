@@ -13,6 +13,8 @@ const python =
 const databaseFile = path
   .join(os.tmpdir(), `loglens-e2e-${Date.now()}.db`)
   .replace(/\\/g, '/')
+// Uploaded files go next to it, so a run never writes into the project.
+const uploadDirectory = `${databaseFile}-uploads`
 
 export default defineConfig({
   testDir: './e2e',
@@ -33,8 +35,13 @@ export default defineConfig({
     env: {
       ...process.env,
       DATABASE_URL: `sqlite:///${databaseFile}`,
+      UPLOAD_DIR: uploadDirectory,
       SECRET_KEY: 'e2e-only-secret-key',
       LLM_PROVIDER: 'mock',
+      // Otherwise a value from the real .env would change who may upload.
+      UPLOADS_REQUIRE_GLOBAL_ADMIN: 'false',
+      USE_PGVECTOR: 'false',
+      HF_HUB_OFFLINE: '1',
       // Set explicitly so values from the real .env are never used.
       BOOTSTRAP_ADMIN_USERNAME: 'e2e_admin',
       BOOTSTRAP_ADMIN_EMAIL: 'e2e_admin@example.com',
