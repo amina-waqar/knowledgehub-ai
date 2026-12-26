@@ -1,0 +1,193 @@
+{
+ "dataset": "medium-heldout-s2",
+ "notice_delay_minutes": 8,
+ "rows": {
+  "investigation/text": {
+   "p3": 0.4242424242424242,
+   "p5": 0.27272727272727276,
+   "returned_precision": 0.7571428571428572,
+   "recall5": 0.37575757575757573,
+   "rr": 0.6363636363636364,
+   "instance_hit5": 0.09090909090909091,
+   "n": 11
+  },
+  "investigation/timed": {
+   "p3": 0.42424242424242425,
+   "p5": 0.29090909090909095,
+   "returned_precision": 0.325,
+   "recall5": 0.3939393939393939,
+   "rr": 0.6590909090909091,
+   "instance_hit5": 0.6363636363636364,
+   "n": 11
+  },
+  "keyword/text": {
+   "p3": 0.5151515151515151,
+   "p5": 0.5272727272727272,
+   "returned_precision": 0.825,
+   "recall5": 0.18787878787878787,
+   "rr": 0.6363636363636364,
+   "instance_hit5": 0.2727272727272727,
+   "n": 11
+  },
+  "keyword/timed": {
+   "p3": 0.5151515151515151,
+   "p5": 0.5272727272727272,
+   "returned_precision": 0.825,
+   "recall5": 0.18787878787878787,
+   "rr": 0.6363636363636364,
+   "instance_hit5": 0.2727272727272727,
+   "n": 11
+  },
+  "severity/text": {
+   "p3": 0.0,
+   "p5": 0.0,
+   "returned_precision": 0.0,
+   "recall5": 0.0,
+   "rr": 0.0,
+   "instance_hit5": 0.0,
+   "n": 11
+  },
+  "severity/timed": {
+   "p3": 0.0,
+   "p5": 0.0,
+   "returned_precision": 0.0,
+   "recall5": 0.0,
+   "rr": 0.0,
+   "instance_hit5": 0.0,
+   "n": 11
+  },
+  "window/timed": {
+   "p3": 0.0,
+   "p5": 0.0,
+   "returned_precision": 0.0,
+   "recall5": 0.0,
+   "rr": 0.0,
+   "instance_hit5": 0.0,
+   "n": 11
+  }
+ },
+ "strength": {
+  "timed": {
+   "sufficient": {
+    "strong": 5,
+    "partial": 3,
+    "none": 1
+   },
+   "ambiguous": {
+    "strong": 1
+   },
+   "partial": {
+    "partial": 1
+   },
+   "insufficient": {
+    "partial": 1
+   }
+  },
+  "text": {
+   "sufficient": {
+    "partial": 5,
+    "none": 4
+   },
+   "ambiguous": {
+    "partial": 1
+   },
+   "partial": {
+    "partial": 1
+   },
+   "insufficient": {
+    "none": 1
+   }
+  }
+ },
+ "by_style": {
+  "misleading": {
+   "p5": 0.0,
+   "n": 2
+  },
+  "nontechnical": {
+   "p5": 0.13333333333333333,
+   "n": 3
+  },
+  "precise": {
+   "p5": 0.52,
+   "n": 5
+  },
+  "vague": {
+   "p5": 0.2,
+   "n": 1
+  }
+ },
+ "failures": [
+  [
+   "inc-003",
+   "resource_exhaustion",
+   "vague",
+   "partial",
+   [
+    "upstream_502",
+    "upstream_429",
+    "payment_failed",
+    "worker_oom"
+   ]
+  ],
+  [
+   "inc-006",
+   "deployment_regression",
+   "nontechnical",
+   "strong",
+   [
+    "npe_mapper",
+    "payment_failed",
+    "bg_pay_2",
+    "bg_orders_2",
+    "orders_slow"
+   ]
+  ],
+  [
+   "inc-007",
+   "cert_expiry",
+   "nontechnical",
+   "none",
+   []
+  ],
+  [
+   "inc-008",
+   "cache_latency",
+   "misleading",
+   "partial",
+   [
+    "db_conn_limit",
+    "slow_query",
+    "upstream_502",
+    "disk_warn",
+    "upstream_429"
+   ]
+  ],
+  [
+   "inc-009",
+   "upstream_partial",
+   "nontechnical",
+   "partial",
+   [
+    "gw_502_checkout",
+    "db_conn_limit",
+    "orders_slow",
+    "fatal_cron",
+    "gw_500_orders"
+   ]
+  ],
+  [
+   "inc-012",
+   "cache_latency",
+   "misleading",
+   "partial",
+   [
+    "upstream_502",
+    "disk_warn",
+    "upstream_429",
+    "payment_failed",
+    "bg_db_1"
+   ]
+  ]
+ ]
+}

@@ -1,6 +1,20 @@
 import { deferred, header, method, mockFetch, type MockReply } from './mockFetch'
 import type { Workspace } from '../types/Workspace'
 
+export const noEvidence = {
+  incident_id: 1,
+  investigation: {
+    strength: 'none',
+    window: { start: null, end: null, source: 'none', is_hypothesis: true },
+    services_mentioned: [],
+    services_in_evidence: [],
+    earliest_sign: null,
+    missing: [],
+    note: 'Scores rank evidence against each other.',
+  },
+  log_evidence: [],
+}
+
 export const ACME: Workspace = { id: 1, name: 'Acme', role: 'owner' }
 export const OTHER: Workspace = { id: 2, name: 'Other team', role: 'viewer' }
 
@@ -94,6 +108,8 @@ export function signedInApi(routes: Routes, workspaces: () => Workspace[] = () =
       }
     }
     if (url === '/logs/7/summary') return { body: summary }
+    if (url === '/logs/7/clusters') return { body: { document_id: 7, clusters: [], more: false } }
+    if (/^\/incidents\/\d+\/evidence$/.test(url)) return { body: noEvidence }
     return undefined
   })
 }

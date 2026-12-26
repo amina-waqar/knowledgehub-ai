@@ -13,6 +13,32 @@ export type LogEntry = {
   raw?: string | null
 }
 
+export type LogCluster = {
+  template: string | null
+  analysed: boolean
+  level: string
+  count: number
+  first_at: string | null
+  last_at: string | null
+  example_entry_id: number
+  example_message: string
+  // The message with ids, numbers and times replaced by placeholders: what the group is.
+  pattern?: string
+  condition?: 'failure' | 'degradation' | 'advisory' | 'change' | 'normal'
+  recurring?: boolean
+  service?: string | null
+  // "recorded" comes from the file; "inferred" is our guess from the shape of the line.
+  service_source?: 'recorded' | 'inferred' | null
+}
+
+export type LogClustersResponse = {
+  document_id: number
+  clusters: LogCluster[]
+  more: boolean
+  omitted?: number
+  scope?: 'problems' | 'all'
+}
+
 export type LogEntriesResponse = {
   document_id: number
   limit: number

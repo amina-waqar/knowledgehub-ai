@@ -5,6 +5,7 @@ export type Incident = {
   status: string
   severity: string | null
   created_at: string
+  started_at?: string | null
   creator_id: number
 }
 

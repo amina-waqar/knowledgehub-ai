@@ -39,6 +39,7 @@ from starlette.responses import JSONResponse
 
 import models
 from config import settings
+import clustering
 from log_parsing import clean_service, parse_lines, redact_text
 
 logger = logging.getLogger("loglens.ingest")
@@ -328,6 +329,10 @@ def lock_and_check_documents(
 
 # Storing
 
+# Distinct templates remembered per file while ingesting, to notice hash collisions.
+MAX_TRACKED_TEMPLATES = 100_000
+
+
 def insert_batch(db: Session, rows: list[dict]) -> None:
     db.execute(insert(models.LogEntry.__table__), rows)
 
@@ -337,6 +342,8 @@ def store_entries(db: Session, file: BinaryIO, document: models.Document, servic
     parser_stats: Counter = Counter()
     levels, statuses, flags, redactions, sample = Counter(), Counter(), Counter(), Counter(), Counter()
     records = 0
+    templates: dict[str, str] = {}
+    collisions = 0
     batch: list[dict] = []
     batch_size = max(1, settings.INGEST_BATCH_SIZE)
 
@@ -354,6 +361,11 @@ def store_entries(db: Session, file: BinaryIO, document: models.Document, servic
         redactions.update(record.redactions)
         if records <= DOMINANT_FORMAT_SAMPLE:
             sample[record.format] += 1
+        template = clustering.template_of(record.message)
+        digest = clustering.hash_template(template) if template else None
+        if digest and len(templates) < MAX_TRACKED_TEMPLATES:
+            if templates.setdefault(digest, template) != template:
+                collisions += 1
         batch.append({
             "document_id": document.id,
             "workspace_id": document.workspace_id,
@@ -366,6 +378,8 @@ def store_entries(db: Session, file: BinaryIO, document: models.Document, servic
             "raw": record.raw,
             "attributes": record.attributes,
             "parse_status": record.parse_status,
+            "template_hash": digest,
+            "correlation_id": clustering.correlation_id(record.raw),
         })
         if len(batch) >= batch_size:
             insert_batch(db, batch)
@@ -390,6 +404,14 @@ def store_entries(db: Session, file: BinaryIO, document: models.Document, servic
         "flags": dict(flags),
         "redactions": dict(redactions),
         "redactions_total": sum(redactions.values()),
+        # What clustering saw in this file; collisions are two different
+        # templates with one hash, which should stay at zero.
+        "templates": {
+            "version": clustering.TEMPLATE_VERSION,
+            "distinct": len(templates),
+            "collisions": collisions,
+            "tracking_limit_reached": len(templates) >= MAX_TRACKED_TEMPLATES,
+        },
     }
 
 

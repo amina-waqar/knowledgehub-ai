@@ -1,0 +1,310 @@
+2026-12-10T09:00:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:00:39Z INFO [cart-svc] GET /catalog/items/1794 200 32ms
+2026-12-10T09:00:41Z INFO [edge-lb] GET /catalog/search/6081 200 25ms
+2026-12-10T09:00:57Z INFO [cart-svc] GET /catalog/search/2684 200 28ms
+2026-12-10T09:01:18Z INFO [edge-lb] GET /static/app.js/7932 200 30ms
+2026-12-10T09:01:21Z INFO [acct-api] GET /catalog/items/9913 200 20ms
+2026-12-10T09:01:27Z INFO [acct-api] GET /health/1280 200 50ms
+2026-12-10T09:01:43Z INFO [cart-svc] GET /catalog/items/9301 200 41ms
+2026-12-10T09:01:54Z INFO [edge-lb] GET /catalog/search/7748 200 51ms
+2026-12-10T09:02:00Z INFO [acct-api] GET /catalog/search/6549 200 54ms
+2026-12-10T09:02:09Z INFO [cart-svc] GET /catalog/search/8035 200 57ms
+2026-12-10T09:02:21Z INFO [edge-lb] GET /health/3344 200 44ms
+2026-12-10T09:02:37Z INFO [edge-lb] GET /static/app.js/6343 200 9ms
+2026-12-10T09:02:44Z INFO [edge-lb] GET /static/app.js/5706 200 14ms
+2026-12-10T09:02:55Z INFO [edge-lb] GET /health/8300 200 32ms
+2026-12-10T09:03:15Z INFO [edge-lb] GET /catalog/items/7368 200 33ms
+2026-12-10T09:03:24Z INFO [cart-svc] GET /catalog/search/2091 200 48ms
+2026-12-10T09:03:25Z INFO [acct-api] GET /account/profile/1639 200 40ms
+2026-12-10T09:03:28Z INFO [acct-api] GET /catalog/items/5207 200 31ms
+2026-12-10T09:04:12Z INFO [acct-api] GET /account/profile/2233 200 56ms
+2026-12-10T09:04:39Z INFO [edge-lb] GET /catalog/items/6000 200 16ms
+2026-12-10T09:04:46Z INFO [edge-lb] GET /catalog/items/6522 200 13ms
+2026-12-10T09:05:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:05:05Z INFO [cart-svc] GET /catalog/items/4122 200 33ms
+2026-12-10T09:05:30Z INFO [acct-api] GET /catalog/search/6957 200 38ms
+2026-12-10T09:05:32Z INFO [cart-svc] GET /account/profile/5066 200 51ms
+2026-12-10T09:05:49Z INFO [edge-lb] GET /health/1199 200 43ms
+2026-12-10T09:07:17Z INFO [edge-lb] GET /health/9636 200 25ms
+2026-12-10T09:07:30Z INFO [acct-api] GET /catalog/items/2747 200 8ms
+2026-12-10T09:07:36Z INFO [edge-lb] GET /health/6967 200 14ms
+2026-12-10T09:07:39Z INFO [cart-svc] GET /static/app.js/2848 200 57ms
+2026-12-10T09:07:57Z INFO [cart-svc] GET /static/app.js/7383 200 15ms
+2026-12-10T09:08:13Z INFO [edge-lb] GET /catalog/search/4863 200 24ms
+2026-12-10T09:08:19Z INFO [acct-api] GET /static/app.js/8974 200 11ms
+2026-12-10T09:09:07Z INFO [cart-svc] GET /static/app.js/8714 200 32ms
+2026-12-10T09:09:39Z INFO [cart-svc] GET /catalog/search/2402 200 46ms
+2026-12-10T09:09:46Z INFO [acct-api] GET /static/app.js/5371 200 36ms
+2026-12-10T09:09:58Z INFO [edge-lb] GET /catalog/search/1029 200 24ms
+2026-12-10T09:10:00Z INFO [acct-api] GET /catalog/items/4637 200 50ms
+2026-12-10T09:10:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:10:13Z INFO [acct-api] GET /static/app.js/2051 200 44ms
+2026-12-10T09:10:14Z INFO [cart-svc] GET /account/profile/2758 200 58ms
+2026-12-10T09:10:57Z INFO [acct-api] GET /catalog/items/2332 200 32ms
+2026-12-10T09:11:34Z INFO [edge-lb] GET /catalog/items/9098 200 18ms
+2026-12-10T09:11:43Z INFO [acct-api] GET /health/3007 200 17ms
+2026-12-10T09:11:54Z INFO [edge-lb] GET /catalog/search/1388 200 40ms
+2026-12-10T09:12:32Z INFO [acct-api] GET /account/profile/8551 200 20ms
+2026-12-10T09:12:38Z INFO [acct-api] GET /catalog/items/3078 200 26ms
+2026-12-10T09:13:04Z INFO [acct-api] GET /catalog/items/3157 200 32ms
+2026-12-10T09:13:41Z INFO [edge-lb] GET /catalog/items/3304 200 24ms
+2026-12-10T09:13:53Z INFO [cart-svc] GET /health/3877 200 26ms
+2026-12-10T09:14:01Z INFO [edge-lb] GET /catalog/search/2636 200 56ms
+2026-12-10T09:14:11Z INFO [cart-svc] GET /health/6439 200 54ms
+2026-12-10T09:14:49Z INFO [cart-svc] GET /health/6619 200 8ms
+2026-12-10T09:15:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:15:10Z INFO [acct-api] GET /catalog/items/3400 200 19ms
+2026-12-10T09:15:12Z INFO [edge-lb] GET /static/app.js/5803 200 24ms
+2026-12-10T09:15:14Z INFO [cart-svc] GET /account/profile/6866 200 31ms
+2026-12-10T09:15:21Z INFO [acct-api] GET /catalog/items/2218 200 53ms
+2026-12-10T09:15:26Z INFO [acct-api] GET /static/app.js/5608 200 36ms
+2026-12-10T09:15:27Z INFO [edge-lb] GET /account/profile/4543 200 28ms
+2026-12-10T09:15:40Z INFO [edge-lb] GET /catalog/items/5515 200 8ms
+2026-12-10T09:15:53Z INFO [edge-lb] GET /static/app.js/1370 200 16ms
+2026-12-10T09:16:00Z INFO [edge-lb] GET /account/profile/2241 200 46ms
+2026-12-10T09:16:04Z INFO [edge-lb] GET /catalog/items/6870 200 15ms
+2026-12-10T09:16:07Z INFO [edge-lb] GET /static/app.js/9012 200 44ms
+2026-12-10T09:16:09Z INFO [edge-lb] GET /catalog/items/5700 200 40ms
+2026-12-10T09:16:49Z INFO [cart-svc] GET /health/6774 200 41ms
+2026-12-10T09:17:04Z INFO [edge-lb] GET /static/app.js/4269 200 32ms
+2026-12-10T09:18:01Z INFO [cart-svc] GET /static/app.js/4806 200 47ms
+2026-12-10T09:18:02Z INFO [acct-api] GET /static/app.js/5324 200 57ms
+2026-12-10T09:18:19Z INFO [cart-svc] GET /health/5690 200 23ms
+2026-12-10T09:18:29Z INFO [cart-svc] GET /static/app.js/4574 200 59ms
+2026-12-10T09:18:31Z INFO [cart-svc] GET /static/app.js/3406 200 15ms
+2026-12-10T09:18:42Z INFO [cart-svc] GET /catalog/search/7256 200 45ms
+2026-12-10T09:18:50Z INFO [cart-svc] GET /account/profile/8634 200 19ms
+2026-12-10T09:19:12Z INFO [edge-lb] GET /health/5171 200 15ms
+2026-12-10T09:19:15Z INFO [edge-lb] GET /health/6093 200 41ms
+2026-12-10T09:19:21Z INFO [cart-svc] GET /account/profile/8777 200 20ms
+2026-12-10T09:19:22Z INFO [cart-svc] GET /static/app.js/9958 200 8ms
+2026-12-10T09:19:46Z INFO [acct-api] GET /health/1950 200 14ms
+2026-12-10T09:19:55Z INFO [acct-api] GET /health/5813 200 16ms
+2026-12-10T09:19:59Z INFO [acct-api] GET /health/8033 200 14ms
+2026-12-10T09:20:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:20:10Z INFO [cart-svc] GET /catalog/search/8438 200 54ms
+2026-12-10T09:20:32Z INFO [edge-lb] GET /catalog/search/5860 200 18ms
+2026-12-10T09:20:48Z INFO [edge-lb] GET /health/1780 200 11ms
+2026-12-10T09:21:07Z INFO [cart-svc] GET /static/app.js/8533 200 34ms
+2026-12-10T09:21:18Z INFO [acct-api] GET /static/app.js/8040 200 33ms
+2026-12-10T09:22:44Z INFO [acct-api] GET /catalog/items/5817 200 55ms
+2026-12-10T09:22:51Z INFO [edge-lb] GET /static/app.js/3958 200 58ms
+2026-12-10T09:23:07Z INFO [cart-svc] GET /account/profile/3707 200 38ms
+2026-12-10T09:23:10Z INFO [edge-lb] GET /catalog/items/5304 200 16ms
+2026-12-10T09:23:20Z INFO [cart-svc] GET /health/6029 200 51ms
+2026-12-10T09:23:24Z INFO [acct-api] GET /static/app.js/4102 200 52ms
+2026-12-10T09:23:25Z INFO [edge-lb] GET /catalog/items/5040 200 20ms
+2026-12-10T09:23:31Z INFO [cart-svc] GET /health/6372 200 45ms
+2026-12-10T09:24:02Z INFO [acct-api] GET /health/9699 200 40ms
+2026-12-10T09:24:07Z INFO [cart-svc] GET /health/3711 200 35ms
+2026-12-10T09:24:16Z INFO [edge-lb] GET /account/profile/9684 200 10ms
+2026-12-10T09:24:16Z INFO [acct-api] GET /catalog/items/6066 200 40ms
+2026-12-10T09:24:27Z INFO [edge-lb] GET /catalog/search/9677 200 54ms
+2026-12-10T09:24:42Z INFO [edge-lb] GET /health/4942 200 16ms
+2026-12-10T09:25:01Z INFO [edge-lb] GET /static/app.js/7293 200 32ms
+2026-12-10T09:25:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:25:41Z INFO [acct-api] GET /catalog/search/4997 200 14ms
+2026-12-10T09:25:52Z INFO [edge-lb] GET /health/3455 200 36ms
+2026-12-10T09:25:55Z INFO [cart-svc] GET /health/8340 200 19ms
+2026-12-10T09:26:00Z INFO [acct-api] GET /account/profile/6219 200 51ms
+2026-12-10T09:26:01Z INFO [cart-svc] GET /static/app.js/3137 200 33ms
+2026-12-10T09:26:15Z INFO [cart-svc] GET /catalog/items/6960 200 21ms
+2026-12-10T09:26:16Z INFO [cart-svc] GET /catalog/items/4445 200 16ms
+2026-12-10T09:26:25Z INFO [cart-svc] GET /static/app.js/1057 200 44ms
+2026-12-10T09:26:28Z INFO [edge-lb] GET /catalog/items/1569 200 27ms
+2026-12-10T09:26:30Z INFO [acct-api] GET /catalog/search/5154 200 18ms
+2026-12-10T09:26:37Z INFO [cart-svc] GET /catalog/items/1987 200 23ms
+2026-12-10T09:26:48Z INFO [edge-lb] GET /account/profile/2847 200 22ms
+2026-12-10T09:27:09Z INFO [cart-svc] GET /static/app.js/8297 200 30ms
+2026-12-10T09:27:13Z INFO [cart-svc] GET /static/app.js/8399 200 9ms
+2026-12-10T09:27:17Z INFO [edge-lb] GET /catalog/search/5917 200 53ms
+2026-12-10T09:27:42Z INFO [acct-api] GET /catalog/items/8831 200 28ms
+2026-12-10T09:27:52Z INFO [cart-svc] GET /catalog/search/1842 200 29ms
+2026-12-10T09:28:07Z INFO [edge-lb] GET /catalog/items/9846 200 45ms
+2026-12-10T09:28:09Z INFO [acct-api] GET /catalog/search/4281 200 19ms
+2026-12-10T09:28:12Z INFO [edge-lb] GET /account/profile/2629 200 43ms
+2026-12-10T09:28:17Z INFO [cart-svc] GET /catalog/search/7614 200 9ms
+2026-12-10T09:28:21Z INFO [cart-svc] GET /static/app.js/9923 200 8ms
+2026-12-10T09:28:28Z INFO [edge-lb] GET /health/1203 200 28ms
+2026-12-10T09:28:34Z INFO [cart-svc] GET /catalog/search/9500 200 9ms
+2026-12-10T09:28:57Z INFO [acct-api] GET /account/profile/5764 200 28ms
+2026-12-10T09:29:30Z INFO [edge-lb] GET /catalog/items/1249 200 27ms
+2026-12-10T09:29:44Z INFO [acct-api] GET /catalog/search/9873 200 34ms
+2026-12-10T09:29:55Z INFO [acct-api] GET /account/profile/7301 200 35ms
+2026-12-10T09:29:56Z INFO [acct-api] GET /health/2546 200 51ms
+2026-12-10T09:29:57Z INFO [cart-svc] GET /account/profile/8278 200 53ms
+2026-12-10T09:30:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:30:14Z INFO [acct-api] GET /static/app.js/6866 200 24ms
+2026-12-10T09:30:48Z INFO [edge-lb] GET /account/profile/1243 200 42ms
+2026-12-10T09:30:49Z INFO [cart-svc] GET /catalog/search/1810 200 17ms
+2026-12-10T09:31:00Z INFO [cart-svc] GET /account/profile/6896 200 44ms
+2026-12-10T09:31:03Z INFO [edge-lb] GET /catalog/search/5263 200 40ms
+2026-12-10T09:31:58Z INFO [cart-svc] GET /account/profile/8698 200 12ms
+2026-12-10T09:31:59Z INFO [edge-lb] GET /static/app.js/9653 200 26ms
+2026-12-10T09:32:19Z INFO [cart-svc] GET /account/profile/7350 200 31ms
+2026-12-10T09:32:46Z INFO [edge-lb] GET /catalog/items/1858 200 14ms
+2026-12-10T09:32:47Z INFO [cart-svc] GET /catalog/items/2542 200 38ms
+2026-12-10T09:32:48Z INFO [acct-api] GET /catalog/items/2152 200 29ms
+2026-12-10T09:33:11Z INFO [edge-lb] GET /catalog/search/9391 200 58ms
+2026-12-10T09:33:14Z INFO [acct-api] GET /static/app.js/3059 200 32ms
+2026-12-10T09:33:14Z INFO [cart-svc] GET /static/app.js/1922 200 43ms
+2026-12-10T09:33:31Z INFO [acct-api] GET /health/4287 200 51ms
+2026-12-10T09:34:09Z INFO [edge-lb] GET /static/app.js/6249 200 22ms
+2026-12-10T09:34:25Z INFO [edge-lb] GET /account/profile/3168 200 11ms
+2026-12-10T09:34:31Z INFO [edge-lb] GET /catalog/search/1561 200 54ms
+2026-12-10T09:34:41Z INFO [edge-lb] GET /catalog/search/1301 200 54ms
+2026-12-10T09:34:54Z INFO [edge-lb] GET /catalog/items/6914 200 40ms
+2026-12-10T09:35:00Z ERROR [image-resizer] queue full: dropped resize job 189
+2026-12-10T09:35:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:35:10Z INFO [cart-svc] GET /catalog/search/4309 200 15ms
+2026-12-10T09:35:30Z INFO [acct-api] GET /static/app.js/7901 200 59ms
+2026-12-10T09:35:34Z INFO [cart-svc] GET /catalog/items/6025 200 31ms
+2026-12-10T09:35:34Z ERROR [image-resizer] queue full: dropped resize job 810
+2026-12-10T09:35:53Z INFO [cart-svc] GET /health/2523 200 38ms
+2026-12-10T09:36:00Z ERROR [image-resizer] queue full: dropped resize job 615
+2026-12-10T09:36:04Z WARN [edge-lb] static asset /img/banner-725.png answered 503
+2026-12-10T09:36:33Z ERROR [image-resizer] queue full: dropped resize job 942
+2026-12-10T09:36:41Z WARN [edge-lb] static asset /img/banner-795.png answered 503
+2026-12-10T09:36:57Z INFO [edge-lb] GET /static/app.js/7860 200 36ms
+2026-12-10T09:37:00Z ERROR [image-resizer] queue full: dropped resize job 119
+2026-12-10T09:37:16Z INFO [cart-svc] GET /health/6151 200 47ms
+2026-12-10T09:37:23Z WARN [edge-lb] static asset /img/banner-478.png answered 503
+2026-12-10T09:37:30Z INFO [cart-svc] GET /static/app.js/9228 200 39ms
+2026-12-10T09:37:32Z ERROR [image-resizer] queue full: dropped resize job 890
+2026-12-10T09:38:01Z WARN [edge-lb] static asset /img/banner-896.png answered 503
+2026-12-10T09:38:03Z ERROR [image-resizer] queue full: dropped resize job 473
+2026-12-10T09:38:11Z INFO [cart-svc] GET /catalog/search/4604 200 16ms
+2026-12-10T09:38:31Z ERROR [image-resizer] queue full: dropped resize job 569
+2026-12-10T09:38:42Z INFO [acct-api] GET /account/profile/6870 200 53ms
+2026-12-10T09:38:42Z WARN [edge-lb] static asset /img/banner-962.png answered 503
+2026-12-10T09:38:47Z INFO [acct-api] GET /static/app.js/8343 200 15ms
+2026-12-10T09:38:55Z INFO [acct-api] GET /health/7865 200 34ms
+2026-12-10T09:38:57Z INFO [acct-api] GET /account/profile/7354 200 43ms
+2026-12-10T09:39:03Z ERROR [image-resizer] queue full: dropped resize job 628
+2026-12-10T09:39:05Z INFO [acct-api] GET /catalog/search/8154 200 42ms
+2026-12-10T09:39:17Z INFO [edge-lb] GET /health/5656 200 54ms
+2026-12-10T09:39:20Z WARN [edge-lb] static asset /img/banner-305.png answered 503
+2026-12-10T09:39:31Z ERROR [image-resizer] queue full: dropped resize job 702
+2026-12-10T09:39:49Z INFO [cart-svc] GET /account/profile/3035 200 48ms
+2026-12-10T09:39:52Z INFO [acct-api] GET /static/app.js/1418 200 12ms
+2026-12-10T09:40:01Z INFO [cart-svc] GET /health/8066 200 49ms
+2026-12-10T09:40:01Z ERROR [image-resizer] queue full: dropped resize job 984
+2026-12-10T09:40:01Z WARN [edge-lb] static asset /img/banner-200.png answered 503
+2026-12-10T09:40:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:40:16Z INFO [acct-api] GET /catalog/search/8928 200 46ms
+2026-12-10T09:40:17Z INFO [acct-api] GET /static/app.js/4431 200 19ms
+2026-12-10T09:40:21Z INFO [acct-api] GET /health/4367 200 42ms
+2026-12-10T09:40:30Z INFO [acct-api] GET /health/1009 200 58ms
+2026-12-10T09:40:31Z ERROR [image-resizer] queue full: dropped resize job 401
+2026-12-10T09:40:38Z INFO [cart-svc] GET /catalog/items/5200 200 33ms
+2026-12-10T09:40:42Z WARN [edge-lb] static asset /img/banner-687.png answered 503
+2026-12-10T09:40:54Z INFO [edge-lb] GET /catalog/items/8184 200 55ms
+2026-12-10T09:41:03Z ERROR [image-resizer] queue full: dropped resize job 871
+2026-12-10T09:41:07Z INFO [acct-api] GET /health/4394 200 55ms
+2026-12-10T09:41:12Z INFO [edge-lb] GET /catalog/items/9934 200 11ms
+2026-12-10T09:41:20Z WARN [edge-lb] static asset /img/banner-262.png answered 503
+2026-12-10T09:41:33Z ERROR [image-resizer] queue full: dropped resize job 351
+2026-12-10T09:42:00Z ERROR [image-resizer] queue full: dropped resize job 271
+2026-12-10T09:42:03Z WARN [edge-lb] static asset /img/banner-645.png answered 503
+2026-12-10T09:42:08Z INFO [edge-lb] GET /health/3744 200 56ms
+2026-12-10T09:42:19Z INFO [cart-svc] GET /static/app.js/4834 200 38ms
+2026-12-10T09:42:33Z ERROR [image-resizer] queue full: dropped resize job 800
+2026-12-10T09:42:43Z WARN [edge-lb] static asset /img/banner-778.png answered 503
+2026-12-10T09:42:45Z INFO [edge-lb] GET /catalog/search/8198 200 37ms
+2026-12-10T09:42:53Z INFO [cart-svc] GET /health/8688 200 14ms
+2026-12-10T09:43:03Z INFO [edge-lb] GET /catalog/items/4996 200 53ms
+2026-12-10T09:43:03Z ERROR [image-resizer] queue full: dropped resize job 506
+2026-12-10T09:43:14Z INFO [edge-lb] GET /catalog/items/4352 200 21ms
+2026-12-10T09:43:21Z INFO [acct-api] GET /account/profile/7045 200 55ms
+2026-12-10T09:43:22Z WARN [edge-lb] static asset /img/banner-814.png answered 503
+2026-12-10T09:43:27Z INFO [cart-svc] GET /static/app.js/3181 200 38ms
+2026-12-10T09:43:31Z ERROR [image-resizer] queue full: dropped resize job 604
+2026-12-10T09:44:00Z WARN [edge-lb] static asset /img/banner-132.png answered 503
+2026-12-10T09:44:04Z ERROR [image-resizer] queue full: dropped resize job 259
+2026-12-10T09:44:13Z INFO [edge-lb] GET /health/2585 200 35ms
+2026-12-10T09:44:33Z ERROR [image-resizer] queue full: dropped resize job 330
+2026-12-10T09:44:42Z WARN [edge-lb] static asset /img/banner-247.png answered 503
+2026-12-10T09:44:48Z INFO [acct-api] GET /catalog/items/1754 200 22ms
+2026-12-10T09:44:57Z INFO [cart-svc] GET /static/app.js/5964 200 51ms
+2026-12-10T09:45:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:45:04Z ERROR [image-resizer] queue full: dropped resize job 486
+2026-12-10T09:45:22Z WARN [edge-lb] static asset /img/banner-297.png answered 503
+2026-12-10T09:45:25Z INFO [edge-lb] GET /account/profile/3702 200 49ms
+2026-12-10T09:45:31Z ERROR [image-resizer] queue full: dropped resize job 702
+2026-12-10T09:46:00Z ERROR [image-resizer] queue full: dropped resize job 873
+2026-12-10T09:46:02Z WARN [edge-lb] static asset /img/banner-187.png answered 503
+2026-12-10T09:46:05Z INFO [cart-svc] GET /health/5637 200 37ms
+2026-12-10T09:46:34Z ERROR [image-resizer] queue full: dropped resize job 498
+2026-12-10T09:46:43Z WARN [edge-lb] static asset /img/banner-549.png answered 503
+2026-12-10T09:46:47Z INFO [cart-svc] GET /catalog/search/9762 200 37ms
+2026-12-10T09:47:04Z ERROR [image-resizer] queue full: dropped resize job 901
+2026-12-10T09:47:24Z WARN [edge-lb] static asset /img/banner-675.png answered 503
+2026-12-10T09:47:31Z ERROR [image-resizer] queue full: dropped resize job 951
+2026-12-10T09:47:32Z INFO [edge-lb] GET /catalog/items/5169 200 40ms
+2026-12-10T09:47:41Z INFO [acct-api] GET /catalog/search/3753 200 21ms
+2026-12-10T09:48:00Z WARN [edge-lb] static asset /img/banner-799.png answered 503
+2026-12-10T09:48:01Z ERROR [image-resizer] queue full: dropped resize job 232
+2026-12-10T09:48:24Z INFO [acct-api] GET /static/app.js/5784 200 26ms
+2026-12-10T09:48:27Z INFO [cart-svc] GET /health/7028 200 24ms
+2026-12-10T09:48:32Z ERROR [image-resizer] queue full: dropped resize job 855
+2026-12-10T09:48:39Z INFO [acct-api] GET /static/app.js/4150 200 46ms
+2026-12-10T09:48:44Z WARN [edge-lb] static asset /img/banner-315.png answered 503
+2026-12-10T09:49:00Z INFO [edge-lb] GET /catalog/items/6807 200 42ms
+2026-12-10T09:49:04Z ERROR [image-resizer] queue full: dropped resize job 338
+2026-12-10T09:49:20Z WARN [edge-lb] static asset /img/banner-384.png answered 503
+2026-12-10T09:49:27Z INFO [cart-svc] GET /account/profile/1479 200 16ms
+2026-12-10T09:49:32Z ERROR [image-resizer] queue full: dropped resize job 757
+2026-12-10T09:50:02Z WARN [edge-lb] static asset /img/banner-857.png answered 503
+2026-12-10T09:50:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:50:03Z ERROR [image-resizer] queue full: dropped resize job 413
+2026-12-10T09:50:11Z INFO [acct-api] GET /account/profile/5768 200 12ms
+2026-12-10T09:50:16Z INFO [cart-svc] GET /health/4324 200 38ms
+2026-12-10T09:50:21Z INFO [acct-api] GET /health/6267 200 11ms
+2026-12-10T09:50:34Z ERROR [image-resizer] queue full: dropped resize job 817
+2026-12-10T09:50:36Z INFO [acct-api] GET /catalog/search/9325 200 20ms
+2026-12-10T09:50:40Z WARN [edge-lb] static asset /img/banner-169.png answered 503
+2026-12-10T09:50:59Z INFO [acct-api] GET /static/app.js/9417 200 20ms
+2026-12-10T09:51:01Z ERROR [image-resizer] queue full: dropped resize job 566
+2026-12-10T09:51:19Z INFO [edge-lb] GET /health/7174 200 42ms
+2026-12-10T09:51:22Z WARN [edge-lb] static asset /img/banner-578.png answered 503
+2026-12-10T09:51:30Z INFO [cart-svc] GET /account/profile/6471 200 42ms
+2026-12-10T09:51:31Z INFO [edge-lb] GET /account/profile/3656 200 31ms
+2026-12-10T09:51:31Z ERROR [image-resizer] queue full: dropped resize job 542
+2026-12-10T09:51:54Z INFO [cart-svc] GET /account/profile/1011 200 49ms
+2026-12-10T09:51:59Z INFO [acct-api] GET /account/profile/1516 200 46ms
+2026-12-10T09:52:33Z INFO [acct-api] GET /catalog/items/3158 200 22ms
+2026-12-10T09:53:48Z INFO [acct-api] GET /catalog/search/1471 200 9ms
+2026-12-10T09:54:23Z INFO [acct-api] GET /catalog/search/6497 200 39ms
+2026-12-10T09:54:24Z INFO [edge-lb] GET /static/app.js/1735 200 11ms
+2026-12-10T09:54:54Z INFO [edge-lb] GET /health/3452 200 43ms
+2026-12-10T09:54:55Z INFO [edge-lb] GET /account/profile/5121 200 10ms
+2026-12-10T09:54:55Z INFO [acct-api] GET /static/app.js/9022 200 38ms
+2026-12-10T09:54:56Z INFO [cart-svc] GET /health/2952 200 14ms
+2026-12-10T09:55:03Z INFO [ledger-pg] checkpoint complete; connections 12/100 in use
+2026-12-10T09:55:08Z INFO [acct-api] GET /catalog/search/2873 200 55ms
+2026-12-10T09:55:20Z INFO [cart-svc] GET /health/7570 200 32ms
+2026-12-10T09:55:44Z INFO [edge-lb] GET /catalog/items/9998 200 39ms
+2026-12-10T09:55:51Z INFO [cart-svc] GET /catalog/items/5565 200 15ms
+2026-12-10T09:55:56Z INFO [edge-lb] GET /account/profile/8661 200 59ms
+2026-12-10T09:55:58Z INFO [acct-api] GET /account/profile/1758 200 34ms
+2026-12-10T09:56:12Z INFO [edge-lb] GET /health/6739 200 30ms
+2026-12-10T09:56:21Z INFO [cart-svc] GET /catalog/search/6647 200 9ms
+2026-12-10T09:56:33Z INFO [edge-lb] GET /account/profile/1816 200 47ms
+2026-12-10T09:56:41Z INFO [acct-api] GET /catalog/items/2322 200 13ms
+2026-12-10T09:56:43Z INFO [acct-api] GET /health/1267 200 42ms
+2026-12-10T09:56:44Z INFO [edge-lb] GET /static/app.js/6279 200 23ms
+2026-12-10T09:56:59Z INFO [cart-svc] GET /catalog/items/6375 200 12ms
+2026-12-10T09:57:06Z INFO [acct-api] GET /health/2137 200 8ms
+2026-12-10T09:57:19Z INFO [acct-api] GET /catalog/items/1843 200 18ms
+2026-12-10T09:57:41Z INFO [edge-lb] GET /catalog/search/4219 200 31ms
+2026-12-10T09:57:56Z INFO [edge-lb] GET /health/5644 200 46ms
+2026-12-10T09:58:01Z INFO [edge-lb] GET /catalog/items/5040 200 37ms
+2026-12-10T09:58:39Z INFO [acct-api] GET /catalog/items/7488 200 18ms
+2026-12-10T09:58:49Z INFO [cart-svc] GET /static/app.js/5005 200 41ms
+2026-12-10T09:58:58Z INFO [acct-api] GET /account/profile/2014 200 49ms
+2026-12-10T09:58:58Z INFO [acct-api] GET /account/profile/7599 200 38ms
+2026-12-10T09:59:10Z INFO [edge-lb] GET /health/1823 200 20ms
+2026-12-10T09:59:26Z INFO [cart-svc] GET /account/profile/3815 200 20ms
+2026-12-10T09:59:31Z INFO [edge-lb] GET /health/4780 200 14ms
+2026-12-10T09:59:35Z INFO [edge-lb] GET /static/app.js/7452 200 24ms
+2026-12-10T09:59:35Z INFO [edge-lb] GET /health/5334 200 23ms

@@ -4,6 +4,11 @@ RAG (retrieval-augmented generation) means: find the pieces of your own data
 that relate to a question, put them in the prompt, and ask a language model to
 answer from them. The model learns nothing; it only sees what is in that prompt.
 
+> **Status of the numbers in this page.** Measured results below (retrieval, grounding, model comparisons) belong to
+> the code as it was when they were taken. The grounding fallback and `/ask` runbook retrieval changed afterwards; see
+> "Changes made after the numbers above were measured" in `docs/evaluation.md`. They were not re-measured, so read them
+> as historical results.
+
 ## 1. Before any question: indexing runbooks
 
 `POST /admin/upload` → `_ingest_runbook` (main.py)
@@ -415,3 +420,57 @@ true, `error` `unreachable`, and the fixed "could not be reached" answer.
 Delete `manual_check.db`, `guide.md`, `attack.log` afterwards, and the copy of
 the guide that the upload put in the upload directory (`UPLOAD_DIR`) (or delete the document with
 `DELETE /documents/{id}` first).
+
+## Log evidence (Milestone 1)
+
+Step 6 of the flow above, log patterns, is now `investigation.investigate`,
+which groups messages by template, uses the incident's start time and services,
+and returns representative entries with reasons. The same function serves
+`GET /incidents/{id}/evidence`. The old `rag.retrieve_relevant_log_patterns` is
+kept as the keyword baseline for evaluation. See `docs/investigation.md`.
+
+---
+
+# Second cycle: grounding the answer in the evidence
+
+## What the model is asked to do
+
+When log evidence exists, the question to the model asks for four parts: **Observed** (what the log records
+show, each sentence ending with the reference of the record it comes from, like `[L1]`), **Possible
+explanations** (hypotheses), **What to check next**, and **Still unknown**. It is told to say where the evidence
+conflicts or is missing and not to invent references. Runbook excerpts are cited as `[1]`, `[2]` as before.
+
+## What is checked afterwards (`grounding.py`)
+
+| Check | What it does | What it does not show |
+|---|---|---|
+| Citation validity | Every `[L#]` or `[#]` must name a record that was in the prompt. | That the record says what the sentence says. |
+| Support | Each cited sentence is compared with the record it cites by shared content words and numbers (at least 40%). | Truth. A sentence can repeat a record's words and still draw a wrong conclusion; a correct paraphrase can score low. |
+| Uncited statements | A sentence that reads as a claim about the logs (not hedged advice) with no citation is counted. | Whether it is true. |
+
+The answer is **kept** when it passes. It is **replaced by the rule-based review of the same evidence** when
+more than a third of its references are invalid, when it cites none of the log records it was given, when more than half
+of its cited sentences do not match their records, or when the model returned nothing usable. The replacement is
+the deterministic assessment (observations, hypotheses marked as such, conflicts, next steps), preceded by a
+note saying why. Invalid references that remain in a kept answer are rewritten as "[unverified reference
+removed]". The response carries a `grounding` report; the page shows a short citation-check line that says
+the check is rough and not proof.
+
+## Two separate questions
+
+`evidence_status` reports **documentation** (is there a runbook excerpt) apart from **log evidence** (how well
+the logs fit the report: strong, partial, none). The earlier page said "Insufficient evidence" whenever no runbook
+matched, even when the logs matched strongly; it now says "No runbook matched this question. The logs do match
+the incident..." and reserves "Insufficient evidence" for when neither exists.
+
+## Personal data
+
+Evidence, the question, the incident text and the answer go through `pseudonyms.mask` before they reach the
+model or the page (`docs/privacy.md`).
+
+## Model comparison
+
+See `docs/evaluation.md`. The default model (`llama3.2:3b`) was not changed. With the new prompt it cites, but
+five of eight answers on the comparison cases were rejected by the check and replaced by the deterministic
+review, so on this evidence most of what a user sees from the default model is the rule-based text. That
+fallback is the designed behaviour, and the reason it is kept.

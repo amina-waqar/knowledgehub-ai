@@ -4,6 +4,7 @@ import { messageOf, type ApiClient } from '../api'
 import AiAnswer from '../components/AiAnswer'
 import Breadcrumb from '../components/Breadcrumb'
 import Timestamp from '../components/Timestamp'
+import WhatWeFound from '../components/WhatWeFound'
 import { capitalise, severityTone } from '../format'
 import { useApiData } from '../hooks/useApiData'
 import { useElapsedSeconds } from '../hooks/useElapsedSeconds'
@@ -175,10 +176,23 @@ function IncidentDetail({ client, incidentId, canEdit, onBack }: IncidentDetailP
             <span>
               Created <Timestamp value={data.created_at} />
             </span>
+            {data.started_at && (
+              <span>
+                Started <Timestamp value={data.started_at} />
+              </span>
+            )}
           </div>
 
           {data.description && <p className="prose">{data.description}</p>}
         </header>
+
+        <WhatWeFound
+          key={incidentId}
+          folded={result !== null || isAsking}
+          client={client}
+          incidentId={incidentId}
+          onOpenLog={(id, title) => setOpenLog({ id, title })}
+        />
 
         <section className="investigation" aria-label="AI investigation">
           <h2>AI Investigation</h2>

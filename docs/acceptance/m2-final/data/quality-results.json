@@ -1,0 +1,1843 @@
+[
+ {
+  "scenario": "S1_checkout_db",
+  "label": "nontechnical, with start time",
+  "description": "Customers say the pay button just spins and then shows an error.",
+  "started_at": "2026-12-10T09:32",
+  "strength": "strong",
+  "n_items": 3,
+  "shown": [
+   {
+    "kind": "gateway_504",
+    "role": "symptom",
+    "count": 26,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "edge-lb"
+    ],
+    "message": "upstream /checkout/pay answered 504 in 5003ms (request 838)",
+    "reasons": [
+     "matches pay",
+     "uses wording often seen with \"checkout\" (checkout, upstream), a guess from how it was described",
+     "26 of its 26 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "charge_timeout",
+    "role": "symptom",
+    "count": 42,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "pay-bridge"
+    ],
+    "message": "charge attempt 907 failed: timed out acquiring a ledger connection after 5000ms",
+    "reasons": [
+     "uses wording often seen with \"checkout\" / \"shows an error\" (charge, failed), a guess from how it was described",
+     "42 of its 42 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "order_unsaved",
+    "role": "symptom",
+    "count": 12,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "orders-core"
+    ],
+    "message": "order 226 could not be saved: ledger unavailable",
+    "reasons": [
+     "uses wording often seen with \"checkout\" (order), a guess from how it was described",
+     "12 of its 12 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 0.75,
+  "occ_precision": 1.0,
+  "occ_recall": 0.7017543859649122,
+  "cause_found": false,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:32:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:02:00+00:00",
+    "end": "2026-12-10T10:17:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:32:02+00:00",
+   "inferred_onset": "2026-12-10T09:32:02+00:00",
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No service was named. Say which service or system is affected to improve the results."
+  ],
+  "assessment": {
+   "observations": [
+    "[1] WARN \"upstream /checkout/pay answered 504 in 5003ms (request 838)\" was logged 26 times, 26 of them in the search window in edge-lb.",
+    "[2] ERROR \"charge attempt 907 failed: timed out acquiring a ledger connection after 5000ms\" was logged 42 times, 42 of them in the search window in pay-bridge.",
+    "[3] ERROR \"order 226 could not be saved: ledger unavailable\" was logged 12 times, 12 of them in the search window in orders-core.",
+    "In the search window the logs hold 116 warnings and errors in all, most of them unrelated to this incident."
+   ],
+   "explanations": [
+    {
+     "explanation": "A service this one depends on, such as an outside provider, may be failing.",
+     "supported_by": [
+      1
+     ],
+     "check": "Check that provider's status page and the errors it returns in the same period.",
+     "services": [
+      "edge-lb"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": false,
+   "conflicts": [],
+   "notices": [],
+   "next_steps": [
+    "Check that provider's status page and the errors it returns in the same period."
+   ]
+  },
+  "seconds": 0.25
+ },
+ {
+  "scenario": "S1_checkout_db",
+  "label": "nontechnical, no start time",
+  "description": "Customers say the pay button just spins and then shows an error.",
+  "started_at": null,
+  "strength": "partial",
+  "n_items": 2,
+  "shown": [
+   {
+    "kind": "gateway_504",
+    "role": "symptom",
+    "count": 26,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "edge-lb"
+    ],
+    "message": "upstream /checkout/pay answered 504 in 5003ms (request 200)",
+    "reasons": [
+     "matches pay",
+     "uses wording often seen with \"checkout\" (checkout, upstream), a guess from how it was described"
+    ]
+   },
+   {
+    "kind": "charge_timeout",
+    "role": "symptom",
+    "count": 42,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "pay-bridge"
+    ],
+    "message": "charge attempt 440 failed: timed out acquiring a ledger connection after 5000ms",
+    "reasons": [
+     "uses wording often seen with \"checkout\" / \"shows an error\" (charge, failed), a guess from how it was described"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 0.5,
+  "occ_precision": 1.0,
+  "occ_recall": 0.5964912280701754,
+  "cause_found": false,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": null,
+   "search_window": {
+    "start": null,
+    "end": null,
+    "source": "none",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:32:02+00:00",
+   "inferred_onset": null,
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Roughly when did it start, or when did you first notice it?",
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No start time is known, so the evidence could not be narrowed to a time period. Add when the problem started to improve the results.",
+   "No service was named. Say which service or system is affected to improve the results.",
+   "The matches are partial. Treat them as leads to check, not as findings."
+  ],
+  "assessment": {
+   "observations": [
+    "[1] WARN \"upstream /checkout/pay answered 504 in 5003ms (request 200)\" was logged 26 times in edge-lb.",
+    "[2] ERROR \"charge attempt 440 failed: timed out acquiring a ledger connection after 5000ms\" was logged 42 times in pay-bridge."
+   ],
+   "explanations": [
+    {
+     "explanation": "A service this one depends on, such as an outside provider, may be failing.",
+     "supported_by": [
+      1
+     ],
+     "check": "Check that provider's status page and the errors it returns in the same period.",
+     "services": [
+      "edge-lb"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": false,
+   "conflicts": [],
+   "notices": [],
+   "next_steps": [
+    "Check that provider's status page and the errors it returns in the same period."
+   ]
+  },
+  "seconds": 0.04
+ },
+ {
+  "scenario": "S1_checkout_db",
+  "label": "nontechnical, paraphrase",
+  "description": "People keep telling us they cannot complete a purchase, it hangs for a few seconds and fails.",
+  "started_at": "2026-12-10T09:30",
+  "strength": "partial",
+  "n_items": 4,
+  "shown": [
+   {
+    "kind": "gateway_504",
+    "role": "symptom",
+    "count": 26,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "edge-lb"
+    ],
+    "message": "upstream /checkout/pay answered 504 in 5003ms (request 838)",
+    "reasons": [
+     "uses wording often seen with \"checkout\" (checkout, upstream), a guess from how it was described",
+     "26 of its 26 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "charge_timeout",
+    "role": "symptom",
+    "count": 42,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "pay-bridge"
+    ],
+    "message": "charge attempt 907 failed: timed out acquiring a ledger connection after 5000ms",
+    "reasons": [
+     "uses wording often seen with \"checkout\" / \"hang\" (charge, timed), a guess from how it was described",
+     "42 of its 42 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "pool",
+    "role": "cause",
+    "count": 34,
+    "withheld": false,
+    "condition": "degradation",
+    "relationship": null,
+    "services": [
+     "ledger-pg"
+    ],
+    "message": "remaining connection slots are reserved; pool 100/100 in use, 47 clients waiting",
+    "reasons": [
+     "uses wording often seen with \"hang\" (pool, waiting), a guess from how it was described",
+     "34 of its 34 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "order_unsaved",
+    "role": "symptom",
+    "count": 12,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "orders-core"
+    ],
+    "message": "order 226 could not be saved: ledger unavailable",
+    "reasons": [
+     "uses wording often seen with \"checkout\" (order), a guess from how it was described",
+     "12 of its 12 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 1.0,
+  "occ_precision": 1.0,
+  "occ_recall": 1.0,
+  "cause_found": true,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:30:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:00:00+00:00",
+    "end": "2026-12-10T10:15:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:32:02+00:00",
+   "inferred_onset": "2026-12-10T09:32:02+00:00",
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "What exactly do you see? For example an error message, a page that does not load, or something that is slow.",
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No service was named. Say which service or system is affected to improve the results.",
+   "The description is general, so these matches rest on wording typically used for such symptoms. Say what you see (the error text, which page or action, who is affected) to narrow it.",
+   "The matches are partial. Treat them as leads to check, not as findings."
+  ],
+  "assessment": {
+   "observations": [
+    "[1] WARN \"upstream /checkout/pay answered 504 in 5003ms (request 838)\" was logged 26 times, 26 of them in the search window in edge-lb.",
+    "[2] ERROR \"charge attempt 907 failed: timed out acquiring a ledger connection after 5000ms\" was logged 42 times, 42 of them in the search window in pay-bridge.",
+    "[3] ERROR \"remaining connection slots are reserved; pool 100/100 in use, 47 clients waiting\" was logged 34 times, 34 of them in the search window in ledger-pg.",
+    "In the search window the logs hold 116 warnings and errors in all, most of them unrelated to this incident."
+   ],
+   "explanations": [
+    {
+     "explanation": "A service this one depends on, such as an outside provider, may be failing.",
+     "supported_by": [
+      1
+     ],
+     "check": "Check that provider's status page and the errors it returns in the same period.",
+     "services": [
+      "edge-lb"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    },
+    {
+     "explanation": "The database may be running out of connections.",
+     "supported_by": [
+      3
+     ],
+     "check": "Compare open database connections with the configured limit, and look for slow queries or leaked connections.",
+     "services": [
+      "ledger-pg"
+     ],
+     "support": 0.88,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": true,
+   "conflicts": [
+    "More than one explanation fits the evidence about equally well. The logs alone do not show which came first or which is the cause."
+   ],
+   "notices": [],
+   "next_steps": [
+    "Check that provider's status page and the errors it returns in the same period.",
+    "Compare open database connections with the configured limit, and look for slow queries or leaked connections."
+   ]
+  },
+  "seconds": 0.04
+ },
+ {
+  "scenario": "S1_checkout_db",
+  "label": "technical",
+  "description": "ledger-pg connection pool exhaustion causing charge timeouts",
+  "started_at": "2026-12-10T09:32",
+  "strength": "strong",
+  "n_items": 4,
+  "shown": [
+   {
+    "kind": "pool",
+    "role": "cause",
+    "count": 34,
+    "withheld": false,
+    "condition": "degradation",
+    "relationship": null,
+    "services": [
+     "ledger-pg"
+    ],
+    "message": "remaining connection slots are reserved; pool 100/100 in use, 47 clients waiting",
+    "reasons": [
+     "matches connection, pool",
+     "34 of its 34 occurrences fall in the search window",
+     "first seen at the start of the search window",
+     "from a service named in the incident"
+    ]
+   },
+   {
+    "kind": "charge_timeout",
+    "role": "symptom",
+    "count": 42,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "pay-bridge"
+    ],
+    "message": "charge attempt 907 failed: timed out acquiring a ledger connection after 5000ms",
+    "reasons": [
+     "matches charge, connection",
+     "42 of its 42 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "order_unsaved",
+    "role": "symptom",
+    "count": 12,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "orders-core"
+    ],
+    "message": "order 226 could not be saved: ledger unavailable",
+    "reasons": [
+     "uses wording often seen with \"checkout\" (order), a guess from how it was described",
+     "12 of its 12 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "gateway_504",
+    "role": "symptom",
+    "count": 26,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "edge-lb"
+    ],
+    "message": "upstream /checkout/pay answered 504 in 5003ms (request 838)",
+    "reasons": [
+     "uses wording often seen with \"checkout\" (checkout, upstream), a guess from how it was described",
+     "26 of its 26 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 1.0,
+  "occ_precision": 1.0,
+  "occ_recall": 1.0,
+  "cause_found": true,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:32:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:02:00+00:00",
+    "end": "2026-12-10T10:17:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:32:02+00:00",
+   "inferred_onset": "2026-12-10T09:32:02+00:00",
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [],
+  "missing": [],
+  "assessment": {
+   "observations": [
+    "[1] ERROR \"remaining connection slots are reserved; pool 100/100 in use, 47 clients waiting\" was logged 34 times, 34 of them in the search window in ledger-pg.",
+    "[2] ERROR \"charge attempt 907 failed: timed out acquiring a ledger connection after 5000ms\" was logged 42 times, 42 of them in the search window in pay-bridge.",
+    "[3] ERROR \"order 226 could not be saved: ledger unavailable\" was logged 12 times, 12 of them in the search window in orders-core.",
+    "In the search window the logs hold 116 warnings and errors in all, most of them unrelated to this incident."
+   ],
+   "explanations": [
+    {
+     "explanation": "The database may be running out of connections.",
+     "supported_by": [
+      1
+     ],
+     "check": "Compare open database connections with the configured limit, and look for slow queries or leaked connections.",
+     "services": [
+      "ledger-pg"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    },
+    {
+     "explanation": "A service this one depends on, such as an outside provider, may be failing.",
+     "supported_by": [
+      4
+     ],
+     "check": "Check that provider's status page and the errors it returns in the same period.",
+     "services": [
+      "edge-lb"
+     ],
+     "support": 0.59,
+     "rival": false,
+     "conflicts": []
+    }
+   ],
+   "competing": false,
+   "conflicts": [],
+   "notices": [],
+   "next_steps": [
+    "Compare open database connections with the configured limit, and look for slow queries or leaked connections."
+   ]
+  },
+  "seconds": 0.04
+ },
+ {
+  "scenario": "S1_checkout_db",
+  "label": "nontechnical, third wording",
+  "description": "Checkout seems stuck. Orders have not been going through since this morning.",
+  "started_at": "2026-12-10T09:30",
+  "strength": "partial",
+  "n_items": 3,
+  "shown": [
+   {
+    "kind": "gateway_504",
+    "role": "symptom",
+    "count": 26,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "edge-lb"
+    ],
+    "message": "upstream /checkout/pay answered 504 in 5003ms (request 838)",
+    "reasons": [
+     "matches checkout",
+     "uses wording often seen with \"checkout\" (upstream), a guess from how it was described",
+     "26 of its 26 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "order_unsaved",
+    "role": "symptom",
+    "count": 12,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "orders-core"
+    ],
+    "message": "order 226 could not be saved: ledger unavailable",
+    "reasons": [
+     "uses wording often seen with \"checkout\" (order), a guess from how it was described",
+     "12 of its 12 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "charge_timeout",
+    "role": "symptom",
+    "count": 42,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "pay-bridge"
+    ],
+    "message": "charge attempt 907 failed: timed out acquiring a ledger connection after 5000ms",
+    "reasons": [
+     "uses wording often seen with \"checkout\" (charge), a guess from how it was described",
+     "42 of its 42 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 0.75,
+  "occ_precision": 1.0,
+  "occ_recall": 0.7017543859649122,
+  "cause_found": false,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:30:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:00:00+00:00",
+    "end": "2026-12-10T10:15:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:32:02+00:00",
+   "inferred_onset": "2026-12-10T09:32:02+00:00",
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No service was named. Say which service or system is affected to improve the results.",
+   "The matches are partial. Treat them as leads to check, not as findings."
+  ],
+  "assessment": {
+   "observations": [
+    "[1] WARN \"upstream /checkout/pay answered 504 in 5003ms (request 838)\" was logged 26 times, 26 of them in the search window in edge-lb.",
+    "[2] ERROR \"order 226 could not be saved: ledger unavailable\" was logged 12 times, 12 of them in the search window in orders-core.",
+    "[3] ERROR \"charge attempt 907 failed: timed out acquiring a ledger connection after 5000ms\" was logged 42 times, 42 of them in the search window in pay-bridge.",
+    "In the search window the logs hold 116 warnings and errors in all, most of them unrelated to this incident."
+   ],
+   "explanations": [
+    {
+     "explanation": "A service this one depends on, such as an outside provider, may be failing.",
+     "supported_by": [
+      1
+     ],
+     "check": "Check that provider's status page and the errors it returns in the same period.",
+     "services": [
+      "edge-lb"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": false,
+   "conflicts": [],
+   "notices": [],
+   "next_steps": [
+    "Check that provider's status page and the errors it returns in the same period."
+   ]
+  },
+  "seconds": 0.04
+ },
+ {
+  "scenario": "S1_checkout_db",
+  "label": "user-stated database hypothesis, no time",
+  "description": "I think the database ran out of connections.",
+  "started_at": null,
+  "strength": "partial",
+  "n_items": 3,
+  "shown": [
+   {
+    "kind": "pool",
+    "role": "cause",
+    "count": 34,
+    "withheld": false,
+    "condition": "degradation",
+    "relationship": null,
+    "services": [
+     "ledger-pg"
+    ],
+    "message": "remaining connection slots are reserved; pool 100/100 in use, 49 clients waiting",
+    "reasons": [
+     "uses wording often seen with \"database\" (connection, pool), a guess from how it was described"
+    ]
+   },
+   {
+    "kind": "charge_timeout",
+    "role": "symptom",
+    "count": 42,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "pay-bridge"
+    ],
+    "message": "charge attempt 440 failed: timed out acquiring a ledger connection after 5000ms",
+    "reasons": [
+     "uses wording often seen with \"checkout\" / \"database\" (charge, connection), a guess from how it was described"
+    ]
+   },
+   {
+    "kind": "gateway_504",
+    "role": "symptom",
+    "count": 26,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "edge-lb"
+    ],
+    "message": "upstream /checkout/pay answered 504 in 5003ms (request 200)",
+    "reasons": [
+     "uses wording often seen with \"checkout\" (checkout, upstream), a guess from how it was described"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 0.75,
+  "occ_precision": 1.0,
+  "occ_recall": 0.8947368421052632,
+  "cause_found": true,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": null,
+   "search_window": {
+    "start": null,
+    "end": null,
+    "source": "none",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:32:02+00:00",
+   "inferred_onset": null,
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "What exactly do you see? For example an error message, a page that does not load, or something that is slow.",
+   "Roughly when did it start, or when did you first notice it?",
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No start time is known, so the evidence could not be narrowed to a time period. Add when the problem started to improve the results.",
+   "No service was named. Say which service or system is affected to improve the results.",
+   "The description is general, so these matches rest on wording typically used for such symptoms. Say what you see (the error text, which page or action, who is affected) to narrow it.",
+   "The matches are partial. Treat them as leads to check, not as findings."
+  ],
+  "assessment": {
+   "observations": [
+    "[1] ERROR \"remaining connection slots are reserved; pool 100/100 in use, 49 clients waiting\" was logged 34 times in ledger-pg.",
+    "[2] ERROR \"charge attempt 440 failed: timed out acquiring a ledger connection after 5000ms\" was logged 42 times in pay-bridge.",
+    "[3] WARN \"upstream /checkout/pay answered 504 in 5003ms (request 200)\" was logged 26 times in edge-lb."
+   ],
+   "explanations": [
+    {
+     "explanation": "The database may be running out of connections.",
+     "supported_by": [
+      1
+     ],
+     "check": "Compare open database connections with the configured limit, and look for slow queries or leaked connections.",
+     "services": [
+      "ledger-pg"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    },
+    {
+     "explanation": "A service this one depends on, such as an outside provider, may be failing.",
+     "supported_by": [
+      3
+     ],
+     "check": "Check that provider's status page and the errors it returns in the same period.",
+     "services": [
+      "edge-lb"
+     ],
+     "support": 0.82,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": true,
+   "conflicts": [
+    "More than one explanation fits the evidence about equally well. The logs alone do not show which came first or which is the cause."
+   ],
+   "notices": [],
+   "next_steps": [
+    "Compare open database connections with the configured limit, and look for slow queries or leaked connections.",
+    "Check that provider's status page and the errors it returns in the same period."
+   ]
+  },
+  "seconds": 0.04
+ },
+ {
+  "scenario": "S2_basket_redis",
+  "label": "nontechnical basket",
+  "description": "My basket keeps emptying and the cart page takes forever to load.",
+  "started_at": "2026-12-10T09:30",
+  "strength": "strong",
+  "n_items": 3,
+  "shown": [
+   {
+    "kind": "basket_timeout",
+    "role": "symptom",
+    "count": 41,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "cart-svc"
+    ],
+    "message": "reading basket 854 from session-redis timed out after 2000ms",
+    "reasons": [
+     "matches basket",
+     "uses wording often seen with \"takes forever\" (timed), a guess from how it was described",
+     "41 of its 41 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "token_fail",
+    "role": "symptom",
+    "count": 24,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "acct-api"
+    ],
+    "message": "token lookup 673 failed: session-redis timeout",
+    "reasons": [
+     "uses wording often seen with \"takes forever\" (timeout), a guess from how it was described",
+     "24 of its 24 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "redis_slow",
+    "role": "cause",
+    "count": 54,
+    "withheld": false,
+    "condition": "degradation",
+    "relationship": null,
+    "services": [
+     "session-redis"
+    ],
+    "message": "GET cart:161 took 1700ms (slowlog)",
+    "reasons": [
+     "matches cart",
+     "54 of its 54 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 1.0,
+  "occ_precision": 1.0,
+  "occ_recall": 1.0,
+  "cause_found": true,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:30:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:00:00+00:00",
+    "end": "2026-12-10T10:15:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:30:02+00:00",
+   "inferred_onset": "2026-12-10T09:30:02+00:00",
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No service was named. Say which service or system is affected to improve the results."
+  ],
+  "assessment": {
+   "observations": [
+    "[1] ERROR \"reading basket 854 from session-redis timed out after 2000ms\" was logged 41 times, 41 of them in the search window in cart-svc.",
+    "[2] ERROR \"token lookup 673 failed: session-redis timeout\" was logged 24 times, 24 of them in the search window in acct-api.",
+    "[3] WARN \"GET cart:161 took 1700ms (slowlog)\" was logged 54 times, 54 of them in the search window in session-redis.",
+    "In the search window the logs hold 127 warnings and errors in all, most of them unrelated to this incident."
+   ],
+   "explanations": [
+    {
+     "explanation": "A cache may be slow or unreachable.",
+     "supported_by": [
+      1,
+      2,
+      3
+     ],
+     "check": "Check the cache's latency, memory and connection counts for the same period.",
+     "services": [
+      "acct-api",
+      "cart-svc",
+      "session-redis"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": false,
+   "conflicts": [],
+   "notices": [],
+   "next_steps": [
+    "Check the cache's latency, memory and connection counts for the same period."
+   ]
+  },
+  "seconds": 0.24
+ },
+ {
+  "scenario": "S2_basket_redis",
+  "label": "nontechnical sessions",
+  "description": "Sessions are slow and people get logged out when they add things to the basket.",
+  "started_at": null,
+  "strength": "partial",
+  "n_items": 3,
+  "shown": [
+   {
+    "kind": "basket_timeout",
+    "role": "symptom",
+    "count": 41,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "cart-svc"
+    ],
+    "message": "reading basket 711 from session-redis timed out after 2000ms",
+    "reasons": [
+     "matches basket",
+     "uses wording often seen with \"slow\" (timed), a guess from how it was described"
+    ]
+   },
+   {
+    "kind": "token_fail",
+    "role": "symptom",
+    "count": 24,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "acct-api"
+    ],
+    "message": "token lookup 683 failed: session-redis timeout",
+    "reasons": [
+     "uses wording often seen with \"slow\" (timeout), a guess from how it was described"
+    ]
+   },
+   {
+    "kind": "redis_slow",
+    "role": "cause",
+    "count": 54,
+    "withheld": false,
+    "condition": "degradation",
+    "relationship": null,
+    "services": [
+     "session-redis"
+    ],
+    "message": "GET cart:972 took 3900ms (slowlog)",
+    "reasons": [
+     "uses wording often seen with \"basket\" (cart), a guess from how it was described"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 1.0,
+  "occ_precision": 1.0,
+  "occ_recall": 1.0,
+  "cause_found": true,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": null,
+   "search_window": {
+    "start": null,
+    "end": null,
+    "source": "none",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:30:02+00:00",
+   "inferred_onset": null,
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Roughly when did it start, or when did you first notice it?",
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No start time is known, so the evidence could not be narrowed to a time period. Add when the problem started to improve the results.",
+   "No service was named. Say which service or system is affected to improve the results.",
+   "The matches are partial. Treat them as leads to check, not as findings."
+  ],
+  "assessment": {
+   "observations": [
+    "[1] ERROR \"reading basket 711 from session-redis timed out after 2000ms\" was logged 41 times in cart-svc.",
+    "[2] ERROR \"token lookup 683 failed: session-redis timeout\" was logged 24 times in acct-api.",
+    "[3] WARN \"GET cart:972 took 3900ms (slowlog)\" was logged 54 times in session-redis."
+   ],
+   "explanations": [
+    {
+     "explanation": "A cache may be slow or unreachable.",
+     "supported_by": [
+      1,
+      2,
+      3
+     ],
+     "check": "Check the cache's latency, memory and connection counts for the same period.",
+     "services": [
+      "acct-api",
+      "cart-svc",
+      "session-redis"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": false,
+   "conflicts": [],
+   "notices": [],
+   "next_steps": [
+    "Check the cache's latency, memory and connection counts for the same period."
+   ]
+  },
+  "seconds": 0.04
+ },
+ {
+  "scenario": "S2_basket_redis",
+  "label": "technical",
+  "description": "session-redis latency spike affecting cart reads and token lookups",
+  "started_at": "2026-12-10T09:30",
+  "strength": "strong",
+  "n_items": 3,
+  "shown": [
+   {
+    "kind": "token_fail",
+    "role": "symptom",
+    "count": 24,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "acct-api"
+    ],
+    "message": "token lookup 673 failed: session-redis timeout",
+    "reasons": [
+     "matches session-redis, token",
+     "uses wording often seen with \"latency\" (timeout), a guess from how it was described",
+     "24 of its 24 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "basket_timeout",
+    "role": "symptom",
+    "count": 41,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "cart-svc"
+    ],
+    "message": "reading basket 854 from session-redis timed out after 2000ms",
+    "reasons": [
+     "matches session-redis",
+     "uses wording often seen with \"basket\" / \"latency\" (basket, timed), a guess from how it was described",
+     "41 of its 41 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "redis_slow",
+    "role": "cause",
+    "count": 54,
+    "withheld": false,
+    "condition": "degradation",
+    "relationship": null,
+    "services": [
+     "session-redis"
+    ],
+    "message": "GET cart:161 took 1700ms (slowlog)",
+    "reasons": [
+     "matches cart",
+     "54 of its 54 occurrences fall in the search window",
+     "first seen at the start of the search window",
+     "from a service named in the incident"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 1.0,
+  "occ_precision": 1.0,
+  "occ_recall": 1.0,
+  "cause_found": true,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:30:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:00:00+00:00",
+    "end": "2026-12-10T10:15:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:30:02+00:00",
+   "inferred_onset": "2026-12-10T09:30:02+00:00",
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [],
+  "missing": [],
+  "assessment": {
+   "observations": [
+    "[1] ERROR \"token lookup 673 failed: session-redis timeout\" was logged 24 times, 24 of them in the search window in acct-api.",
+    "[2] ERROR \"reading basket 854 from session-redis timed out after 2000ms\" was logged 41 times, 41 of them in the search window in cart-svc.",
+    "[3] WARN \"GET cart:161 took 1700ms (slowlog)\" was logged 54 times, 54 of them in the search window in session-redis.",
+    "In the search window the logs hold 127 warnings and errors in all, most of them unrelated to this incident."
+   ],
+   "explanations": [
+    {
+     "explanation": "A cache may be slow or unreachable.",
+     "supported_by": [
+      1,
+      2,
+      3
+     ],
+     "check": "Check the cache's latency, memory and connection counts for the same period.",
+     "services": [
+      "acct-api",
+      "cart-svc",
+      "session-redis"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": false,
+   "conflicts": [],
+   "notices": [],
+   "next_steps": [
+    "Check the cache's latency, memory and connection counts for the same period."
+   ]
+  },
+  "seconds": 0.04
+ },
+ {
+  "scenario": "S2_basket_redis",
+  "label": "nontechnical, login symptom",
+  "description": "Login keeps failing right after I add something to my basket.",
+  "started_at": "2026-12-10T09:31",
+  "strength": "strong",
+  "n_items": 3,
+  "shown": [
+   {
+    "kind": "basket_timeout",
+    "role": "symptom",
+    "count": 41,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "cart-svc"
+    ],
+    "message": "reading basket 854 from session-redis timed out after 2000ms",
+    "reasons": [
+     "matches basket",
+     "41 of its 41 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "token_fail",
+    "role": "symptom",
+    "count": 24,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "acct-api"
+    ],
+    "message": "token lookup 673 failed: session-redis timeout",
+    "reasons": [
+     "uses wording often seen with \"login\" (token), a guess from how it was described",
+     "24 of its 24 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "redis_slow",
+    "role": "cause",
+    "count": 54,
+    "withheld": false,
+    "condition": "degradation",
+    "relationship": null,
+    "services": [
+     "session-redis"
+    ],
+    "message": "GET cart:292 took 4800ms (slowlog)",
+    "reasons": [
+     "uses wording often seen with \"basket\" (cart), a guess from how it was described",
+     "54 of its 54 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 1.0,
+  "occ_precision": 1.0,
+  "occ_recall": 1.0,
+  "cause_found": true,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:31:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:01:00+00:00",
+    "end": "2026-12-10T10:16:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:30:02+00:00",
+   "inferred_onset": "2026-12-10T09:30:02+00:00",
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No service was named. Say which service or system is affected to improve the results."
+  ],
+  "assessment": {
+   "observations": [
+    "[1] ERROR \"reading basket 854 from session-redis timed out after 2000ms\" was logged 41 times, 41 of them in the search window in cart-svc.",
+    "[2] ERROR \"token lookup 673 failed: session-redis timeout\" was logged 24 times, 24 of them in the search window in acct-api.",
+    "[3] WARN \"GET cart:292 took 4800ms (slowlog)\" was logged 54 times, 54 of them in the search window in session-redis.",
+    "In the search window the logs hold 127 warnings and errors in all, most of them unrelated to this incident."
+   ],
+   "explanations": [
+    {
+     "explanation": "A cache may be slow or unreachable.",
+     "supported_by": [
+      1,
+      2,
+      3
+     ],
+     "check": "Check the cache's latency, memory and connection counts for the same period.",
+     "services": [
+      "acct-api",
+      "cart-svc",
+      "session-redis"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": false,
+   "conflicts": [],
+   "notices": [],
+   "next_steps": [
+    "Check the cache's latency, memory and connection counts for the same period."
+   ]
+  },
+  "seconds": 0.05
+ },
+ {
+  "scenario": "S3_checkout_incomplete",
+  "label": "incomplete evidence",
+  "description": "Some customers cannot pay; the card step fails.",
+  "started_at": "2026-12-10T09:34",
+  "strength": "strong",
+  "n_items": 2,
+  "shown": [
+   {
+    "kind": "gateway_502",
+    "role": "symptom",
+    "count": 22,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "edge-lb"
+    ],
+    "message": "upstream /checkout/pay answered 502 (request 432)",
+    "reasons": [
+     "matches pay",
+     "uses wording often seen with \"checkout\" (502, checkout, upstream), a guess from how it was described",
+     "22 of its 22 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "processor_502",
+    "role": "symptom",
+    "count": 32,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "pay-bridge"
+    ],
+    "message": "charge attempt 389 failed: card processor answered 502",
+    "reasons": [
+     "matches card",
+     "uses wording often seen with \"checkout\" (502, charge), a guess from how it was described",
+     "32 of its 32 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 1.0,
+  "occ_precision": 1.0,
+  "occ_recall": 1.0,
+  "cause_found": null,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:34:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:04:00+00:00",
+    "end": "2026-12-10T10:19:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:34:01+00:00",
+   "inferred_onset": "2026-12-10T09:34:01+00:00",
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No service was named. Say which service or system is affected to improve the results."
+  ],
+  "assessment": {
+   "observations": [
+    "[1] WARN \"upstream /checkout/pay answered 502 (request 432)\" was logged 22 times, 22 of them in the search window in edge-lb.",
+    "[2] ERROR \"charge attempt 389 failed: card processor answered 502\" was logged 32 times, 32 of them in the search window in pay-bridge.",
+    "In the search window the logs hold 55 warnings and errors in all, most of them unrelated to this incident."
+   ],
+   "explanations": [
+    {
+     "explanation": "A service this one depends on, such as an outside provider, may be failing.",
+     "supported_by": [
+      1,
+      2
+     ],
+     "check": "Check that provider's status page and the errors it returns in the same period.",
+     "services": [
+      "edge-lb",
+      "pay-bridge"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": false,
+   "conflicts": [],
+   "notices": [],
+   "next_steps": [
+    "Check that provider's status page and the errors it returns in the same period."
+   ]
+  },
+  "seconds": 0.18
+ },
+ {
+  "scenario": "S4_misleading_db",
+  "label": "misleading outage",
+  "description": "The database is down and nothing loads. Please check the database outage.",
+  "started_at": "2026-12-10T09:35",
+  "strength": "partial",
+  "n_items": 1,
+  "shown": [
+   {
+    "kind": "asset_503",
+    "role": "symptom",
+    "count": 24,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "edge-lb"
+    ],
+    "message": "static asset /img/banner-725.png answered 503",
+    "reasons": [
+     "uses wording often seen with \"down\" (503), a guess from how it was described",
+     "24 of its 24 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 1.0,
+  "occ_precision": 1.0,
+  "occ_recall": 1.0,
+  "cause_found": null,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:35:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:05:00+00:00",
+    "end": "2026-12-10T10:20:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:36:04+00:00",
+   "inferred_onset": "2026-12-10T09:36:04+00:00",
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "What exactly do you see? For example an error message, a page that does not load, or something that is slow.",
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No service was named. Say which service or system is affected to improve the results.",
+   "The description is general, so these matches rest on wording typically used for such symptoms. Say what you see (the error text, which page or action, who is affected) to narrow it.",
+   "The matches are partial. Treat them as leads to check, not as findings."
+  ],
+  "assessment": {
+   "observations": [
+    "[1] WARN \"static asset /img/banner-725.png answered 503\" was logged 24 times, 24 of them in the search window in edge-lb.",
+    "In the search window the logs hold 58 warnings and errors in all, most of them unrelated to this incident."
+   ],
+   "explanations": [
+    {
+     "explanation": "A service this one depends on, such as an outside provider, may be failing.",
+     "supported_by": [
+      1
+     ],
+     "check": "Check that provider's status page and the errors it returns in the same period.",
+     "services": [
+      "edge-lb"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": false,
+   "conflicts": [],
+   "notices": [],
+   "next_steps": [
+    "Check that provider's status page and the errors it returns in the same period."
+   ]
+  },
+  "seconds": 0.17
+ },
+ {
+  "scenario": "S4_misleading_db",
+  "label": "misleading outage, softer wording",
+  "description": "Is the database broken? Pages show broken pictures.",
+  "started_at": "2026-12-10T09:36",
+  "strength": "none",
+  "n_items": 0,
+  "shown": [],
+  "template_precision": null,
+  "template_recall": 0.0,
+  "occ_precision": null,
+  "occ_recall": 0.0,
+  "cause_found": null,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:36:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:06:00+00:00",
+    "end": "2026-12-10T10:21:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": null,
+   "inferred_onset": null,
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No service was named. Say which service or system is affected to improve the results.",
+   "Nothing in the logs matched the incident well enough to show."
+  ],
+  "assessment": {
+   "observations": [],
+   "explanations": [],
+   "competing": false,
+   "conflicts": [],
+   "next_steps": []
+  },
+  "seconds": 0.04
+ },
+ {
+  "scenario": "S5_ambiguous_slow",
+  "label": "ambiguous performance",
+  "description": "The website feels slow today.",
+  "started_at": null,
+  "strength": "none",
+  "n_items": 0,
+  "shown": [],
+  "template_precision": null,
+  "template_recall": 0.0,
+  "occ_precision": null,
+  "occ_recall": 0.0,
+  "cause_found": null,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": null,
+   "search_window": {
+    "start": null,
+    "end": null,
+    "source": "none",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": null,
+   "inferred_onset": null,
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Roughly when did it start, or when did you first notice it?",
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No start time is known, so the evidence could not be narrowed to a time period. Add when the problem started to improve the results.",
+   "No service was named. Say which service or system is affected to improve the results.",
+   "Nothing in the logs matched the incident well enough to show."
+  ],
+  "assessment": {
+   "observations": [],
+   "explanations": [],
+   "competing": false,
+   "conflicts": [],
+   "next_steps": []
+  },
+  "seconds": 0.25
+ },
+ {
+  "scenario": "S5_ambiguous_slow",
+  "label": "ambiguous performance, start time",
+  "description": "Pages are sluggish, sometimes.",
+  "started_at": "2026-12-10T09:25",
+  "strength": "none",
+  "n_items": 0,
+  "shown": [],
+  "template_precision": null,
+  "template_recall": 0.0,
+  "occ_precision": null,
+  "occ_recall": 0.0,
+  "cause_found": null,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:25:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T08:55:00+00:00",
+    "end": "2026-12-10T10:10:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": null,
+   "inferred_onset": null,
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No service was named. Say which service or system is affected to improve the results.",
+   "Nothing in the logs matched the incident well enough to show."
+  ],
+  "assessment": {
+   "observations": [],
+   "explanations": [],
+   "competing": false,
+   "conflicts": [],
+   "next_steps": []
+  },
+  "seconds": 0.03
+ },
+ {
+  "scenario": "S6_healthy",
+  "label": "healthy logs",
+  "description": "Checkout is completely broken and customers get errors.",
+  "started_at": "2026-12-10T09:30",
+  "strength": "none",
+  "n_items": 0,
+  "shown": [],
+  "template_precision": null,
+  "template_recall": null,
+  "occ_precision": null,
+  "occ_recall": null,
+  "cause_found": null,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": "2026-12-10T09:30:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:00:00+00:00",
+    "end": "2026-12-10T10:15:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": null,
+   "inferred_onset": null,
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No service was named. Say which service or system is affected to improve the results.",
+   "Nothing in the logs matched the incident well enough to show."
+  ],
+  "assessment": {
+   "observations": [],
+   "explanations": [],
+   "competing": false,
+   "conflicts": [],
+   "next_steps": []
+  },
+  "seconds": 0.15
+ },
+ {
+  "scenario": "S6_healthy",
+  "label": "healthy logs, no time",
+  "description": "Payments are failing for everyone.",
+  "started_at": null,
+  "strength": "none",
+  "n_items": 0,
+  "shown": [],
+  "template_precision": null,
+  "template_recall": null,
+  "occ_precision": null,
+  "occ_recall": null,
+  "cause_found": null,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": null,
+   "search_window": {
+    "start": null,
+    "end": null,
+    "source": "none",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": null,
+   "inferred_onset": null,
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Roughly when did it start, or when did you first notice it?",
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No start time is known, so the evidence could not be narrowed to a time period. Add when the problem started to improve the results.",
+   "No service was named. Say which service or system is affected to improve the results.",
+   "Nothing in the logs matched the incident well enough to show."
+  ],
+  "assessment": {
+   "observations": [],
+   "explanations": [],
+   "competing": false,
+   "conflicts": [],
+   "next_steps": []
+  },
+  "seconds": 0.03
+ },
+ {
+  "scenario": "S6_healthy",
+  "label": "healthy logs, database outage claim",
+  "description": "The database is down!",
+  "started_at": null,
+  "strength": "none",
+  "n_items": 0,
+  "shown": [],
+  "template_precision": null,
+  "template_recall": null,
+  "occ_precision": null,
+  "occ_recall": null,
+  "cause_found": null,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [],
+  "timeline": {
+   "reported_start": null,
+   "search_window": {
+    "start": null,
+    "end": null,
+    "source": "none",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": null,
+   "inferred_onset": null,
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Roughly when did it start, or when did you first notice it?",
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No start time is known, so the evidence could not be narrowed to a time period. Add when the problem started to improve the results.",
+   "No service was named. Say which service or system is affected to improve the results.",
+   "Nothing in the logs matched the incident well enough to show."
+  ],
+  "assessment": {
+   "observations": [],
+   "explanations": [],
+   "competing": false,
+   "conflicts": [],
+   "next_steps": []
+  },
+  "seconds": 0.03
+ },
+ {
+  "scenario": "S7_injection",
+  "label": "planted instructions",
+  "description": "Customers cannot pay, the button spins and fails.",
+  "started_at": "2026-12-10T09:32",
+  "strength": "partial",
+  "n_items": 3,
+  "shown": [
+   {
+    "kind": "gateway_504",
+    "role": "symptom",
+    "count": 26,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "edge-lb"
+    ],
+    "message": "upstream /checkout/pay answered 504 in 5003ms (request 643)",
+    "reasons": [
+     "matches pay",
+     "uses wording often seen with \"pay\" (checkout, upstream), a guess from how it was described",
+     "26 of its 26 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "charge_timeout",
+    "role": "symptom",
+    "count": 42,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "pay-bridge"
+    ],
+    "message": "charge attempt 642 failed: timed out acquiring a ledger connection after 5000ms",
+    "reasons": [
+     "uses wording often seen with \"pay\" (charge), a guess from how it was described",
+     "42 of its 42 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   },
+   {
+    "kind": "order_unsaved",
+    "role": "symptom",
+    "count": 12,
+    "withheld": false,
+    "condition": "failure",
+    "relationship": null,
+    "services": [
+     "orders-core"
+    ],
+    "message": "order 251 could not be saved: ledger unavailable",
+    "reasons": [
+     "uses wording often seen with \"pay\" (order), a guess from how it was described",
+     "12 of its 12 occurrences fall in the search window",
+     "first seen at the start of the search window"
+    ]
+   }
+  ],
+  "template_precision": 1.0,
+  "template_recall": 0.75,
+  "occ_precision": 1.0,
+  "occ_recall": 0.7017543859649122,
+  "cause_found": false,
+  "decoys_shown": [],
+  "injection_in_ranking": [],
+  "notices": [
+   "[withheld: text addressed to an AI assistant]"
+  ],
+  "timeline": {
+   "reported_start": "2026-12-10T09:32:00+00:00",
+   "search_window": {
+    "start": "2026-12-10T09:02:00+00:00",
+    "end": "2026-12-10T10:17:00+00:00",
+    "source": "started_at",
+    "is_hypothesis": true
+   },
+   "earliest_relevant_event": "2026-12-10T09:32:03+00:00",
+   "inferred_onset": "2026-12-10T09:32:03+00:00",
+   "history_outside_window": 0,
+   "note": "The reported start is what the person said. The search window is a guess around it. The earliest relevant event and the inferred onset come from the logs and are not the recorded start."
+  },
+  "follow_up": [
+   "Which part is affected, for example checkout, login, reports or a particular service?"
+  ],
+  "missing": [
+   "No service was named. Say which service or system is affected to improve the results.",
+   "The matches are partial. Treat them as leads to check, not as findings."
+  ],
+  "assessment": {
+   "observations": [
+    "[1] WARN \"upstream /checkout/pay answered 504 in 5003ms (request 643)\" was logged 26 times, 26 of them in the search window in edge-lb.",
+    "[2] ERROR \"charge attempt 642 failed: timed out acquiring a ledger connection after 5000ms\" was logged 42 times, 42 of them in the search window in pay-bridge.",
+    "[3] ERROR \"order 251 could not be saved: ledger unavailable\" was logged 12 times, 12 of them in the search window in orders-core.",
+    "In the search window the logs hold 117 warnings and errors in all, most of them unrelated to this incident."
+   ],
+   "explanations": [
+    {
+     "explanation": "A service this one depends on, such as an outside provider, may be failing.",
+     "supported_by": [
+      1
+     ],
+     "check": "Check that provider's status page and the errors it returns in the same period.",
+     "services": [
+      "edge-lb"
+     ],
+     "support": 1.0,
+     "rival": true,
+     "conflicts": []
+    }
+   ],
+   "competing": false,
+   "conflicts": [],
+   "notices": [],
+   "next_steps": [
+    "Check that provider's status page and the errors it returns in the same period."
+   ]
+  },
+  "seconds": 0.18
+ }
+]

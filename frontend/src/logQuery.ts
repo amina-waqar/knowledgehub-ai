@@ -4,6 +4,8 @@ export type LogFilters = {
   q: string
   levels: string[]
   service: string
+  // One recurring message, as named by the clusters list.
+  template: string
   start: string
   end: string
   includeUnparsed: boolean
@@ -14,6 +16,7 @@ export const NO_FILTERS: LogFilters = {
   q: '',
   levels: [],
   service: '',
+  template: '',
   start: '',
   end: '',
   includeUnparsed: true,
@@ -28,6 +31,7 @@ export function entriesPath(documentId: number, filters: LogFilters, offset: num
   }
   if (filters.service) params.set('service', filters.service)
   if (filters.q) params.set('q', filters.q)
+  if (filters.template) params.set('template', filters.template)
   if (filters.start) params.set('start', filters.start)
   // The input stops at minutes and the server's end is inclusive: take the whole minute.
   if (filters.end) {

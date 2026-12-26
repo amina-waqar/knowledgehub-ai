@@ -209,3 +209,14 @@ delete `manual_check.db` and `check.log`, and close both windows.
 - SQLite can give a new document the id of a deleted one. Access is still checked
   by workspace, but an old link within the same workspace could open the new file.
 - The frontend uses these endpoints since Step 6 (see `frontend.md`).
+
+## Recurring messages (Milestone 1)
+
+- `GET /logs/{id}/clusters?level=&limit=`: groups of messages that differ only in
+  numbers, ids or times, with count, first/last time, an example and a
+  `template` identifier (`null` and `analysed: false` for rows stored before
+  migration 0004).
+- `GET /logs/{id}/entries?template=v1:<16 hex>`: the entries of one group.
+- `POST /incidents` takes optional `started_at`.
+
+Details: `docs/investigation.md`.

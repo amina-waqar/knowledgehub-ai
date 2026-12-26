@@ -23,6 +23,11 @@ TEST_ENV = {
     "DEMO_EMAIL": "",
     "DEMO_PASSWORD": "",
     "CORS_ORIGINS": "",
+    # Most tests create accounts through /auth/signup. Open registration is never the
+    # default (config.py); tests that check the modes set it themselves.
+    "REGISTRATION_MODE": "open",
+    "SEMANTIC_RETRIEVAL": "false",
+    "AUTH_RATE_LIMIT_ENABLED": "false",
 }
 os.environ.update(TEST_ENV)
 

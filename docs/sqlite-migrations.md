@@ -100,3 +100,10 @@ exactly. Entries stored after it keep their normalised level only. Upgrading
 again marks every entry `legacy`. Back up first if you may need any of this.
 
 Downgrade is refused while any document has no stored file.
+
+## 0004_log_templates
+
+Adds `log_entries.template_hash`, `log_entries.correlation_id` and two indexes
+with plain `ADD COLUMN`, so the SQLite table is not rebuilt and the workspace
+triggers survive. Existing rows stay NULL until `scripts/backfill_log_templates.py`
+is run explicitly (dry run by default; `--apply`; needs `--database-url`).

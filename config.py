@@ -27,6 +27,11 @@ def _get_float(name: str, default: float) -> float:
         return default
  
  
+def _registration_mode(raw) -> str:
+    mode = (raw or "closed").strip().lower()
+    return mode if mode in ("closed", "invite", "open") else "closed"
+
+
 class Settings:
     # Postgres:  postgresql+psycopg://loglens:loglens@db:5432/loglens
     DATABASE_URL: str = os.environ.get(
@@ -88,6 +93,34 @@ class Settings:
     LLM_HEALTH_CACHE_SECONDS: float = _get_float("LLM_HEALTH_CACHE_SECONDS", 30.0)
  
     
+    # Who may create an account. closed (default): nobody; existing users sign in.
+    # invite: signup needs a single-use invitation made by an administrator.
+    # open: anyone may sign up. Open must be chosen on purpose, in every
+    # environment; an unrecognised value is treated as closed.
+    REGISTRATION_MODE: str = _registration_mode(os.environ.get("REGISTRATION_MODE"))
+    # Second text signal for incident-to-log matching: embedding similarity (semantic.py).
+    SEMANTIC_RETRIEVAL: bool = _get_bool("SEMANTIC_RETRIEVAL", True)
+    SEMANTIC_MAX_CANDIDATES: int = _get_int("SEMANTIC_MAX_CANDIDATES", 400)
+    # Emails, IP addresses and usernames in log text are shown and sent to the model as per-workspace
+    # keyed pseudonyms (pseudonyms.py). PSEUDONYM_KEY defaults to a value derived from SECRET_KEY.
+    MASK_PERSONAL_DATA: bool = _get_bool("MASK_PERSONAL_DATA", True)
+    PSEUDONYM_KEY: str = os.environ.get("PSEUDONYM_KEY", "")
+    INVITATION_DEFAULT_HOURS: int = _get_int("INVITATION_DEFAULT_HOURS", 72)
+    INVITATION_MAX_HOURS: int = _get_int("INVITATION_MAX_HOURS", 24 * 30)
+    PASSWORD_MIN_LENGTH: int = _get_int("PASSWORD_MIN_LENGTH", 10)
+    PASSWORD_MAX_LENGTH: int = 128
+    # Throttling of sign-in and sign-up attempts. In memory, per process.
+    AUTH_RATE_LIMIT_ENABLED: bool = _get_bool("AUTH_RATE_LIMIT_ENABLED", True)
+    LOGIN_FAILURES_PER_IP: int = _get_int("LOGIN_FAILURES_PER_IP", 20)
+    LOGIN_FAILURES_PER_ACCOUNT: int = _get_int("LOGIN_FAILURES_PER_ACCOUNT", 10)
+    LOGIN_FAILURES_PER_ACCOUNT_AND_IP: int = _get_int("LOGIN_FAILURES_PER_ACCOUNT_AND_IP", 5)
+    SIGNUP_ATTEMPTS_PER_IP: int = _get_int("SIGNUP_ATTEMPTS_PER_IP", 10)
+    AUTH_RATE_WINDOW_SECONDS: int = _get_int("AUTH_RATE_WINDOW_SECONDS", 900)
+    # How many reverse proxies sit in front of the app and append to
+    # X-Forwarded-For. 0 (default): the header is ignored and the socket address
+    # is used. Set it only when the app is reachable solely through that many proxies.
+    TRUSTED_PROXY_COUNT: int = _get_int("TRUSTED_PROXY_COUNT", 0)
+
     CORS_ORIGINS: str = os.environ.get("CORS_ORIGINS", "")
 
     # Uploads. Anything over a request limit is refused before the body is parsed.

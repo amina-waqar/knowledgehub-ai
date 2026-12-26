@@ -120,6 +120,7 @@ test('upload, explore, investigate and delete a log', async ({ page, request }) 
   // A token the server refuses returns to the sign-in screen.
   await page.evaluate(() => localStorage.setItem('token', 'expired'))
   await page.reload()
-  await expect(page.getByText('Your session has expired. Please sign in again.')).toBeVisible()
+  // An ended session asks to sign in again over the page rather than discarding it.
+  await expect(page.getByRole('dialog')).toContainText('Your session has ended')
   expect(dialogs).toEqual([])
 })

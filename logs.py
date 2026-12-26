@@ -12,6 +12,7 @@ current pipeline were already redacted; entries from before it were not, and
 they are not rewritten in the database.
 """
 import json
+import re
 from collections import Counter
 from datetime import datetime, timezone
 from itertools import islice
@@ -23,7 +24,9 @@ from sqlalchemy.ext.compiler import compiles
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.functions import FunctionElement
 
+import clustering
 import models
+import pseudonyms
 from database import DbSessionDep
 from log_parsing import LEVELS, clean_service, redact_text, redact_value
 from workspaces import MembershipDep, require_role
@@ -43,6 +46,10 @@ FETCH_BATCH = 50
 TOP_MESSAGES = 10
 MAX_CLUSTER_MESSAGE_CHARS = 1_000
 MAX_SERVICES = 50
+MAX_CLUSTERS = 50
+DEFAULT_CLUSTERS = 20
+CLUSTER_CANDIDATES = 300   # groups examined before filtering and ranking
+TEMPLATE_PATTERN = re.compile(r"^v\d{1,3}:[0-9a-f]{16}$")
 
 # Larger numbers overflow the database driver and would become a 500.
 DocumentId = Annotated[int, Path(ge=1, le=2**31 - 1)]
@@ -185,6 +192,7 @@ def list_log_entries(
     q: Annotated[Optional[str], Query(max_length=MAX_SEARCH_CHARS)] = None,
     start: Optional[datetime] = None,
     end: Optional[datetime] = None,
+    template: Annotated[Optional[str], Query(max_length=24)] = None,
     include_unparsed: bool = True,
     include_raw: bool = False,
     include_total: bool = False,
@@ -196,6 +204,7 @@ def list_log_entries(
 
     - level: repeatable (level=ERROR&level=FATAL), case-insensitive.
     - q: case-insensitive substring of the message.
+    - template: only entries of one recurring message, as given by /clusters.
     - start / end: inclusive; without a zone they are read as UTC. Entries that
       have no timestamp are left out when either is given.
     - next_offset: pass it as `offset` to get the following page. It is null on
@@ -223,6 +232,10 @@ def list_log_entries(
         conditions.append(Entry.timestamp >= start)
     if end:
         conditions.append(Entry.timestamp <= end)
+    if template is not None:
+        if not TEMPLATE_PATTERN.match(template):
+            raise _unprocessable("template is not a message group identifier from /clusters.")
+        conditions.append(Entry.template_hash == template)
     if not include_unparsed:
         conditions.append(Entry.parse_status != "unparsed")
     if q and "\x00" in q:
@@ -272,6 +285,95 @@ def list_log_entries(
     if include_total:
         result["total"] = total
     return result
+
+
+@router.get("/{document_id}/clusters")
+def list_log_clusters(
+    document_id: DocumentId,
+    db: DbSessionDep,
+    membership: MembershipDep,
+    level: Annotated[Optional[list[str]], Query()] = None,
+    limit: Annotated[int, Query(ge=1, le=MAX_CLUSTERS)] = DEFAULT_CLUSTERS,
+    scope: Annotated[str, Query(pattern="^(problems|all)$")] = "problems",
+):
+    """
+    The message groups of one log file. Messages that differ only in numbers, ids,
+    times or addresses are one group (clustering.py).
+
+    scope=problems (the default) lists only groups that look like failures or
+    slowdowns and happened more than once, failures first, then by count: a
+    successful request or a single event is not a recurring problem. scope=all
+    lists every group. `omitted` says how many groups the default left out.
+    `pattern` is the message with variable parts replaced by placeholders, safe
+    to display; `example_message` is one real (masked) line.
+
+    Each group has an example message, its level, how often and when it occurred,
+    and `template`, which filters /entries to its entries. Entries stored before
+    grouping existed are grouped by exact message and have `analysed: false`.
+    """
+    import investigation  # imported here: investigation imports rag, which imports this module
+    log_document(db, document_id, membership)
+    conditions = [Entry.document_id == document_id, same_workspace(Entry, membership.workspace_id)]
+    if level:
+        wanted = {value.strip().upper() for value in level}
+        if not wanted <= set(LEVELS):
+            raise _unprocessable(f"level must be one of {', '.join(LEVELS)}.")
+        conditions.append(Entry.level.in_(sorted(wanted)))
+
+    fallback = case((Entry.template_hash.is_(None), Entry.message), else_=None)
+    occurrences = func.count(Entry.id)
+    rows = db.execute(
+        select(
+            Entry.template_hash, Entry.level, occurrences.label("entries"),
+            func.min(Entry.timestamp).label("first"), func.max(Entry.timestamp).label("last"),
+            func.min(Entry.id).label("entry_id"), func.min(Entry.message).label("example"),
+            func.min(Entry.service).label("service"),
+        )
+        .where(*conditions)
+        .group_by(Entry.template_hash, fallback, Entry.level)
+        .order_by(occurrences.desc(), func.min(Entry.id))
+        .limit(CLUSTER_CANDIDATES + 1)
+    ).all()
+    clusters = []
+    for row in rows[:CLUSTER_CANDIDATES]:
+        message = redact_text(row.example)[0]
+        condition = investigation.condition_of(message, row.level)
+        recurring_problem = row.entries >= 2 and condition in ("failure", "degradation")
+        if scope == "problems" and not recurring_problem:
+            continue
+        if len(message) > MAX_CLUSTER_MESSAGE_CHARS:
+            message = message[:MAX_CLUSTER_MESSAGE_CHARS] + " [TRUNCATED]"
+        if row.service:
+            service, source = row.service, "recorded"
+        elif clustering.is_access_line(message):
+            service, source = "web or gateway access log", "inferred"
+        else:
+            service, source = None, None
+        clusters.append({
+            "template": row.template_hash,
+            "analysed": row.template_hash is not None,
+            "level": row.level,
+            "condition": condition,
+            "count": row.entries,
+            "recurring": row.entries >= 2,
+            "first_at": _iso(as_utc(row.first)),
+            "last_at": _iso(as_utc(row.last)),
+            "example_entry_id": row.entry_id,
+            "example_message": pseudonyms.mask(message, membership.workspace_id),
+            "pattern": pseudonyms.mask(clustering.template_of(message), membership.workspace_id),
+            "service": service,
+            "service_source": source,
+        })
+    order = {"failure": 0, "degradation": 1, "change": 2, "advisory": 3, "normal": 4}
+    clusters.sort(key=lambda c: (order.get(c["condition"], 5), -c["count"], c["example_entry_id"]))
+    shown = clusters[:limit]
+    return {
+        "document_id": document_id,
+        "clusters": shown,
+        "more": len(clusters) > limit or len(rows) > CLUSTER_CANDIDATES,
+        "omitted": len(rows[:CLUSTER_CANDIDATES]) - len(clusters) if scope == "problems" else 0,
+        "scope": scope,
+    }
 
 
 @router.get("/{document_id}/summary")

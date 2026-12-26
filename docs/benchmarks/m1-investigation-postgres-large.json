@@ -1,0 +1,133 @@
+{
+ "dataset": "large-dev-s1",
+ "backend": "postgresql",
+ "events": null,
+ "calibration_ms": [
+  84.2,
+  76.6
+ ],
+ "ingest_seconds_without_clustering": 21.8,
+ "ingest_seconds": 19.52,
+ "entries": 100202,
+ "templates": 99,
+ "statements_per_investigation": {
+  "min": 5,
+  "max": 11
+ },
+ "latency_ms": {
+  "investigate/text": {
+   "median": 67.6,
+   "p95": 96.3,
+   "max": 112.6,
+   "n": 90
+  },
+  "investigate/timed": {
+   "median": 80.6,
+   "p95": 113.9,
+   "max": 149.6,
+   "n": 90
+  },
+  "keyword": {
+   "median": 384.5,
+   "p95": 622.4,
+   "max": 736.3,
+   "n": 180
+  }
+ },
+ "peak_memory_mb": 0.3,
+ "scanned": {
+  "groups": 99,
+  "truncated": false
+ },
+ "payload_bytes": {
+  "evidence": 5234,
+  "previous_patterns": 2
+ },
+ "clusters_ms": {
+  "median": 36.0,
+  "p95": 45.0
+ },
+ "entries_by_template_ms": 29.6,
+ "plans": {
+  "SELECT incidents.id AS incidents_id, incidents.title AS incidents_title, incidents.description AS incidents_de": [
+   "Seq Scan on incidents  (cost=0.00..2.75 rows=1 width=188)",
+   "  Filter: (id = 1)"
+  ],
+  "SELECT DISTINCT log_entries.service  FROM log_entries  WHERE log_entries.workspace_id = %(workspace_id_1)s::IN": [
+   "Limit  (cost=0.29..2606.84 rows=8 width=12)",
+   "  ->  Unique  (cost=0.29..2606.84 rows=8 width=12)",
+   "        ->  Index Only Scan using ix_log_entries_workspace_service on log_entries  (cost=0.29..2356.33 rows=100202 width=12)",
+   "              Index Cond: ((workspace_id = 1) AND (service IS NOT NULL))"
+  ],
+  "SELECT log_entries.template_hash, log_entries.level, count(log_entries.id) AS matched, min(log_entries.timesta": [
+   "Limit  (cost=6960.88..6962.35 rows=588 width=53)",
+   "  ->  Sort  (cost=6960.88..6962.35 rows=588 width=53)",
+   "        Sort Key: (max(\"timestamp\")) DESC, (min(id))",
+   "        ->  Finalize GroupAggregate  (cost=6773.10..6933.83 rows=588 width=53)",
+   "              Group Key: template_hash, level",
+   "              ->  Gather Merge  (cost=6773.10..6910.31 rows=1176 width=53)",
+   "                    Workers Planned: 2",
+   "                    ->  Sort  (cost=5773.08..5774.55 rows=588 width=53)",
+   "                          Sort Key: template_hash, level",
+   "                          ->  Partial HashAggregate  (cost=5740.15..5746.03 rows=588 width=53)",
+   "                                Group Key: template_hash, level",
+   "                                ->  Parallel Seq Scan on log_entries  (cost=0.00..5113.89 rows=41751 width=37)",
+   "                                      Filter: ((template_hash IS NOT NULL) AND (workspace_id = 1))"
+  ],
+  "SELECT log_entries.id, log_entries.message  FROM log_entries  WHERE log_entries.workspace_id = %(workspace_id_": [
+   "Index Scan using ix_log_entries_id on log_entries  (cost=0.29..375.71 rows=99 width=58)",
+   "  Index Cond: (id = ANY ('{72,10526,2,58679,49017,92539,20483,20489,48972,48983,20501,58678,92520,20484,81514,58691,59520,10369,58676,10380,20492,1,10367,92528,58677,92521,771,59837,87858,87861,61708,81571,58682,16,48973,81515,87874,20667,58732,59299,92555,20793,8394,2718,81900,62243,88002,58739,61151,23953,58892,59592,20798,92575,50188,20532,1333,21465,20664,20754,219,105,413,81520,10058,87114,11268,59477,92580,92639,92525,58981,24035,23355,85183,24423,87999,93510,11571,140,63643,23244,1150,1386,50264,10690,58804,49698,187,7492,59007,12103,50277,13612,11944,94347,49153,64914,59019}'::integer[]))",
+   "  Filter: (workspace_id = 1)"
+  ],
+  "SELECT log_entries.template_hash, log_entries.level, log_entries.service, log_entries.document_id, count(log_e": [
+   "HashAggregate  (cost=6979.18..7077.14 rows=9796 width=69)",
+   "  Group Key: template_hash, level, service, document_id",
+   "  ->  Seq Scan on log_entries  (cost=0.10..6345.64 rows=31677 width=53)",
+   "        Filter: ((workspace_id = 1) AND ((template_hash)::text = ANY ('{v1:31497d1ef4e41b79,v1:78ef50122594bb98,v1:01bd33bc3dc38a32,v1:9db8d332eb2363d8,v1:e37e0d721e928335,v1:a3985204c2d150cd,v1:48db5d9fb270de4a,v1:518b5420b1c7715b,v1:b1dc2d0e5eaed7c0,v1:d1ff0807695f2c87,v1:465741109336417f,v1:b18686b898bf9961,v1:3c0f8a76aa80ea1d,v1:7aef6c7217aa447f,v1:f92b35779a0b077f,v1:7842478f4d1fd9c2,v1:4909d4bf4455621c,v1:f784459f9dc68816,v1:af265eb0d54cdefb,v1:768cb20acf8605a4,v1:538a3d3bc478c147,v1:cb272b83c7b49741,v1:2141a7f34cdeeb56,v1:0aa0adc4b976f46d,v1:f0726cba99049e27,v1:fad0ca16c39f6862,v1:fe3f6141dae586fd,v1:99fbc63a17b83eaf,v1:83315e1a3f5b5440,v1:9b3a7878de285e8e,v1:9fd36b8cb0a23633,v1:cc7569916ce66862,v1:276cf20cd5600ea3,v1:4332dc2fd66bac19,v1:c24e770b656bd87f,v1:f34b6dd05e09272b,v1:cc327e6432c620b1,v1:77e530c354f94946,v1:dabb3725d35f21f4,v1:189d15fffb2b82a7}'::text[])))"
+  ],
+  "SELECT log_entries.message, log_entries.level, documents.id AS document_id, documents.title AS document_title,": [
+   "GroupAggregate  (cost=5116.82..5117.57 rows=25 width=119)",
+   "  Group Key: log_entries.message, log_entries.level, documents.id",
+   "  ->  Sort  (cost=5116.82..5116.88 rows=25 width=111)",
+   "        Sort Key: log_entries.message, log_entries.level, documents.id",
+   "        ->  Nested Loop  (cost=234.38..5116.24 rows=25 width=111)",
+   "              ->  Index Scan using ix_documents_workspace_id on documents  (cost=0.14..8.16 rows=1 width=40)",
+   "                    Index Cond: (workspace_id = 1)",
+   "                    Filter: ((type)::text = 'log'::text)",
+   "              ->  Bitmap Heap Scan on log_entries  (cost=234.23..5108.04 rows=3 width=83)",
+   "                    Recheck Cond: (document_id = documents.id)",
+   "                    Filter: ((workspace_id = 1) AND ((message ~~* '%customer%'::text) OR (message ~~* '%unhappy%'::text) OR (message ~~* '%website%'::text)))",
+   "                    ->  Bitmap Index Scan on ix_log_entries_document_line  (cost=0.00..234.23 rows=12525 width=0)",
+   "                          Index Cond: (document_id = documents.id)"
+  ],
+  "SELECT anon_1.id, anon_1.timestamp, anon_1.service, anon_1.document_id, anon_1.line_number, anon_1.message, an": [
+   "Subquery Scan on anon_1  (cost=4107.00..4221.71 rows=2699 width=140)",
+   "  ->  WindowAgg  (cost=4107.00..4194.72 rows=2699 width=176)",
+   "        Run Condition: (row_number() OVER (?) <= 20)",
+   "        ->  Sort  (cost=4107.00..4113.75 rows=2699 width=168)",
+   "              Sort Key: log_entries.template_hash, (CASE WHEN (log_entries.template_hash IS NULL) THEN log_entries.message ELSE NULL::text END), log_entries.level, (CASE WHEN ((log_entries.service)::text = ANY ('{gateway,auth-service}'::text[])) THEN 0 ELSE 1 END), log_entries.\"timestamp\" DESC, log_entries.id",
+   "              ->  Index Scan using ix_log_entries_workspace_template on log_entries  (cost=0.42..3953.18 rows=2699 width=168)",
+   "                    Index Cond: ((workspace_id = 1) AND ((template_hash)::text = ANY ('{v1:a9fe0eebe59670af,v1:cb272b83c7b49741,v1:f8fb6b62d66cf30d,v1:2a9946825e259e05,v1:99fbc63a17b83eaf,v1:b182b71819ca5631}'::text[])))"
+  ],
+  "SELECT log_entries.correlation_id, count(log_entries.id) AS count_1  FROM log_entries  WHERE log_entries.works": [
+   "GroupAggregate  (cost=16.43..16.48 rows=3 width=29)",
+   "  Group Key: correlation_id",
+   "  ->  Sort  (cost=16.43..16.44 rows=3 width=25)",
+   "        Sort Key: correlation_id",
+   "        ->  Index Scan using ix_log_entries_workspace_correlation on log_entries  (cost=0.42..16.40 rows=3 width=25)",
+   "              Index Cond: ((workspace_id = 1) AND ((correlation_id)::text = ANY ('{trace:trc-19b32eb0584f,trace:trc-6f10f8eb1187}'::text[])))"
+  ],
+  "SELECT log_entries.id, log_entries.correlation_id, log_entries.template_hash, log_entries.level, log_entries.m": [
+   "Sort  (cost=16.43..16.44 rows=1 width=124)",
+   "  Sort Key: id",
+   "  ->  Index Scan using ix_log_entries_workspace_correlation on log_entries  (cost=0.42..16.42 rows=1 width=124)",
+   "        Index Cond: ((workspace_id = 1) AND ((correlation_id)::text = ANY ('{trace:trc-19b32eb0584f,trace:trc-6f10f8eb1187}'::text[])))",
+   "        Filter: ((\"timestamp\" >= '2026-03-01 21:59:44.636+00'::timestamp with time zone) AND (\"timestamp\" <= '2026-03-01 22:20:14.981+00'::timestamp with time zone))"
+  ],
+  "SELECT documents.id, documents.title  FROM documents  WHERE documents.workspace_id = %(workspace_id_1)s::INTEG": [
+   "Index Scan using ix_documents_workspace_id on documents  (cost=0.14..8.16 rows=1 width=36)",
+   "  Index Cond: (workspace_id = 1)",
+   "  Filter: (id = ANY ('{3,6}'::integer[]))"
+  ]
+ }
+}

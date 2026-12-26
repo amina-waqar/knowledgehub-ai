@@ -21,7 +21,7 @@ from migration_helpers import (
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LOCAL_DATABASE = PROJECT_ROOT / "policy_assistant.db"
-HEAD_REVISION = "0003_log_ingestion"
+HEAD_REVISION = "0005_invitations"
 
 
 def make_legacy_database(path: Path) -> str:

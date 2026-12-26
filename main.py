@@ -12,6 +12,12 @@ import re
 import shutil
 import logging
 import heapq
+import grounding
+import investigation
+import invitations
+import passwords
+import pseudonyms
+import rate_limit
 import time
 import tempfile
 
@@ -22,6 +28,7 @@ from auth import (
     get_password_hash,
     get_user_by_username,
     verify_password,
+    waste_a_check,
 )
 from database import (
     DbSessionDep,
@@ -35,7 +42,7 @@ from workspaces import ROLE_RANK, MembershipDep, create_personal_workspace, find
 from workspaces import router as workspaces_router
 from logs import router as logs_router, same_workspace
 from sqlalchemy import delete, func, select, update
-from sqlalchemy.exc import DBAPIError
+from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 import models
 
@@ -47,7 +54,7 @@ import asyncio
 
 from datetime import timedelta, datetime, timezone
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from config import settings
 import llm
@@ -65,73 +72,62 @@ from request_limits import (
 )
 
 
-def bootstrap_admin() -> None:
+def _bootstrap_account(username: str, email: str, password: str, is_admin: bool, label: str) -> None:
     """
-    Create the first admin account from environment variables, once.
-
-    This replaces the old /debug/create-user endpoint, which created an admin
-    with a password that was readable in the source. Anyone who found the
-    deployed API could have logged in as that admin and uploaded documents.
+    Create one account from environment settings, once, without ever changing an
+    account that exists. A username or email that is already taken is reported and
+    skipped (no secrets in the message); nothing is overwritten, and the app still
+    starts.
     """
-    if not (settings.BOOTSTRAP_ADMIN_USERNAME and settings.BOOTSTRAP_ADMIN_PASSWORD):
+    if not (username and password):
         return
-
+    email = email or f"{username}@loglens.local"
     db = SessionLocal()
     try:
-        existing = (
-            db.query(models.User)
-            .filter(models.User.username == settings.BOOTSTRAP_ADMIN_USERNAME)
-            .first()
-        )
-        if existing:
+        same_name = db.query(models.User).filter(models.User.username == username).first()
+        if same_name:
+            note = "" if same_name.is_admin == is_admin else f" (it is {'' if same_name.is_admin else 'not '}an admin; left as it is)"
+            print(f"[bootstrap] {label} '{username}' already exists{note}; not changed.")
             return
-
-        admin = models.User(
-            username=settings.BOOTSTRAP_ADMIN_USERNAME,
-            email=settings.BOOTSTRAP_ADMIN_EMAIL
-            or f"{settings.BOOTSTRAP_ADMIN_USERNAME}@loglens.local",
-            hashed_password=get_password_hash(settings.BOOTSTRAP_ADMIN_PASSWORD),
-            is_admin=True,
+        taken = db.query(models.User).filter(models.User.email == email).first()
+        if taken:
+            print(
+                f"[bootstrap] {label} '{username}' was not created: the email address is already used by "
+                f"account '{taken.username}'. Set a different email in the environment. Nothing was changed."
+            )
+            return
+        account = models.User(
+            username=username, email=email, hashed_password=get_password_hash(password), is_admin=is_admin,
         )
-        db.add(admin)
-        db.flush()
-        create_personal_workspace(db, admin)
-        db.commit()
-        print(f"[bootstrap] Created admin user '{admin.username}'.")
+        db.add(account)
+        try:
+            db.flush()
+            create_personal_workspace(db, account)
+            db.commit()
+        except Exception:
+            db.rollback()
+            print(f"[bootstrap] {label} '{username}' could not be created; nothing was changed.")
+            return
+        print(f"[bootstrap] Created {label} '{username}'.")
     finally:
         db.close()
+
+
+def bootstrap_admin() -> None:
+    """The first admin from BOOTSTRAP_ADMIN_* (replaces the old /debug/create-user)."""
+    _bootstrap_account(
+        settings.BOOTSTRAP_ADMIN_USERNAME, settings.BOOTSTRAP_ADMIN_EMAIL,
+        settings.BOOTSTRAP_ADMIN_PASSWORD, True, "admin user",
+    )
+
 
 def bootstrap_demo_user() -> None:
-    """Create a standard demo account from environment variables, once."""
-    if not (settings.DEMO_USERNAME and settings.DEMO_PASSWORD):
-        return
+    """A standard demo account from DEMO_*."""
+    _bootstrap_account(
+        settings.DEMO_USERNAME, settings.DEMO_EMAIL, settings.DEMO_PASSWORD, False, "demo user",
+    )
 
-    db = SessionLocal()
-    try:
-        existing = (
-            db.query(models.User)
-            .filter(models.User.username == settings.DEMO_USERNAME)
-            .first()
-        )
 
-        if existing:
-            return
-
-        demo_user = models.User(
-            username=settings.DEMO_USERNAME,
-            email=settings.DEMO_EMAIL
-            or f"{settings.DEMO_USERNAME}@loglens.local",
-            hashed_password=get_password_hash(settings.DEMO_PASSWORD),
-            is_admin=False,
-        )
-
-        db.add(demo_user)
-        db.flush()
-        create_personal_workspace(db, demo_user)
-        db.commit()
-        print(f"[bootstrap] Created demo user '{demo_user.username}'.")
-    finally:
-        db.close()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """
@@ -204,15 +200,24 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 #Pydantic Schemas (for requests/responses)
 
+USERNAME_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{2,39}$")
+
+
 class UserCreate(BaseModel):
-    username: str
+    username: str = Field(..., max_length=40)
     email: EmailStr
-    password: str
+    password: str = Field(..., max_length=1024)
+    invite_code: Optional[str] = Field(default=None, max_length=200)
 
 
 class UserLogin(BaseModel):
-    username: str
-    password: str
+    username: str = Field(..., max_length=200)
+    password: str = Field(..., max_length=1024)
+
+
+class InvitationCreate(BaseModel):
+    expires_in_hours: Optional[int] = Field(default=None, ge=1)
+    note: Optional[str] = Field(default=None, max_length=200)
 
 
 class TokenResponse(BaseModel):
@@ -230,6 +235,21 @@ class IncidentCreate(BaseModel):
     description: Optional[str] = None
     severity: Optional[str] = None
     status: str = "open"
+    # When the problem began, if known. It narrows the logs searched for evidence.
+    started_at: Optional[datetime] = None
+
+    @field_validator("started_at")
+    @classmethod
+    def _not_in_the_future(cls, value):
+        if value is not None:
+            if value.tzinfo is None:
+                value = value.replace(tzinfo=timezone.utc)
+            now = datetime.now(timezone.utc)
+            if value > now + timedelta(days=1):
+                raise ValueError("started_at cannot be in the future.")
+            if value.year < 2000:
+                raise ValueError("started_at is not a plausible date.")
+        return value
 
 
 @app.get("/health")
@@ -272,43 +292,100 @@ def hello(name: str = "there"):
     return JSONResponse(content={"message": message})
 
 # SECTION: Auth Endpoints
-@app.post("/auth/signup", status_code=status.HTTP_201_CREATED)
-def signup(user_data: UserCreate, db: DbSessionDep):
-    """
-    Create a new user account.
+GENERIC_SIGNUP_FAILURE = "We could not create that account. If you already have one, sign in instead."
+CLOSED_MESSAGE = "New accounts are not being created right now."
+logger = logging.getLogger("loglens.auth")
 
-    NOTE: For now, this is open; in a real company this would be restricted
-    (e.g., only admins can create users, or via SSO).
+
+def _too_many(wait: int) -> HTTPException:
+    return HTTPException(
+        status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+        detail="Too many attempts. Please wait a little and try again.",
+        headers={"Retry-After": str(wait)},
+    )
+
+
+@app.get("/auth/config")
+def auth_config():
+    """What the sign-in screen needs: whether and how people may register. No secrets."""
+    mode = settings.REGISTRATION_MODE
+    return {
+        "registration": mode,
+        "signup_available": mode in ("open", "invite"),
+        "invite_required": mode == "invite",
+        "password_requirements": passwords.requirements(),
+        "username_requirements": "3 to 40 characters: letters, digits, dot, dash or underscore; start with a letter or digit.",
+    }
+
+
+@app.post("/auth/signup", status_code=status.HTTP_201_CREATED)
+def signup(user_data: UserCreate, request: Request, db: DbSessionDep):
     """
-    # Check if username or email already exists
-    existing_user = (
-        db.query(models.User)
+    Create an account and its private personal workspace.
+
+    Who may register is decided here, on the server, by REGISTRATION_MODE
+    (closed by default). In invite mode a valid invitation is redeemed in the
+    same transaction as the account: if anything fails the invitation is still
+    usable. Existing usernames or emails get the same answer as any other
+    failure that is not about the form, which makes enumeration harder but does
+    not prevent it (a timing or a retry pattern can still differ, and only email
+    verification truly closes it; see docs/authentication.md).
+    """
+    mode = settings.REGISTRATION_MODE
+    address = rate_limit.client_address(request)
+    wait = rate_limit.blocked_for("signup", address)
+    if wait:
+        raise _too_many(wait)
+    rate_limit.record("signup", address)
+
+    if mode == "closed":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=CLOSED_MESSAGE)
+
+    username = user_data.username.strip()
+    email = str(user_data.email).strip()
+    errors = []
+    if not USERNAME_PATTERN.match(username):
+        errors.append("Username must be 3 to 40 characters: letters, digits, dot, dash or underscore, starting with a letter or digit.")
+    errors += passwords.problems(user_data.password, username, email)
+    if errors:
+        raise HTTPException(status_code=422, detail=" ".join(errors))
+
+    if mode == "invite" and not (user_data.invite_code or "").strip():
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="An invitation code is required to create an account.")
+
+    exists = (
+        db.query(models.User.id)
         .filter(
-            (models.User.username == user_data.username)
-            | (models.User.email == user_data.email)
+            (func.lower(models.User.username) == username.lower())
+            | (func.lower(models.User.email) == email.lower())
         )
         .first()
     )
+    hashed = get_password_hash(user_data.password)  # the same work whether or not the account exists
+    if exists:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=GENERIC_SIGNUP_FAILURE)
 
-    if existing_user:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Username or email already registered.",
-        )
-
-    hashed_password = get_password_hash(user_data.password)
-
-    new_user = models.User(
-        username=user_data.username,
-        email=user_data.email,
-        hashed_password=hashed_password,
-        is_admin=False,  # default new users to non-admin
-    )
-
-    db.add(new_user)
-    db.flush()
-    create_personal_workspace(db, new_user)
-    db.commit()
+    new_user = models.User(username=username, email=email, hashed_password=hashed, is_admin=False)
+    try:
+        db.add(new_user)
+        db.flush()
+        if mode == "invite" and not invitations.redeem(db, user_data.invite_code, new_user.id):
+            db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="That invitation code is not valid. It may have expired or been used. Ask for a new one.",
+            )
+        create_personal_workspace(db, new_user)
+        db.commit()
+    except HTTPException:
+        raise
+    except IntegrityError:
+        db.rollback()  # a simultaneous signup took the name or email; the invitation is released too
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=GENERIC_SIGNUP_FAILURE)
+    except Exception:
+        db.rollback()
+        logger.exception("signup failed")  # no request body is logged
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="We could not create the account. Please try again.")
     db.refresh(new_user)
 
     return {
@@ -319,28 +396,36 @@ def signup(user_data: UserCreate, db: DbSessionDep):
         "message": "User created successfully.",
     }
 
+
 @app.post("/auth/login", response_model=TokenResponse)
-def login(form_data: UserLogin, db: DbSessionDep):
+def login(form_data: UserLogin, request: Request, db: DbSessionDep):
     """
     Log in a user and return a JWT access token.
 
-    In a more 'OAuth2' style implementation, you'd accept form-encoded data using
-    OAuth2PasswordRequestForm, but here we keep it simple with JSON.
+    Failed attempts are counted per address, per account and per account+address
+    (rate_limit.py). A wrong username and a wrong password get the same answer and
+    about the same work.
     """
-    user = get_user_by_username(db, form_data.username)
-    if not user:
+    address = rate_limit.client_address(request)
+    username = form_data.username.strip()
+    wait = rate_limit.blocked_for("login", address, username)
+    if wait:
+        raise _too_many(wait)
+
+    user = get_user_by_username(db, username)
+    valid = False
+    if user is None:
+        waste_a_check(form_data.password)
+    else:
+        valid = verify_password(form_data.password, user.hashed_password)
+    if not valid:
+        rate_limit.record("login", address, username)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect username or password.",
         )
+    rate_limit.forgive("login", address, username)
 
-    if not verify_password(form_data.password, user.hashed_password):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect username or password.",
-        )
-
-    # Create token payload; sub = subject (standard JWT claim)
     token_data = {
         "sub": user.username,
         "user_id": user.id,
@@ -350,6 +435,60 @@ def login(form_data: UserLogin, db: DbSessionDep):
     access_token = create_access_token(data=token_data)
 
     return TokenResponse(access_token=access_token)
+
+
+# SECTION: Invitations (global administrators only)
+def _invitation_view(invitation: models.Invitation) -> dict:
+    return {
+        "id": invitation.id,
+        "note": invitation.note,
+        "status": invitations.status_of(invitation),
+        "created_at": invitation.created_at,
+        "expires_at": invitation.expires_at,
+        "redeemed_at": invitation.redeemed_at,
+        "revoked_at": invitation.revoked_at,
+    }
+
+
+@app.post("/admin/invitations", status_code=status.HTTP_201_CREATED)
+def create_invitation(
+    body: InvitationCreate,
+    current_admin: Annotated[models.User, Depends(get_current_admin)],
+    db: DbSessionDep,
+):
+    """Create a single-use invitation. The code is returned here once and never again."""
+    invitation, code = invitations.create(db, current_admin.id, body.expires_in_hours, body.note)
+    db.commit()
+    db.refresh(invitation)
+    return {**_invitation_view(invitation), "code": code}
+
+
+@app.get("/admin/invitations")
+def list_invitations(
+    current_admin: Annotated[models.User, Depends(get_current_admin)],
+    db: DbSessionDep,
+):
+    rows = db.query(models.Invitation).order_by(models.Invitation.id.desc()).limit(200).all()
+    return {"invitations": [_invitation_view(row) for row in rows]}
+
+
+@app.delete("/admin/invitations/{invitation_id}")
+def revoke_invitation(
+    invitation_id: int,
+    current_admin: Annotated[models.User, Depends(get_current_admin)],
+    db: DbSessionDep,
+):
+    """Revoke an unused invitation. A redeemed one cannot be revoked (the account exists)."""
+    invitation = db.get(models.Invitation, invitation_id)
+    if invitation is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Invitation not found.")
+    if invitation.redeemed_at is not None:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="That invitation has already been used.")
+    if invitation.revoked_at is None:
+        invitation.revoked_at = invitations.utcnow()
+        db.commit()
+    return _invitation_view(invitation)
+
 
 # SECTION: Current user + Incident endpoints
 @app.get("/me")
@@ -378,6 +517,7 @@ def create_incident(
         description=payload.description,
         severity=payload.severity,
         status=payload.status or models.IncidentStatus.OPEN,
+        started_at=payload.started_at,
         creator_id=membership.user_id,
         workspace_id=membership.workspace_id,
     )
@@ -412,6 +552,25 @@ def get_incident(
     return _incident_to_dict(_incident_in_workspace_or_404(db, incident_id, membership.workspace_id))
 
 
+@app.get("/incidents/{incident_id}/evidence")
+def get_incident_evidence(
+    incident_id: int,
+    db: DbSessionDep,
+    membership: MembershipDep,
+):
+    """
+    The log evidence most relevant to an incident, without asking a model.
+
+    It is the retrieval the AI answer uses, so what is shown here is what the
+    answer would be built from. Any member of the workspace may read it, as they
+    may read the logs.
+    """
+    incident = _incident_in_workspace_or_404(db, incident_id, membership.workspace_id)
+    found = investigation.investigate(db, incident, "", rag.MAX_LOG_PATTERNS)
+    items, _ = rag.select_log_evidence(found.items)
+    return {"incident_id": incident.id, "investigation": found.summary(), "log_evidence": items}
+
+
 def _incident_in_workspace_or_404(db: Session, incident_id: int, workspace_id: int) -> models.Incident:
     incident = (
         db.query(models.Incident)
@@ -431,6 +590,7 @@ def _incident_to_dict(i: models.Incident) -> dict:
         "status": i.status,
         "severity": i.severity,
         "created_at": i.created_at.isoformat() if i.created_at else None,
+        "started_at": i.started_at.isoformat() if i.started_at else None,
         "creator_id": i.creator_id,
         "workspace_id": i.workspace_id,
     }
@@ -1165,7 +1325,7 @@ async def ask_incident_assistant(
             detail=f"The question is too long. The limit is {rag.MAX_QUESTION_CHARS} characters.",
         )
     # Masked before anything else, so a pasted secret is neither sent nor stored.
-    question = rag.clean(question)
+    question = pseudonyms.mask(rag.clean(question), membership.workspace_id)
 
     top_k = min(top_k_chunks or settings.TOP_K_CHUNKS, rag.MAX_RUNBOOK_CHUNKS)
 
@@ -1174,11 +1334,20 @@ async def ask_incident_assistant(
     relevant_chunks = await asyncio.to_thread(
         retrieve_relevant_chunks, db, question, incident.workspace_id, top_k
     )
-    found_patterns = await asyncio.to_thread(
-        retrieve_relevant_log_patterns, db, question, incident, rag.MAX_LOG_PATTERNS
-    )
+    if not relevant_chunks:
+        # A general question ("what should I check first?") says nothing about the subject, so a runbook that
+        # fits the incident is missed. Try again with what the incident is about.
+        about = " ".join(part for part in (incident.title, incident.description) if part)[:600]
+        if about:
+            relevant_chunks = await asyncio.to_thread(
+                retrieve_relevant_chunks, db, f"{about}. {question}", incident.workspace_id, top_k
+            )
+    # The one retrieval of log evidence; /incidents/{id}/evidence runs the same code.
+    found = await asyncio.to_thread(investigation.investigate, db, incident, question, rag.MAX_LOG_PATTERNS)
+    found_patterns = found.items
 
     incident_record, incident_withheld = rag.build_incident(incident.title, incident.description)
+    incident_record = pseudonyms.mask_structure(incident_record, incident.workspace_id)
     runbook_records, citations, omitted_chunks = rag.build_runbook_context(relevant_chunks)
     patterns, log_records = rag.select_log_evidence(found_patterns)
     evidence = rag.build_evidence(incident_record, runbook_records, log_records)
@@ -1219,6 +1388,17 @@ async def ask_incident_assistant(
                 "Answer is general guidance only."
             )
         )
+    if patterns:
+        task += (
+            " Answer in four short parts: Observed, Possible explanations (hypotheses), What to check next, "
+            "Still unknown. End each Observed sentence with the log record it comes from, like [L1]; "
+            "state nothing the records do not show; do not invent references; say where evidence conflicts or is missing. "
+            f"The log evidence was rated {found.strength} for relevance to this incident. "
+            "That rating is about how well the logs match, not how likely any cause is. "
+            "If the evidence fits more than one explanation, say so and name them; do not pick one without support. "
+            "Write for someone who may not be an engineer: plain words, and explain any technical term you must use."
+            + (" A review of the logs found more than one explanation that fits about equally well." if found.assessment.get("competing") else "")
+        )
     user_prompt = f"Question from the engineer: {question}\n\n{task}"
     prompt_chars = len(system_prompt) + len(evidence) + len(user_prompt)
 
@@ -1227,15 +1407,33 @@ async def ask_incident_assistant(
     generated = time.perf_counter()
 
     # What the model wrote is not trusted either.
-    checked = safety.check_answer(
-        result.text,
-        [(int(record["ref"]), record["text"]) for record in runbook_records],
-        "\n".join(
-            [question, incident_record["title"], incident_record["description"]]
-            + [record["recorded_message"] for record in log_records]
-        ),
+    safety_runbooks = [(int(record["ref"]), record["text"]) for record in runbook_records]
+    safety_other = "\n".join(
+        [question, incident_record["title"], incident_record["description"]]
+        + [record["recorded_message"] for record in log_records]
     )
-    answer = checked.answer
+    checked = safety.check_answer(result.text, safety_runbooks, safety_other)
+    answer = pseudonyms.mask(checked.answer, workspace_id)
+    # Citations and support are checked against what the model was actually given. These checks
+    # find a made-up reference or a sentence that does not match its source; they do not prove a
+    # sentence true.
+    sent_logs = {r["ref"]: " ".join(str(v) for v in r.values() if isinstance(v, (str, int))) for r in log_records}
+    sent_runbooks = {str(r["ref"]): str(r.get("text", r)) for r in runbook_records}
+    grounding_report = grounding.check(answer, sent_logs, sent_runbooks)
+    grounding_report["used"] = "model"
+    if checked.status != "blocked" and not result.degraded and (patterns or citations):
+        usable, why_not = grounding.acceptable(grounding_report, needs_citations=bool(patterns))
+        if not usable and patterns:
+            # The replacement quotes log lines, so it passes the same output check as the model's text.
+            replacement = safety.check_answer(grounding.fallback_text(found.assessment, found_patterns), safety_runbooks, safety_other)
+            if replacement.status != "passed":
+                checked = replacement
+            # The reason travels in grounding.fallback_reason; the screen shows it once, as a notice.
+            answer = pseudonyms.mask(replacement.answer, workspace_id)
+            grounding_report["used"] = "deterministic_fallback"
+            grounding_report["fallback_reason"] = why_not
+        elif grounding_report["invalid_citations"]:
+            answer = grounding.strip_invalid(answer, grounding_report["invalid_citations"])
     withheld = (
         (["incident"] if incident_withheld else [])
         + [str(c["source_number"]) for c in citations if c["withheld"]]
@@ -1302,6 +1500,13 @@ async def ask_incident_assistant(
             "prompt_chars": prompt_chars,
         },
         "historical_log_patterns": patterns,
+        "investigation": found.summary(),
+        "grounding": grounding_report,
+        # Two different questions: is there documentation, and do the logs match the report?
+        "evidence_status": {
+            "runbooks": {"available": bool(citations), "excerpts_used": len(citations)},
+            "logs": {"strength": found.strength, "records_used": len(patterns)},
+        },
         "message": message,
     }
 

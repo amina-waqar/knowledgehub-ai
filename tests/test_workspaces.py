@@ -6,7 +6,7 @@ from config import settings
 from auth import get_current_user
 from conftest import SAMPLE_LOG, SAMPLE_RUNBOOK, ask, create_incident, login, upload
 
-PUBLIC_ROUTES = {"/health", "/health/llm", "/hello", "/auth/signup", "/auth/login"}
+PUBLIC_ROUTES = {"/health", "/health/llm", "/hello", "/auth/signup", "/auth/login", "/auth/config"}
 
 
 def in_workspace(headers: dict, workspace_id: int) -> dict:

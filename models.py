@@ -44,6 +44,26 @@ class User(Base):
     memberships = relationship("WorkspaceMember", back_populates="user", cascade="all, delete-orphan")
 
 
+class Invitation(Base):
+    """
+    A single-use, expiring invitation to create an account. Only the SHA-256 of
+    the code is stored. Redemption happens in the same transaction as the account
+    (main.signup), so a failed signup leaves the invitation usable.
+    """
+
+    __tablename__ = "invitations"
+
+    id = Column(Integer, primary_key=True)
+    code_hash = Column(String(64), unique=True, nullable=False)
+    note = Column(String(200), nullable=True)
+    created_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    redeemed_at = Column(DateTime(timezone=True), nullable=True)
+    redeemed_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    revoked_at = Column(DateTime(timezone=True), nullable=True)
+
+
 class WorkspaceRole:
     OWNER = "owner"
     ADMIN = "admin"
@@ -269,6 +289,12 @@ class LogEntry(Base):
     # stored before Stage 3
     parse_status = Column(String, nullable=False, server_default="parsed")
 
+    # "v<version>:<16 hex>" of the message template, and "<kind>:<value>" of the
+    # strongest correlation identifier (clustering.py). NULL for rows stored
+    # before migration 0004 until scripts/backfill_log_templates.py is run.
+    template_hash = Column(String(24), nullable=True)
+    correlation_id = Column(String(140), nullable=True)
+
     #Optional numeric fields for later analysis like response time
     numeric_value = Column(Float, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -291,6 +317,8 @@ class LogEntry(Base):
         Index("ix_log_entries_workspace_level", "workspace_id", "level"),
         Index("ix_log_entries_workspace_service", "workspace_id", "service"),
         Index("ix_log_entries_document_line", "document_id", "line_number"),
+        Index("ix_log_entries_workspace_template", "workspace_id", "template_hash", "level", "timestamp", "id"),
+        Index("ix_log_entries_workspace_correlation", "workspace_id", "correlation_id"),
     )
 
 

@@ -1,6 +1,5 @@
 import { memo } from 'react'
 
-import { formatOccurrences } from '../format'
 import { LOG_LEVELS, type LogSummary } from '../types/Log'
 
 function Metric({ label, value, tone }: { label: string; value: number; tone?: 'danger' | 'warning' }) {
@@ -69,25 +68,6 @@ function LogSummaryPanel({ summary }: { summary: LogSummary }) {
         <p className="workspace-note">
           No ingestion details: this file was stored before they were recorded.
         </p>
-      )}
-
-      {summary.top_message_clusters.length > 0 && (
-        <details className="disclosure">
-          <summary>Most frequent messages</summary>
-          <div className="disclosure-body">
-            <p className="section-note">
-              Identical messages, counted exactly. Similar messages are not grouped.
-            </p>
-            <ol className="frequent">
-              {summary.top_message_clusters.map((cluster) => (
-                <li key={cluster.message}>
-                  <pre className="log-text">{cluster.message}</pre>
-                  <span className="count">{formatOccurrences(cluster.count)}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </details>
       )}
     </>
   )

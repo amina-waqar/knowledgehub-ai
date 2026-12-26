@@ -2,6 +2,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import './App.css'
 
 import LoginForm from './components/LoginForm'
+import SignupForm from './components/SignupForm'
+import ReauthDialog from './auth/ReauthDialog'
+import { CLOSED_CONFIG, AuthError, fetchAuthConfig, requestLogin, requestSignup, usernameFromToken } from './auth/authApi'
+import type { AuthConfig, SignupInput } from './auth/authApi'
+import InvitationsPanel from './components/InvitationsPanel'
 import WorkspaceMembers from './components/WorkspaceMembers'
 import WorkspaceSelector from './components/WorkspaceSelector'
 import { API_URL, authHeaders, createClient, errorMessage, singleFlight } from './api'
@@ -15,6 +20,20 @@ import type { Workspace, WorkspaceListResponse } from './types/Workspace'
 
 type Page = 'incidents' | 'documents' | 'analytics' | 'workspace'
 
+const PAGES: Page[] = ['incidents', 'documents', 'analytics', 'workspace']
+const DESTINATION_KEY = 'loglens.destination'
+
+// Only where the person was (a page name), never anything they typed or a credential.
+// sessionStorage is cleared when the tab closes.
+function savedPage(): Page {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(DESTINATION_KEY) ?? 'null')
+    return PAGES.includes(saved?.page) ? saved.page : 'incidents'
+  } catch {
+    return 'incidents'
+  }
+}
+
 function App() {
   const [token, setToken] = useState<string | null>(
     localStorage.getItem('token')
@@ -25,7 +44,17 @@ function App() {
   const [loginError, setLoginError] = useState('')
   const [isLoggingIn, setIsLoggingIn] = useState(false)
 
-  const [currentPage, setCurrentPage] = useState<Page>('incidents')
+  const [authConfig, setAuthConfig] = useState<AuthConfig>(CLOSED_CONFIG)
+  const [authView, setAuthView] = useState<'login' | 'signup'>('login')
+  const [signupError, setSignupError] = useState('')
+  const [isSigningUp, setIsSigningUp] = useState(false)
+  const [signedOutNotice, setSignedOutNotice] = useState('')
+  // The session ended while the person was working: the page stays, a dialog asks them to sign in again.
+  const [sessionEnded, setSessionEnded] = useState(false)
+  const [reauthError, setReauthError] = useState('')
+  const [isReauthing, setIsReauthing] = useState(false)
+
+  const [currentPage, setCurrentPage] = useState<Page>(savedPage)
   // The open log file, remembered with its workspace so it cannot follow a switch.
   const [openLog, setOpenLog] = useState<{ id: number; workspaceId: number } | null>(null)
 
@@ -41,28 +70,13 @@ function App() {
     setIsLoggingIn(true)
     setLoginError('')
 
-    fetch(`${API_URL}/auth/login`, { //send http request to backend
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        username,
-        password,
-      }),
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error('Invalid username or password')
-        }
-
-        return response.json()
+    requestLogin(username, password)
+      .then((accessToken) => {
+        localStorage.setItem('token', accessToken)
+        setToken(accessToken)
+        setSignedOutNotice('')
       })
-      .then((data) => {
-        localStorage.setItem('token', data.access_token)
-        setToken(data.access_token)
-      })
-      .catch((error) => {
+      .catch((error: Error) => {
         setLoginError(error.message)
       })
       .finally(() => {
@@ -70,9 +84,62 @@ function App() {
       })
   }
 
-  const logout = useCallback(() => {
+  async function signup(input: SignupInput) {
+    setIsSigningUp(true)
+    setSignupError('')
+    try {
+      await requestSignup(input)
+    } catch (error) {
+      setSignupError(error instanceof Error ? error.message : 'We could not create the account.')
+      setIsSigningUp(false)
+      return
+    }
+    // The account exists; sign in with the same details, held only in memory.
+    try {
+      const accessToken = await requestLogin(input.username.trim(), input.password)
+      localStorage.setItem('token', accessToken)
+      setToken(accessToken)
+    } catch (error) {
+      setAuthView('login')
+      setLoginError(
+        error instanceof AuthError && error.status === 429
+          ? error.message
+          : 'Your account was created. Sign in to continue.'
+      )
+    } finally {
+      setIsSigningUp(false)
+    }
+  }
+
+  async function reauthenticate(username: string, password: string) {
+    if (user && user.username.toLowerCase() !== username.trim().toLowerCase()) {
+      setReauthError(`Sign in as ${user.username} to keep your work, or leave without signing in.`)
+      return
+    }
+    setIsReauthing(true)
+    setReauthError('')
+    try {
+      const accessToken = await requestLogin(username, password)
+      localStorage.setItem('token', accessToken)
+      // Pages stay mounted: they receive the new token through a new client.
+      setToken(accessToken)
+      setSessionEnded(false)
+    } catch (error) {
+      setReauthError(error instanceof Error ? error.message : 'Could not sign in.')
+    } finally {
+      setIsReauthing(false)
+    }
+  }
+
+  const logout = useCallback((keepDestination = false) => {
     localStorage.removeItem('token')
     localStorage.removeItem('workspaceId')
+    if (!keepDestination) {
+      sessionStorage.removeItem(DESTINATION_KEY)
+    }
+    setSessionEnded(false)
+    // Signing out lands on the sign-in screen, even right after creating an account.
+    setAuthView('login')
     setToken(null)
     setUser(null)
 
@@ -81,18 +148,20 @@ function App() {
     setWorkspacesError('')
 
     setOpenLog(null)
-    setCurrentPage('incidents')
+    if (!keepDestination) {
+      setCurrentPage('incidents')
+    }
   }, [])
 
   const expireSession = useCallback(
     (refused: string) => {
       // A late answer for a previous sign-in must not end the current one.
       if (localStorage.getItem('token') === refused) {
-        logout()
-        setLoginError('Your session has expired. Please sign in again.')
+        // Do not discard the screen: ask for the password over it.
+        setSessionEnded(true)
       }
     },
-    [logout]
+    []
   )
 
   const loadWorkspaces = useCallback(
@@ -182,6 +251,25 @@ function App() {
     setOpenLog(null)
   }
 
+  function leaveExpiredSession() {
+    logout(true)
+    setSignedOutNotice('Your session ended. Sign in to return to where you were.')
+  }
+
+  useEffect(() => {
+    if (token) {
+      sessionStorage.setItem(DESTINATION_KEY, JSON.stringify({ page: currentPage }))
+    }
+  }, [token, currentPage])
+
+  const isAdmin = Boolean(user?.is_admin)
+  useEffect(() => {
+    // The sign-in screens need it; an administrator also needs it to know whether invitations apply.
+    if (!token || isAdmin) {
+      fetchAuthConfig().then(setAuthConfig)
+    }
+  }, [token, isAdmin])
+
   function goToPage(page: Page) {
     setCurrentPage(page)
     setOpenLog(null)
@@ -242,11 +330,24 @@ function App() {
   }, [token, expireSession])
 
   if (!token || !client) {
+    if (authView === 'signup' && authConfig.signup_available) {
+      return (
+        <SignupForm
+          config={authConfig}
+          onSignup={signup}
+          onBack={() => setAuthView('login')}
+          error={signupError}
+          isWorking={isSigningUp}
+        />
+      )
+    }
     return (
       <LoginForm
         onLogin={login}
         error={loginError}
         isLoggingIn={isLoggingIn}
+        notice={signedOutNotice}
+        onCreateAccount={authConfig.signup_available ? () => setAuthView('signup') : undefined}
       />
     )
   }
@@ -295,7 +396,7 @@ function App() {
         <div className="sidebar-bottom">
           {user && <p className="signed-in-user">Signed in as {user.username}</p>}
 
-          <button type="button" className="logout-button" onClick={logout}>
+          <button type="button" className="logout-button" onClick={() => logout()}>
             Log out
           </button>
         </div>
@@ -305,7 +406,7 @@ function App() {
         {/* Keyed by workspace: switching throws away the old workspace's screens. */}
         {workspaceId !== null && currentPage !== 'workspace' && (
           <div key={workspaceId}>
-            {currentPage === 'incidents' && <IncidentsPage client={client} canEdit={canEdit} />}
+            {currentPage === 'incidents' && <IncidentsPage client={client} canEdit={canEdit} onGoToDocuments={() => goToPage('documents')} />}
             {currentPage === 'documents' && (
               <DocumentsPage
                 client={client}
@@ -340,9 +441,21 @@ function App() {
             ) : (
               <p className="state">No workspace selected.</p>
             )}
+
+            {user?.is_admin && authConfig.registration === 'invite' && <InvitationsPanel client={client} />}
           </div>
         )}
       </main>
+
+      {sessionEnded && (
+        <ReauthDialog
+          username={user?.username ?? usernameFromToken(token)}
+          onSubmit={reauthenticate}
+          onGiveUp={leaveExpiredSession}
+          error={reauthError}
+          isWorking={isReauthing}
+        />
+      )}
     </div>
   )
 }

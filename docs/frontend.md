@@ -464,3 +464,92 @@ Remove-Item manual_check_uploads -Recurse
 ```
 
 and close both windows, which discards the variables.
+
+## Investigation page and recurring problems (Milestone 1)
+
+The incident page opens with "What we found in your logs": a one-line strength
+statement, when it appears to have started, the services seen, the top three
+pieces of evidence (the rest behind "Show N more", reasons behind "Why this was
+chosen"), what to check next and what is still unknown. It loads from
+`/incidents/{id}/evidence` without waiting for the model and is keyed by incident
+so one incident's evidence is never shown on another. The new-incident form has
+an optional start time under "More details". The log page replaces "Most
+frequent messages" with "Recurring problems", which can filter the entries to
+one group.
+
+Corrections pass: the summary is now ordered as what the logs show, possible
+explanations (with a note when more than one fits equally well), evidence that
+does not fit together, numbered supporting evidence (first three, then "Show N
+more"), what to check next, and what is still unknown. After a question the
+whole summary folds into a closed "What we found in your logs (before the
+question)" disclosure, so the same evidence is no longer shown twice; citations,
+drilldowns and navigation are unchanged. Guesses from everyday wording are
+labelled as guesses.
+
+Known friction: the "Why this was chosen" disclosure is wide on desktop; no way
+yet to edit the start time of an existing incident. Proposed for the next
+product milestone (not built): a guided intake that asks in plain words what
+people see, when it started and which part is affected; a timeline of the
+evidence; saving a conclusion together with the evidence it relied on; and a
+short first-run walkthrough. A first-time-user review was done by reading the
+page against the questions "what seems to be happening, what supports it, what
+should I check, what is unknown"; no real users were observed.
+
+---
+
+# Second cycle: sign-in, sign-up, onboarding and fixes
+
+## Authentication screens
+
+- `LoginForm` (sign in) and `SignupForm` (create account) are separate views sharing `auth/AuthLayout`.
+  `App` asks `GET /auth/config` and offers "Create an account" only when the server allows it; if the request
+  fails the screen shows sign-in only. The server decides, not the screen.
+- `auth/PasswordField`: a Show/Hide toggle (`aria-pressed`, `aria-controls`); its name avoids the word
+  "password" so the field is still found by its label. Sign-up has a repeat field, the server's password
+  requirements, field-level messages tied to inputs with `aria-describedby` and `aria-invalid`, an invitation
+  field only in invite mode, and a busy state (`aria-busy`, disabled button). After sign-up it signs in with the
+  same details (kept in memory only) and lands in the new private workspace.
+- The error for a duplicate account is the server's generic text; the screen does not add any hint.
+
+## A session that ends
+
+`App` no longer logs out on a 401. It shows `auth/ReauthDialog` ("Your session has ended") over the page, which
+stays mounted, so a question being written or a list in view is still there. Signing in as the same user swaps
+the token; signing in as someone else is refused ("Sign in as X to keep your work"); "Leave without signing in"
+returns to the sign-in screen and, after the next sign-in, to the same page. `sessionStorage` holds only the page
+name. Nothing typed, no password, invitation code or token is written to browser storage (tests check this).
+Not preserved: a request that was in flight when the token expired (it fails; the person asks again).
+
+## First-time guidance
+
+`GettingStarted` appears on the incidents page while a workspace has no incidents: upload, describe, optional
+time and area, read the findings. "See a sample investigation" shows a fixed, invented example
+(`sampleInvestigation.ts`), labelled as an example, rendered by the same component as real findings. It makes
+no request and stores nothing, so it cannot mix with a workspace's data. The incident form gained an optional
+"Which part is affected?" (added to the description so it guides the search) and clearer placeholder text. The
+findings page lists optional questions when the description is too broad.
+
+## Defects fixed
+
+| Defect | Fix |
+|---|---|
+| Empty bullets under "Why this was chosen" | Reasons are trimmed and filtered; the section is not drawn when none remain (the server also stopped sending empty ones). |
+| Text cut off mid-message | A shortened message says so ("longer than shown; open the log file"); incident descriptions clamp at three lines and show in full on hover and on the incident page. |
+| "Show these entries" did nothing visible | It scrolls the entries table into view (respecting reduced motion), moves focus to its heading, and an active-filter line names the message group and its count, with "Show all entries". |
+| Successful requests listed as recurring problems | `GET /logs/{id}/clusters` defaults to `scope=problems`: only failures and slowdowns that happened more than once. "Also show N routine or one-off message groups" shows the rest. |
+| Normal activity ranked above errors | Failures first, then slowdowns, then by count. |
+| A single occurrence called recurring | Needs at least two; one-off groups are marked "happened once" and only appear under `scope=all`. |
+| Variable identifiers in representative messages | Each group shows its normalised pattern (`GET /api/orders/<ID> 500`). |
+| Gateway access lines without a service | Shown as "web or gateway access log (inferred from the line, not recorded)"; a service that came from the file shows without that note. |
+| Strong log match next to an "insufficient evidence" warning | Runbook availability and log strength are reported separately (`docs/rag.md`). |
+| Active filter indicators | The recurring-message filter says what it is; the filter bar's own filters are unchanged. |
+
+## Not done
+
+- The raw entries table still shows stored text, not pseudonyms (`docs/privacy.md`).
+- No automated accessibility audit was run; keyboard focus order, labels and the dialog were checked by hand
+  and by the existing focus-visibility browser test. The dialog traps no focus beyond its own autofocus and
+  has no Escape handler (Escape would leave the page unusable behind it).
+- Phone width: a browser test asserts that sign-in and create-account do not scroll sideways at 390 px, and the
+  existing overflow test covers the other screens down to 320 px (it caught a long button label on the recurring
+  problems list, now wrapped). No real device was used.

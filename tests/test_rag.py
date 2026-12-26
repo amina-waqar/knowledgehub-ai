@@ -387,7 +387,7 @@ def test_patterns_can_be_traced_back_to_entries(client, user_headers, prompts):
     assert (cited["message"], cited["line_number"]) == (pattern["message"], pattern["line_number"])
 
 
-def test_ranking_matches_scoring_every_group(client, db, user_headers):
+def test_keyword_baseline_ranking_matches_scoring_every_group(client, db, user_headers):
     """Reading in batches and keeping the best few gives what scoring everything would."""
     chooser = random.Random(7)
     words = ["database", "timeout", "pool", "redis", "payment", "gateway", "databases", "timeouts"]
@@ -396,7 +396,8 @@ def test_ranking_matches_scoring_every_group(client, db, user_headers):
     incident = create_incident(client, user_headers, title="zzz", description=None)
     wanted = {"database", "timeout", "payment"}
 
-    found = answer(client, user_headers, incident["id"], "database timeout payment").json()["historical_log_patterns"]
+    # The previous keyword retrieval, kept as the baseline the evaluation compares against.
+    found = rag.retrieve_relevant_log_patterns(db, "database timeout payment", db.get(models.Incident, incident["id"]))
 
     expected = []
     for message in set(messages):
@@ -541,7 +542,7 @@ def test_statement_count_does_not_grow_with_the_data(client, db, session_factory
         legacy_log(db, "alice", [f"database error {n}" for n in range(100)], title=f"log {number}")
         runbook(db, "alice", [f"database timeouts {number} {n}" for n in range(20)], title=f"guide {number}")
 
-    assert statement_count(client, session_factory, user_headers, incident["id"]) == before <= 12
+    assert statement_count(client, session_factory, user_headers, incident["id"]) == before <= 16  # constant; the log evidence adds a fixed handful (services, scan, detail, representatives, ids)
 
 
 def test_log_retrieval_memory_does_not_grow_with_the_logs(client, db, user_headers):

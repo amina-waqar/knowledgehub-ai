@@ -1,10 +1,11 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
 import type { ApiClient } from '../api'
 import Breadcrumb, { type Crumb } from '../components/Breadcrumb'
 import LogEntryTable from '../components/LogEntryTable'
 import LogFilterBar from '../components/LogFilterBar'
 import LogSummaryPanel from '../components/LogSummaryPanel'
+import RecurringProblems from '../components/RecurringProblems'
 import Timestamp from '../components/Timestamp'
 import { capitalise, formatBytes, formatCount, formatUtc } from '../format'
 import { useApiData } from '../hooks/useApiData'
@@ -24,6 +25,9 @@ function LogExplorer({ client, documentId, trail, fallbackTitle }: LogExplorerPr
   // Filters and position change together, so a new filter never requests an
   // old page first. `offsets` is the trail of next_offset values followed.
   const [query, setQuery] = useState({ filters: NO_FILTERS, offsets: [0], total: null as number | null })
+  // What a chosen recurring message looks like, for the filter indicator.
+  const [templateLabel, setTemplateLabel] = useState('')
+  const entriesHeading = useRef<HTMLHeadingElement | null>(null)
   const { filters, offsets } = query
   const offset = offsets[offsets.length - 1]
 
@@ -100,7 +104,24 @@ function LogExplorer({ client, documentId, trail, fallbackTitle }: LogExplorerPr
           </button>
         </p>
       ) : summary.data ? (
-        <LogSummaryPanel summary={summary.data} />
+        <>
+          <LogSummaryPanel summary={summary.data} />
+          <RecurringProblems
+            client={client}
+            documentId={documentId}
+            activeTemplate={filters.template}
+            onSelect={(template, pattern) => {
+              setTemplateLabel(pattern)
+              changeFilters({ template })
+              if (template) {
+                // The table is far below the list: bring it into view and tell screen readers.
+                const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+                entriesHeading.current?.scrollIntoView?.({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+                entriesHeading.current?.focus({ preventScroll: true })
+              }
+            }}
+          />
+        </>
       ) : (
         <p className="state" role="status">
           Loading summary...
@@ -109,7 +130,9 @@ function LogExplorer({ client, documentId, trail, fallbackTitle }: LogExplorerPr
 
       <section className="section" aria-label="Log entries">
         <div className="section-header">
-          <h2>Log entries</h2>
+          <h2 ref={entriesHeading} tabIndex={-1}>
+            Log entries
+          </h2>
           {total !== null && (
             <span className="section-note">{formatCount(total, 'matching entry', 'matching entries')}</span>
           )}
@@ -120,6 +143,16 @@ function LogExplorer({ client, documentId, trail, fallbackTitle }: LogExplorerPr
           services={Object.keys(summary.data?.services ?? {})}
           onChange={changeFilters}
         />
+
+        {filters.template && (
+          <p className="filter-chip" role="status">
+            Filtered to one message group{templateLabel ? `: ${templateLabel}` : ''}
+            {total !== null && ` (${formatCount(total, 'entry', 'entries')})`}.
+            <button type="button" className="btn btn-sm" onClick={() => changeFilters({ template: '' })}>
+              Show all entries
+            </button>
+          </p>
+        )}
 
         {badRange && (
           <p className="error-message" role="alert">

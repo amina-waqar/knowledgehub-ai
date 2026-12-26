@@ -336,8 +336,78 @@ describe('log explorer details', () => {
     }
     expect(screen.getByText('parsed: 3, unparsed: 1')).toBeInTheDocument()
 
-    await userEvent.click(screen.getByText('Most frequent messages'))
-    expect(screen.getByText('1 time')).toBeInTheDocument()
-    expect(screen.getByText('9 times')).toBeInTheDocument()
+  })
+
+  it('lists recurring problems, grouped, and filters the entries to one of them', async () => {
+    const fetchMock = signedInApi((url) => {
+      if (url === '/logs/7/clusters') {
+        return {
+          body: {
+            document_id: 7,
+            more: false,
+            clusters: [
+              { template: 'v1:aaaaaaaaaaaaaaaa', analysed: true, level: 'ERROR', count: 9, first_at: '2024-06-01T10:00:00Z',
+                last_at: '2024-06-01T11:00:00Z', example_entry_id: 1, example_message: 'Pool exhausted: 91 of 100' },
+              { template: null, analysed: false, level: 'WARN', count: 1, first_at: null, last_at: null,
+                example_entry_id: 2, example_message: 'old message' },
+            ],
+          },
+        }
+      }
+      return url.startsWith('/logs/7/entries') ? { body: entries([], null, 0) } : undefined
+    })
+    await openExplorer()
+
+    await userEvent.click(await screen.findByText('Recurring problems'))
+    expect(screen.getByText('Pool exhausted: 91 of 100')).toBeInTheDocument()
+    expect(screen.getByText('9 times · ERROR · 2024-06-01 10:00:00 UTC to 2024-06-01 11:00:00 UTC')).toBeInTheDocument()
+    expect(screen.getByText(/exact message \(stored before grouping\)/)).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: 'Show these entries' })).toHaveLength(1)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Show these entries' }))
+
+    expect(await screen.findByText(/Filtered to one message group/)).toBeInTheDocument()
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('template=v1%3Aaaaaaaaaaaaaaaa'))).toBe(true)
+
+    await userEvent.click(screen.getAllByRole('button', { name: 'Show all entries' })[0])
+    expect(screen.queryByText(/Filtered to one message group/)).not.toBeInTheDocument()
+  })
+
+  it('shows the pattern, not variable identifiers, and labels an inferred service', async () => {
+    signedInApi((url) => {
+      if (url === '/logs/7/clusters') {
+        return {
+          body: {
+            document_id: 7, more: false, omitted: 3, scope: 'problems',
+            clusters: [
+              { template: 'v1:bbbbbbbbbbbbbbbb', analysed: true, level: 'ERROR', condition: 'failure', recurring: true, count: 12,
+                first_at: null, last_at: null, example_entry_id: 1, example_message: 'GET /api/orders/88231 500',
+                pattern: 'GET /api/orders/<ID> 500', service: 'web or gateway access log', service_source: 'inferred' },
+            ],
+          },
+        }
+      }
+      return url.startsWith('/logs/7/entries') ? { body: entries([], null, 0) } : undefined
+    })
+    await openExplorer()
+
+    await userEvent.click(await screen.findByText('Recurring problems'))
+
+    expect(screen.getByText('GET /api/orders/<ID> 500')).toBeInTheDocument()
+    expect(screen.queryByText(/88231/)).not.toBeInTheDocument()
+    expect(screen.getByText(/inferred from the line, not recorded/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Also show 3 routine or one-off message groups' })).toBeInTheDocument()
+  })
+
+  it('says so when the recurring problems cannot be loaded', async () => {
+    signedInApi((url) => {
+      if (url === '/logs/7/clusters') return { status: 500, body: { detail: 'Could not group.' } }
+      return url.startsWith('/logs/7/entries') ? { body: entries([], null, 0) } : undefined
+    })
+    await openExplorer()
+
+    await userEvent.click(await screen.findByText('Recurring problems'))
+
+    expect(await screen.findByText(/Could not group/)).toBeInTheDocument()
   })
 })
