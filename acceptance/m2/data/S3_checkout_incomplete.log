@@ -1,0 +1,295 @@
+2026-12-10T09:00:15Z INFO [edge-lb] GET /catalog/items/2763 200 10ms
+2026-12-10T09:00:29Z INFO [cart-svc] GET /account/profile/4122 200 39ms
+2026-12-10T09:00:39Z INFO [cart-svc] GET /health/8362 200 49ms
+2026-12-10T09:00:50Z INFO [acct-api] GET /static/app.js/5496 200 38ms
+2026-12-10T09:01:13Z INFO [acct-api] GET /health/6567 200 55ms
+2026-12-10T09:01:21Z INFO [cart-svc] GET /catalog/search/8565 200 21ms
+2026-12-10T09:02:01Z INFO [edge-lb] GET /static/app.js/2459 200 44ms
+2026-12-10T09:02:05Z INFO [acct-api] GET /account/profile/9936 200 9ms
+2026-12-10T09:02:31Z INFO [acct-api] GET /catalog/items/8313 200 54ms
+2026-12-10T09:02:35Z INFO [edge-lb] GET /account/profile/8041 200 35ms
+2026-12-10T09:02:52Z INFO [cart-svc] GET /account/profile/3682 200 28ms
+2026-12-10T09:03:11Z INFO [cart-svc] GET /catalog/items/6010 200 20ms
+2026-12-10T09:03:32Z INFO [acct-api] GET /health/9535 200 19ms
+2026-12-10T09:03:37Z INFO [acct-api] GET /account/profile/4943 200 58ms
+2026-12-10T09:03:51Z INFO [acct-api] GET /health/3321 200 55ms
+2026-12-10T09:04:29Z INFO [acct-api] GET /static/app.js/9634 200 19ms
+2026-12-10T09:04:43Z INFO [acct-api] GET /static/app.js/9901 200 10ms
+2026-12-10T09:04:48Z INFO [edge-lb] GET /account/profile/5326 200 11ms
+2026-12-10T09:04:49Z INFO [cart-svc] GET /catalog/items/2793 200 13ms
+2026-12-10T09:04:51Z INFO [edge-lb] GET /static/app.js/6009 200 49ms
+2026-12-10T09:05:12Z INFO [edge-lb] GET /health/7958 200 43ms
+2026-12-10T09:05:47Z INFO [acct-api] GET /account/profile/8390 200 35ms
+2026-12-10T09:06:14Z INFO [cart-svc] GET /static/app.js/5994 200 27ms
+2026-12-10T09:06:24Z INFO [acct-api] GET /catalog/search/6182 200 40ms
+2026-12-10T09:06:27Z INFO [cart-svc] GET /account/profile/7647 200 38ms
+2026-12-10T09:06:35Z INFO [edge-lb] GET /account/profile/3767 200 23ms
+2026-12-10T09:06:42Z INFO [edge-lb] GET /catalog/items/5256 200 23ms
+2026-12-10T09:06:46Z INFO [edge-lb] GET /account/profile/7373 200 10ms
+2026-12-10T09:06:51Z INFO [cart-svc] GET /account/profile/3430 200 30ms
+2026-12-10T09:06:54Z INFO [edge-lb] GET /account/profile/8332 200 34ms
+2026-12-10T09:07:03Z INFO [cart-svc] GET /health/9785 200 27ms
+2026-12-10T09:07:40Z INFO [cart-svc] GET /static/app.js/2196 200 10ms
+2026-12-10T09:07:45Z INFO [acct-api] GET /catalog/items/7882 200 43ms
+2026-12-10T09:08:20Z INFO [edge-lb] GET /health/6293 200 27ms
+2026-12-10T09:08:31Z INFO [edge-lb] GET /catalog/items/9027 200 52ms
+2026-12-10T09:08:33Z INFO [acct-api] GET /catalog/items/1090 200 16ms
+2026-12-10T09:08:38Z INFO [cart-svc] GET /account/profile/2990 200 27ms
+2026-12-10T09:08:45Z INFO [cart-svc] GET /catalog/items/6915 200 36ms
+2026-12-10T09:09:01Z INFO [cart-svc] GET /static/app.js/2409 200 39ms
+2026-12-10T09:09:06Z INFO [acct-api] GET /catalog/search/3923 200 14ms
+2026-12-10T09:09:07Z INFO [cart-svc] GET /static/app.js/1822 200 17ms
+2026-12-10T09:09:21Z INFO [acct-api] GET /health/4893 200 39ms
+2026-12-10T09:09:26Z INFO [cart-svc] GET /catalog/items/6378 200 9ms
+2026-12-10T09:09:30Z INFO [edge-lb] GET /catalog/items/9527 200 23ms
+2026-12-10T09:09:31Z INFO [edge-lb] GET /account/profile/6828 200 39ms
+2026-12-10T09:10:35Z INFO [acct-api] GET /static/app.js/9728 200 38ms
+2026-12-10T09:10:35Z INFO [cart-svc] GET /catalog/items/1885 200 47ms
+2026-12-10T09:10:35Z INFO [acct-api] GET /catalog/items/3909 200 12ms
+2026-12-10T09:10:54Z INFO [cart-svc] GET /static/app.js/4375 200 56ms
+2026-12-10T09:10:55Z INFO [edge-lb] GET /catalog/search/1807 200 22ms
+2026-12-10T09:10:57Z INFO [edge-lb] GET /health/5758 200 15ms
+2026-12-10T09:10:58Z INFO [cart-svc] GET /catalog/items/2956 200 17ms
+2026-12-10T09:11:13Z INFO [edge-lb] GET /health/2839 200 18ms
+2026-12-10T09:11:21Z INFO [edge-lb] GET /account/profile/7284 200 27ms
+2026-12-10T09:11:22Z INFO [edge-lb] GET /health/3058 200 23ms
+2026-12-10T09:11:24Z INFO [acct-api] GET /catalog/items/2755 200 53ms
+2026-12-10T09:12:05Z WARN [tls-watch] certificate for shop.example.invalid expires in 57 days
+2026-12-10T09:12:14Z INFO [cart-svc] GET /health/6836 200 31ms
+2026-12-10T09:12:47Z INFO [acct-api] GET /catalog/search/2160 200 21ms
+2026-12-10T09:12:51Z INFO [cart-svc] GET /catalog/items/4951 200 10ms
+2026-12-10T09:13:06Z INFO [acct-api] GET /health/1927 200 9ms
+2026-12-10T09:13:10Z INFO [acct-api] GET /catalog/items/3424 200 18ms
+2026-12-10T09:13:16Z INFO [edge-lb] GET /account/profile/3147 200 35ms
+2026-12-10T09:14:14Z INFO [cart-svc] GET /static/app.js/9810 200 30ms
+2026-12-10T09:14:27Z INFO [acct-api] GET /health/1697 200 52ms
+2026-12-10T09:14:42Z INFO [acct-api] GET /catalog/items/3388 200 28ms
+2026-12-10T09:15:00Z INFO [acct-api] GET /account/profile/6838 200 33ms
+2026-12-10T09:15:02Z INFO [acct-api] GET /health/1832 200 52ms
+2026-12-10T09:15:08Z INFO [edge-lb] GET /catalog/search/7929 200 10ms
+2026-12-10T09:15:13Z INFO [edge-lb] GET /catalog/search/5858 200 32ms
+2026-12-10T09:16:03Z INFO [edge-lb] GET /catalog/search/5327 200 54ms
+2026-12-10T09:16:05Z INFO [acct-api] GET /account/profile/5001 200 26ms
+2026-12-10T09:16:32Z INFO [acct-api] GET /static/app.js/3760 200 56ms
+2026-12-10T09:16:42Z INFO [acct-api] GET /account/profile/5613 200 53ms
+2026-12-10T09:16:45Z INFO [edge-lb] GET /catalog/items/2092 200 15ms
+2026-12-10T09:17:34Z INFO [edge-lb] GET /catalog/search/8970 200 46ms
+2026-12-10T09:17:40Z INFO [acct-api] GET /account/profile/4042 200 22ms
+2026-12-10T09:17:40Z INFO [edge-lb] GET /account/profile/6438 200 23ms
+2026-12-10T09:17:48Z INFO [edge-lb] GET /catalog/items/7105 200 9ms
+2026-12-10T09:18:21Z INFO [cart-svc] GET /health/2268 200 41ms
+2026-12-10T09:18:31Z INFO [acct-api] GET /catalog/items/6466 200 35ms
+2026-12-10T09:19:21Z INFO [edge-lb] GET /catalog/search/8117 200 38ms
+2026-12-10T09:19:36Z INFO [edge-lb] GET /account/profile/5299 200 10ms
+2026-12-10T09:19:57Z INFO [acct-api] GET /static/app.js/5672 200 59ms
+2026-12-10T09:20:03Z INFO [cart-svc] GET /catalog/items/6100 200 21ms
+2026-12-10T09:20:06Z INFO [acct-api] GET /catalog/items/4339 200 13ms
+2026-12-10T09:20:07Z INFO [edge-lb] GET /catalog/search/8798 200 50ms
+2026-12-10T09:20:13Z INFO [acct-api] GET /static/app.js/8857 200 12ms
+2026-12-10T09:20:28Z INFO [cart-svc] GET /health/4403 200 43ms
+2026-12-10T09:20:29Z INFO [cart-svc] GET /catalog/items/8335 200 34ms
+2026-12-10T09:20:32Z INFO [edge-lb] GET /catalog/items/9623 200 42ms
+2026-12-10T09:20:54Z INFO [cart-svc] GET /catalog/search/8364 200 43ms
+2026-12-10T09:20:58Z INFO [acct-api] GET /catalog/items/9141 200 41ms
+2026-12-10T09:21:31Z INFO [edge-lb] GET /catalog/items/3407 200 56ms
+2026-12-10T09:21:38Z INFO [edge-lb] GET /static/app.js/8547 200 12ms
+2026-12-10T09:22:00Z INFO [edge-lb] GET /health/1538 200 39ms
+2026-12-10T09:22:20Z INFO [cart-svc] GET /static/app.js/2273 200 34ms
+2026-12-10T09:22:46Z INFO [acct-api] GET /catalog/search/3767 200 13ms
+2026-12-10T09:23:05Z INFO [edge-lb] GET /static/app.js/3041 200 51ms
+2026-12-10T09:23:32Z INFO [cart-svc] GET /catalog/items/7659 200 13ms
+2026-12-10T09:23:44Z INFO [cart-svc] GET /catalog/search/8021 200 9ms
+2026-12-10T09:23:52Z INFO [cart-svc] GET /catalog/search/8519 200 47ms
+2026-12-10T09:24:16Z INFO [acct-api] GET /static/app.js/7797 200 41ms
+2026-12-10T09:24:21Z INFO [cart-svc] GET /account/profile/6381 200 55ms
+2026-12-10T09:25:01Z INFO [cart-svc] GET /catalog/items/1093 200 29ms
+2026-12-10T09:25:09Z INFO [cart-svc] GET /catalog/search/4576 200 27ms
+2026-12-10T09:25:56Z INFO [cart-svc] GET /static/app.js/7934 200 34ms
+2026-12-10T09:26:03Z INFO [acct-api] GET /health/4365 200 36ms
+2026-12-10T09:26:23Z INFO [edge-lb] GET /catalog/search/6134 200 9ms
+2026-12-10T09:26:25Z INFO [acct-api] GET /catalog/search/2760 200 21ms
+2026-12-10T09:26:36Z INFO [cart-svc] GET /account/profile/2004 200 41ms
+2026-12-10T09:26:37Z INFO [edge-lb] GET /account/profile/3471 200 36ms
+2026-12-10T09:27:01Z INFO [acct-api] GET /static/app.js/9014 200 41ms
+2026-12-10T09:27:04Z INFO [acct-api] GET /account/profile/3441 200 27ms
+2026-12-10T09:28:13Z INFO [edge-lb] GET /account/profile/6744 200 53ms
+2026-12-10T09:28:14Z INFO [cart-svc] GET /catalog/search/6059 200 36ms
+2026-12-10T09:28:15Z INFO [acct-api] GET /catalog/items/8281 200 25ms
+2026-12-10T09:28:17Z INFO [cart-svc] GET /catalog/items/4311 200 54ms
+2026-12-10T09:28:17Z INFO [edge-lb] GET /catalog/search/3816 200 37ms
+2026-12-10T09:28:19Z INFO [cart-svc] GET /account/profile/5410 200 17ms
+2026-12-10T09:28:47Z INFO [edge-lb] GET /static/app.js/7531 200 31ms
+2026-12-10T09:28:52Z INFO [edge-lb] GET /health/7533 200 36ms
+2026-12-10T09:28:57Z INFO [edge-lb] GET /catalog/items/4684 200 39ms
+2026-12-10T09:29:09Z INFO [acct-api] GET /catalog/search/9356 200 8ms
+2026-12-10T09:29:09Z INFO [cart-svc] GET /health/4334 200 44ms
+2026-12-10T09:29:12Z INFO [cart-svc] GET /catalog/search/6747 200 10ms
+2026-12-10T09:29:17Z INFO [edge-lb] GET /static/app.js/5711 200 43ms
+2026-12-10T09:29:19Z INFO [cart-svc] GET /health/3778 200 47ms
+2026-12-10T09:29:20Z INFO [cart-svc] GET /account/profile/2922 200 46ms
+2026-12-10T09:29:41Z INFO [edge-lb] GET /catalog/search/3430 200 15ms
+2026-12-10T09:29:51Z INFO [acct-api] GET /health/3919 200 57ms
+2026-12-10T09:30:00Z INFO [acct-api] GET /account/profile/2518 200 8ms
+2026-12-10T09:30:05Z INFO [cart-svc] GET /catalog/items/7549 200 14ms
+2026-12-10T09:30:16Z INFO [cart-svc] GET /health/3893 200 20ms
+2026-12-10T09:31:21Z INFO [cart-svc] GET /account/profile/5589 200 16ms
+2026-12-10T09:31:28Z INFO [cart-svc] GET /health/9793 200 20ms
+2026-12-10T09:32:09Z INFO [acct-api] GET /catalog/items/3719 200 29ms
+2026-12-10T09:32:14Z INFO [cart-svc] GET /catalog/items/1775 200 41ms
+2026-12-10T09:32:36Z INFO [cart-svc] GET /catalog/search/8833 200 31ms
+2026-12-10T09:32:52Z INFO [edge-lb] GET /health/1998 200 24ms
+2026-12-10T09:33:39Z INFO [edge-lb] GET /static/app.js/2709 200 53ms
+2026-12-10T09:33:43Z INFO [edge-lb] GET /catalog/items/5072 200 37ms
+2026-12-10T09:33:55Z INFO [cart-svc] GET /catalog/search/5255 200 41ms
+2026-12-10T09:34:01Z ERROR [pay-bridge] charge attempt 389 failed: card processor answered 502
+2026-12-10T09:34:01Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 432)
+2026-12-10T09:34:03Z INFO [edge-lb] GET /account/profile/7956 200 57ms
+2026-12-10T09:34:13Z INFO [cart-svc] GET /catalog/search/3398 200 35ms
+2026-12-10T09:34:31Z ERROR [pay-bridge] charge attempt 434 failed: card processor answered 502
+2026-12-10T09:34:32Z INFO [cart-svc] GET /catalog/search/5833 200 10ms
+2026-12-10T09:34:46Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 213)
+2026-12-10T09:34:55Z INFO [cart-svc] GET /catalog/items/8568 200 32ms
+2026-12-10T09:35:00Z ERROR [pay-bridge] charge attempt 491 failed: card processor answered 502
+2026-12-10T09:35:30Z ERROR [pay-bridge] charge attempt 235 failed: card processor answered 502
+2026-12-10T09:35:30Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 731)
+2026-12-10T09:35:36Z INFO [edge-lb] GET /catalog/search/3340 200 14ms
+2026-12-10T09:35:43Z INFO [acct-api] GET /health/2269 200 54ms
+2026-12-10T09:36:01Z ERROR [pay-bridge] charge attempt 784 failed: card processor answered 502
+2026-12-10T09:36:16Z INFO [cart-svc] GET /catalog/search/2081 200 49ms
+2026-12-10T09:36:18Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 807)
+2026-12-10T09:36:31Z INFO [edge-lb] GET /account/profile/3119 200 28ms
+2026-12-10T09:36:33Z ERROR [pay-bridge] charge attempt 580 failed: card processor answered 502
+2026-12-10T09:36:37Z INFO [acct-api] GET /health/8411 200 17ms
+2026-12-10T09:37:01Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 979)
+2026-12-10T09:37:02Z ERROR [pay-bridge] charge attempt 146 failed: card processor answered 502
+2026-12-10T09:37:30Z ERROR [pay-bridge] charge attempt 736 failed: card processor answered 502
+2026-12-10T09:37:39Z INFO [acct-api] GET /catalog/search/3526 200 32ms
+2026-12-10T09:37:46Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 538)
+2026-12-10T09:37:49Z INFO [cart-svc] GET /static/app.js/5635 200 55ms
+2026-12-10T09:38:00Z ERROR [pay-bridge] charge attempt 795 failed: card processor answered 502
+2026-12-10T09:38:07Z INFO [cart-svc] GET /catalog/items/8558 200 14ms
+2026-12-10T09:38:14Z INFO [acct-api] GET /account/profile/2056 200 35ms
+2026-12-10T09:38:27Z INFO [edge-lb] GET /catalog/search/8001 200 59ms
+2026-12-10T09:38:32Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 826)
+2026-12-10T09:38:33Z ERROR [pay-bridge] charge attempt 200 failed: card processor answered 502
+2026-12-10T09:38:42Z INFO [cart-svc] GET /catalog/items/6438 200 27ms
+2026-12-10T09:38:44Z INFO [cart-svc] GET /static/app.js/1933 200 33ms
+2026-12-10T09:38:44Z INFO [edge-lb] GET /static/app.js/9320 200 24ms
+2026-12-10T09:38:54Z INFO [cart-svc] GET /account/profile/3984 200 20ms
+2026-12-10T09:39:04Z ERROR [pay-bridge] charge attempt 453 failed: card processor answered 502
+2026-12-10T09:39:06Z INFO [acct-api] GET /catalog/items/8896 200 19ms
+2026-12-10T09:39:10Z INFO [cart-svc] GET /catalog/search/2217 200 45ms
+2026-12-10T09:39:16Z INFO [acct-api] GET /catalog/items/8644 200 53ms
+2026-12-10T09:39:16Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 806)
+2026-12-10T09:39:17Z INFO [edge-lb] GET /health/7882 200 53ms
+2026-12-10T09:39:24Z INFO [acct-api] GET /static/app.js/4857 200 23ms
+2026-12-10T09:39:27Z INFO [acct-api] GET /health/9179 200 40ms
+2026-12-10T09:39:33Z ERROR [pay-bridge] charge attempt 704 failed: card processor answered 502
+2026-12-10T09:39:36Z INFO [cart-svc] GET /catalog/search/7923 200 23ms
+2026-12-10T09:39:57Z INFO [edge-lb] GET /health/8114 200 30ms
+2026-12-10T09:40:03Z INFO [acct-api] GET /static/app.js/2333 200 40ms
+2026-12-10T09:40:04Z ERROR [pay-bridge] charge attempt 230 failed: card processor answered 502
+2026-12-10T09:40:04Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 624)
+2026-12-10T09:40:21Z INFO [acct-api] GET /catalog/items/6887 200 54ms
+2026-12-10T09:40:26Z INFO [edge-lb] GET /health/6227 200 13ms
+2026-12-10T09:40:34Z ERROR [pay-bridge] charge attempt 397 failed: card processor answered 502
+2026-12-10T09:40:38Z INFO [edge-lb] GET /catalog/search/6586 200 15ms
+2026-12-10T09:40:45Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 146)
+2026-12-10T09:40:54Z INFO [cart-svc] GET /static/app.js/3018 200 34ms
+2026-12-10T09:40:58Z INFO [edge-lb] GET /catalog/search/3291 200 45ms
+2026-12-10T09:41:02Z ERROR [pay-bridge] charge attempt 493 failed: card processor answered 502
+2026-12-10T09:41:10Z INFO [edge-lb] GET /static/app.js/5766 200 30ms
+2026-12-10T09:41:20Z INFO [acct-api] GET /health/1008 200 58ms
+2026-12-10T09:41:31Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 802)
+2026-12-10T09:41:32Z ERROR [pay-bridge] charge attempt 528 failed: card processor answered 502
+2026-12-10T09:41:52Z INFO [cart-svc] GET /catalog/search/9746 200 42ms
+2026-12-10T09:42:04Z ERROR [pay-bridge] charge attempt 515 failed: card processor answered 502
+2026-12-10T09:42:15Z INFO [acct-api] GET /catalog/search/8962 200 37ms
+2026-12-10T09:42:16Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 872)
+2026-12-10T09:42:21Z INFO [edge-lb] GET /catalog/items/9963 200 15ms
+2026-12-10T09:42:31Z ERROR [pay-bridge] charge attempt 164 failed: card processor answered 502
+2026-12-10T09:43:02Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 779)
+2026-12-10T09:43:03Z ERROR [pay-bridge] charge attempt 346 failed: card processor answered 502
+2026-12-10T09:43:17Z INFO [cart-svc] GET /health/7285 200 22ms
+2026-12-10T09:43:33Z ERROR [pay-bridge] charge attempt 253 failed: card processor answered 502
+2026-12-10T09:43:47Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 309)
+2026-12-10T09:44:04Z ERROR [pay-bridge] charge attempt 249 failed: card processor answered 502
+2026-12-10T09:44:18Z INFO [acct-api] GET /static/app.js/1442 200 9ms
+2026-12-10T09:44:20Z INFO [cart-svc] GET /catalog/items/8862 200 40ms
+2026-12-10T09:44:23Z INFO [cart-svc] GET /catalog/items/9203 200 56ms
+2026-12-10T09:44:27Z INFO [edge-lb] GET /static/app.js/7384 200 54ms
+2026-12-10T09:44:27Z INFO [acct-api] GET /account/profile/5802 200 31ms
+2026-12-10T09:44:32Z ERROR [pay-bridge] charge attempt 245 failed: card processor answered 502
+2026-12-10T09:44:33Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 161)
+2026-12-10T09:44:44Z INFO [edge-lb] GET /account/profile/7533 200 20ms
+2026-12-10T09:45:02Z ERROR [pay-bridge] charge attempt 919 failed: card processor answered 502
+2026-12-10T09:45:18Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 754)
+2026-12-10T09:45:28Z INFO [acct-api] GET /catalog/search/4689 200 54ms
+2026-12-10T09:45:32Z INFO [cart-svc] GET /account/profile/2521 200 53ms
+2026-12-10T09:45:34Z ERROR [pay-bridge] charge attempt 701 failed: card processor answered 502
+2026-12-10T09:45:38Z INFO [cart-svc] GET /static/app.js/4234 200 20ms
+2026-12-10T09:46:02Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 623)
+2026-12-10T09:46:04Z ERROR [pay-bridge] charge attempt 560 failed: card processor answered 502
+2026-12-10T09:46:14Z INFO [cart-svc] GET /account/profile/3337 200 48ms
+2026-12-10T09:46:28Z INFO [acct-api] GET /catalog/search/2212 200 36ms
+2026-12-10T09:46:30Z INFO [cart-svc] GET /account/profile/7748 200 52ms
+2026-12-10T09:46:34Z ERROR [pay-bridge] charge attempt 678 failed: card processor answered 502
+2026-12-10T09:46:41Z INFO [cart-svc] GET /catalog/search/5236 200 45ms
+2026-12-10T09:46:46Z INFO [cart-svc] GET /health/7440 200 40ms
+2026-12-10T09:46:47Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 779)
+2026-12-10T09:47:00Z ERROR [pay-bridge] charge attempt 313 failed: card processor answered 502
+2026-12-10T09:47:04Z INFO [edge-lb] GET /health/1218 200 53ms
+2026-12-10T09:47:33Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 562)
+2026-12-10T09:47:34Z ERROR [pay-bridge] charge attempt 630 failed: card processor answered 502
+2026-12-10T09:48:03Z ERROR [pay-bridge] charge attempt 615 failed: card processor answered 502
+2026-12-10T09:48:17Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 957)
+2026-12-10T09:48:23Z INFO [cart-svc] GET /static/app.js/2321 200 40ms
+2026-12-10T09:48:33Z ERROR [pay-bridge] charge attempt 257 failed: card processor answered 502
+2026-12-10T09:48:51Z INFO [acct-api] GET /catalog/search/2588 200 13ms
+2026-12-10T09:49:02Z INFO [acct-api] GET /catalog/search/4911 200 58ms
+2026-12-10T09:49:02Z INFO [acct-api] GET /catalog/search/3037 200 48ms
+2026-12-10T09:49:02Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 812)
+2026-12-10T09:49:04Z ERROR [pay-bridge] charge attempt 965 failed: card processor answered 502
+2026-12-10T09:49:10Z INFO [edge-lb] GET /static/app.js/9254 200 46ms
+2026-12-10T09:49:28Z INFO [acct-api] GET /catalog/items/4511 200 55ms
+2026-12-10T09:49:30Z ERROR [pay-bridge] charge attempt 699 failed: card processor answered 502
+2026-12-10T09:49:46Z WARN [edge-lb] upstream /checkout/pay answered 502 (request 766)
+2026-12-10T09:49:55Z INFO [edge-lb] GET /catalog/search/3266 200 34ms
+2026-12-10T09:50:04Z INFO [acct-api] GET /health/8314 200 36ms
+2026-12-10T09:50:23Z INFO [edge-lb] GET /catalog/search/5233 200 43ms
+2026-12-10T09:50:50Z INFO [cart-svc] GET /account/profile/1491 200 16ms
+2026-12-10T09:51:05Z INFO [acct-api] GET /catalog/search/8215 200 54ms
+2026-12-10T09:51:10Z INFO [edge-lb] GET /catalog/items/3106 200 43ms
+2026-12-10T09:51:32Z INFO [acct-api] GET /health/8038 200 31ms
+2026-12-10T09:51:45Z INFO [acct-api] GET /catalog/items/1067 200 57ms
+2026-12-10T09:51:51Z INFO [edge-lb] GET /catalog/search/6425 200 42ms
+2026-12-10T09:52:07Z INFO [acct-api] GET /static/app.js/4195 200 33ms
+2026-12-10T09:52:18Z INFO [edge-lb] GET /static/app.js/8800 200 9ms
+2026-12-10T09:52:35Z INFO [acct-api] GET /static/app.js/4565 200 25ms
+2026-12-10T09:52:39Z INFO [cart-svc] GET /catalog/items/2750 200 37ms
+2026-12-10T09:53:02Z INFO [acct-api] GET /catalog/search/5884 200 17ms
+2026-12-10T09:53:11Z INFO [acct-api] GET /health/1710 200 54ms
+2026-12-10T09:53:17Z INFO [acct-api] GET /catalog/items/2058 200 46ms
+2026-12-10T09:54:01Z INFO [edge-lb] GET /static/app.js/9605 200 15ms
+2026-12-10T09:54:07Z INFO [edge-lb] GET /catalog/items/1148 200 14ms
+2026-12-10T09:54:27Z INFO [edge-lb] GET /static/app.js/3902 200 54ms
+2026-12-10T09:54:29Z INFO [acct-api] GET /account/profile/8346 200 47ms
+2026-12-10T09:54:35Z INFO [cart-svc] GET /catalog/items/7522 200 29ms
+2026-12-10T09:54:40Z INFO [cart-svc] GET /static/app.js/7704 200 17ms
+2026-12-10T09:54:43Z INFO [edge-lb] GET /static/app.js/9617 200 17ms
+2026-12-10T09:55:01Z INFO [edge-lb] GET /static/app.js/5156 200 54ms
+2026-12-10T09:55:10Z INFO [edge-lb] GET /catalog/search/6003 200 14ms
+2026-12-10T09:56:39Z INFO [acct-api] GET /health/1212 200 29ms
+2026-12-10T09:56:44Z INFO [acct-api] GET /catalog/search/6648 200 22ms
+2026-12-10T09:57:11Z INFO [cart-svc] GET /health/1236 200 17ms
+2026-12-10T09:57:11Z INFO [cart-svc] GET /account/profile/3973 200 51ms
+2026-12-10T09:57:27Z INFO [edge-lb] GET /health/5696 200 8ms
+2026-12-10T09:58:01Z INFO [edge-lb] GET /account/profile/7818 200 56ms
+2026-12-10T09:58:16Z INFO [acct-api] GET /account/profile/9525 200 50ms
+2026-12-10T09:58:37Z INFO [edge-lb] GET /account/profile/8247 200 31ms
+2026-12-10T09:58:51Z INFO [acct-api] GET /account/profile/8353 200 36ms
+2026-12-10T09:59:09Z INFO [acct-api] GET /catalog/search/7604 200 12ms
+2026-12-10T09:59:10Z INFO [edge-lb] GET /health/8864 200 9ms
+2026-12-10T09:59:15Z INFO [cart-svc] GET /catalog/search/2469 200 31ms
+2026-12-10T09:59:25Z INFO [cart-svc] GET /catalog/search/8625 200 10ms
+2026-12-10T09:59:43Z INFO [cart-svc] GET /static/app.js/8248 200 28ms

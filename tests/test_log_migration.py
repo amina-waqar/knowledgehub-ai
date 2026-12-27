@@ -14,9 +14,17 @@ import main
 import models
 from migrate import alembic_config, current_revision, missing_triggers
 from migrations.sqlite_triggers import sqlite_triggers_suspended
-from migration_helpers import insert_rows, reset_postgres, schema_differences, sqlite_url
+from migration_helpers import insert_rows, reset_postgres, sqlite_url
+from migration_helpers import schema_differences as all_schema_differences
 
 BEFORE, AFTER = "0002_workspaces", "0003_log_ingestion"
+# What 0004 and 0005 add. These tests stop at 0003, where the models are two revisions ahead.
+ADDED_BY_0004 = ("template_hash", "correlation_id", "ix_log_entries_workspace_template", "ix_log_entries_workspace_correlation",
+                 "invitations")
+
+
+def schema_differences(url):
+    return [diff for diff in all_schema_differences(url) if not any(name in str(diff) for name in ADDED_BY_0004)]
 ALICE_WS, BOB_WS = 1, 2
 TRIGGERS = {
     "trg_log_entries_workspace_insert",
@@ -558,7 +566,7 @@ def test_document_without_log_entries_can_be_deleted_and_renumbered(seeded_url):
 
 
 def test_orm_delete_still_removes_a_document_and_its_entries(seeded_url):
-    upgrade(seeded_url)
+    upgrade(seeded_url, "head")
     engine = create_engine(seeded_url)
     with Session(engine) as session:
         session.delete(session.get(models.Document, 20))
@@ -617,7 +625,7 @@ def start_app(url, monkeypatch):
 
 @pytest.mark.parametrize("trigger", sorted(TRIGGERS))
 def test_app_refuses_to_start_when_a_trigger_is_missing(sqlite_seeded_url, monkeypatch, trigger):
-    upgrade(sqlite_seeded_url)
+    upgrade(sqlite_seeded_url, "head")
     execute(sqlite_seeded_url, f"DROP TRIGGER {trigger}")
     before = snapshot_at_0002(sqlite_seeded_url)
 
@@ -724,7 +732,7 @@ def test_document_with_chunks_cannot_change_workspace(seeded_url):
 
 
 def test_orm_delete_removes_a_runbook_and_its_chunks(seeded_url):
-    upgrade(seeded_url)
+    upgrade(seeded_url, "head")
     engine = create_engine(seeded_url)
     with Session(engine) as session:
         session.delete(session.get(models.Document, 22))

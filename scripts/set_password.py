@@ -18,15 +18,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from passlib.context import CryptContext
 from sqlalchemy.orm import Session
 
 import models
 from database import SessionLocal
+from passwords import hash_password
 
 MIN_PASSWORD_LENGTH = 12
-
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
 def set_password(db: Session, username: str, new_password: str, remove_admin: bool = False) -> bool:
@@ -34,7 +32,7 @@ def set_password(db: Session, username: str, new_password: str, remove_admin: bo
     if user is None:
         return False
 
-    user.hashed_password = pwd_context.hash(new_password)
+    user.hashed_password = hash_password(new_password)
     if remove_admin:
         user.is_admin = False
     db.commit()

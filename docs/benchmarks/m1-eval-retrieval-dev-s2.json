@@ -1,0 +1,173 @@
+{
+ "dataset": "medium-dev-s2",
+ "notice_delay_minutes": 8,
+ "rows": {
+  "investigation/text": {
+   "p3": 0.4848484848484848,
+   "p5": 0.38181818181818183,
+   "returned_precision": 0.63125,
+   "recall5": 0.33636363636363636,
+   "rr": 0.6363636363636364,
+   "instance_hit5": 0.18181818181818182,
+   "n": 11
+  },
+  "investigation/timed": {
+   "p3": 0.45454545454545453,
+   "p5": 0.45454545454545453,
+   "returned_precision": 0.45454545454545453,
+   "recall5": 0.47121212121212125,
+   "rr": 0.7045454545454546,
+   "instance_hit5": 0.7272727272727273,
+   "n": 11
+  },
+  "keyword/text": {
+   "p3": 0.5757575757575758,
+   "p5": 0.5636363636363636,
+   "returned_precision": 0.6199999999999999,
+   "recall5": 0.1787878787878788,
+   "rr": 0.6363636363636364,
+   "instance_hit5": 0.09090909090909091,
+   "n": 11
+  },
+  "keyword/timed": {
+   "p3": 0.5757575757575758,
+   "p5": 0.5636363636363636,
+   "returned_precision": 0.6199999999999999,
+   "recall5": 0.1787878787878788,
+   "rr": 0.6363636363636364,
+   "instance_hit5": 0.09090909090909091,
+   "n": 11
+  },
+  "severity/text": {
+   "p3": 0.0,
+   "p5": 0.0,
+   "returned_precision": 0.0,
+   "recall5": 0.0,
+   "rr": 0.0,
+   "instance_hit5": 0.0,
+   "n": 11
+  },
+  "severity/timed": {
+   "p3": 0.0,
+   "p5": 0.0,
+   "returned_precision": 0.0,
+   "recall5": 0.0,
+   "rr": 0.0,
+   "instance_hit5": 0.0,
+   "n": 11
+  },
+  "window/timed": {
+   "p3": 0.0,
+   "p5": 0.0,
+   "returned_precision": 0.0,
+   "recall5": 0.0,
+   "rr": 0.0,
+   "instance_hit5": 0.0,
+   "n": 11
+  }
+ },
+ "strength": {
+  "timed": {
+   "sufficient": {
+    "strong": 5,
+    "partial": 3
+   },
+   "ambiguous": {
+    "strong": 2
+   },
+   "partial": {
+    "partial": 1
+   },
+   "insufficient": {
+    "partial": 1
+   }
+  },
+  "text": {
+   "sufficient": {
+    "partial": 6,
+    "none": 2
+   },
+   "ambiguous": {
+    "partial": 2
+   },
+   "partial": {
+    "none": 1
+   },
+   "insufficient": {
+    "none": 1
+   }
+  }
+ },
+ "by_style": {
+  "misleading": {
+   "p5": 0.4,
+   "n": 1
+  },
+  "nontechnical": {
+   "p5": 0.25,
+   "n": 4
+  },
+  "precise": {
+   "p5": 0.68,
+   "n": 5
+  },
+  "vague": {
+   "p5": 0.2,
+   "n": 1
+  }
+ },
+ "failures": [
+  [
+   "inc-003",
+   "resource_exhaustion",
+   "vague",
+   "partial",
+   [
+    "worker_oom",
+    "bg_cache_0",
+    "upstream_502",
+    "payment_failed",
+    "upstream_429"
+   ]
+  ],
+  [
+   "inc-005",
+   "cache_latency",
+   "nontechnical",
+   "strong",
+   [
+    "sec_injection2",
+    "deprecated_api",
+    "disk_warn",
+    "login_failed",
+    "account_locked"
+   ]
+  ],
+  [
+   "inc-007",
+   "deployment_regression",
+   "nontechnical",
+   "partial",
+   [
+    "upstream_502",
+    "payment_failed",
+    "bg_pay_2",
+    "orders_slow",
+    "bg_orders_2"
+   ]
+  ],
+  [
+   "inc-008",
+   "upstream_partial",
+   "nontechnical",
+   "partial",
+   [
+    "upstream_502",
+    "payment_failed",
+    "worker_oom",
+    "disk_warn",
+    "upstream_429"
+   ]
+  ]
+ ]
+}

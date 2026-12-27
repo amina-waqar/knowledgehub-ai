@@ -1,0 +1,455 @@
+{
+  "dataset": "medium-heldout-s2",
+  "entries": 10000,
+  "methods": {
+    "digits": {
+      "entries": 10000,
+      "entries_in_minor_fragments": 2725,
+      "entries_wrongly_merged": 172,
+      "examples": {
+        "merged_examples": [
+          {
+            "cluster": "post /identity/token #",
+            "templates": [
+              [
+                "gw_401_login.C",
+                213
+              ],
+              [
+                "gw_429_login.C",
+                172
+              ]
+            ]
+          }
+        ],
+        "split_examples": [
+          {
+            "clusters": [
+              [
+                "order ord-# created for user user# request_id=req-ffb#e#ddb# trace_id=trc-e#",
+                1
+              ],
+              [
+                "order ord-# created for user user# request_id=req-ff#a#f# trace_id=trc-ce#a#feedd#",
+                1
+              ],
+              [
+                "order ord-# created for user user# request_id=req-fef#dd#be# trace_id=trc-#ed#b#e#",
+                1
+              ],
+              [
+                "order ord-# created for user user# request_id=req-feec#f#caf# trace_id=trc-#e#c#b",
+                1
+              ]
+            ],
+            "template": "bg_orders_0.A"
+          },
+          {
+            "clusters": [
+              [
+                "fetched cart # with # items request_id=req-ff#b#f#eed# trace_id=trc-#c#f#ec#",
+                1
+              ],
+              [
+                "fetched cart # with # items request_id=req-fec#f#a# trace_id=trc-#f#c#",
+                1
+              ],
+              [
+                "fetched cart # with # items request_id=req-feb#eaeadd# trace_id=trc-#ff#bf#",
+                1
+              ],
+              [
+                "fetched cart # with # items request_id=req-fea#cbec#f# trace_id=trc-d#c#d#a#c#",
+                1
+              ]
+            ],
+            "template": "bg_orders_1.A"
+          },
+          {
+            "clusters": [
+              [
+                "job job-#d# finished in # ms",
+                5
+              ],
+              [
+                "job job-#e# finished in # ms",
+                3
+              ],
+              [
+                "job job-#c# finished in # ms",
+                3
+              ],
+              [
+                "job job-#a# finished in # ms",
+                3
+              ]
+            ],
+            "template": "bg_worker_0.A"
+          },
+          {
+            "clusters": [
+              [
+                "could not complete payment for order ord-# (upstream failure)",
+                26
+              ],
+              [
+                "could not complete payment for order ord-# (upstream failure) request_id=req-#bdd#f#b# trace_id=trc-#be#",
+                8
+              ],
+              [
+                "could not complete payment for order ord-# (upstream failure) request_id=req-f#d#fdc# trace_id=trc-abc#e#ae#d",
+                5
+              ],
+              [
+                "could not complete payment for order ord-# (upstream failure) request_id=req-f#a#d# trace_id=trc-#d#fc",
+                4
+              ]
+            ],
+            "template": "payment_failed.C"
+          },
+          {
+            "clusters": [
+              [
+                "redistimeouterror: operation get exceeded #ms",
+                11
+              ],
+              [
+                "redistimeouterror: operation get exceeded #ms request_id=req-#ed#e#a#e# trace_id=trc-d#ee#dc#d#",
+                4
+              ],
+              [
+                "redistimeouterror: operation get exceeded #ms request_id=req-e#d#c#f#c# trace_id=trc-e#f#df#",
+                3
+              ],
+              [
+                "redistimeouterror: operation get exceeded #ms request_id=req-#f#fd#b#ba# trace_id=trc-f#d#ee#",
+                3
+              ]
+            ],
+            "template": "redis_timeout.C"
+          }
+        ]
+      },
+      "extra_fragments": 2343,
+      "f1": 0.8223542081869107,
+      "merged_clusters": 1,
+      "precision": 0.9606402671253407,
+      "predicted_clusters": 2407,
+      "recall": 0.7188712723390331,
+      "score_seconds": 0.004,
+      "split_templates": 18,
+      "true_templates": 65
+    },
+    "drain": {
+      "entries": 10000,
+      "entries_in_minor_fragments": 1791,
+      "entries_wrongly_merged": 172,
+      "examples": {
+        "merged_examples": [
+          {
+            "cluster": "117",
+            "templates": [
+              [
+                "gw_401_login.C",
+                213
+              ],
+              [
+                "gw_429_login.C",
+                172
+              ]
+            ]
+          }
+        ],
+        "split_examples": [
+          {
+            "clusters": [
+              [
+                "1685",
+                1
+              ],
+              [
+                "1684",
+                1
+              ],
+              [
+                "1679",
+                1
+              ],
+              [
+                "1678",
+                1
+              ]
+            ],
+            "template": "bg_gw_0.A"
+          },
+          {
+            "clusters": [
+              [
+                "1682",
+                1
+              ],
+              [
+                "1681",
+                1
+              ],
+              [
+                "1680",
+                1
+              ],
+              [
+                "1674",
+                1
+              ]
+            ],
+            "template": "bg_gw_1.A"
+          },
+          {
+            "clusters": [
+              [
+                "1683",
+                1
+              ],
+              [
+                "1675",
+                1
+              ],
+              [
+                "1672",
+                1
+              ],
+              [
+                "1666",
+                1
+              ]
+            ],
+            "template": "bg_gw_4.A"
+          },
+          {
+            "clusters": [
+              [
+                "52",
+                206
+              ],
+              [
+                "17",
+                26
+              ]
+            ],
+            "template": "payment_failed.C"
+          },
+          {
+            "clusters": [
+              [
+                "1555",
+                1
+              ],
+              [
+                "1086",
+                1
+              ],
+              [
+                "830",
+                1
+              ],
+              [
+                "668",
+                1
+              ]
+            ],
+            "template": "gw_500_orders.C"
+          }
+        ]
+      },
+      "extra_fragments": 1653,
+      "f1": 0.8333594514467308,
+      "merged_clusters": 1,
+      "precision": 0.9614890157077639,
+      "predicted_clusters": 1717,
+      "recall": 0.7353637074775514,
+      "score_seconds": 0.003,
+      "split_templates": 14,
+      "true_templates": 65
+    },
+    "exact": {
+      "entries": 10000,
+      "entries_in_minor_fragments": 8409,
+      "entries_wrongly_merged": 0,
+      "examples": {
+        "merged_examples": [],
+        "split_examples": [
+          {
+            "clusters": [
+              [
+                "GET /api/products/SKU-9962 200",
+                2
+              ],
+              [
+                "GET /api/products/SKU-9720 200",
+                2
+              ],
+              [
+                "GET /api/products/SKU-8211 200",
+                2
+              ],
+              [
+                "GET /api/products/SKU-8179 200",
+                2
+              ]
+            ],
+            "template": "bg_gw_0.A"
+          },
+          {
+            "clusters": [
+              [
+                "Order ORD-999543 created for user user2714 request_id=req-8b44cd49ab21 trace_id=trc-18b5403559e0",
+                1
+              ],
+              [
+                "Order ORD-996808 created for user user3083 request_id=req-95c4a4122393 trace_id=trc-c5ec0fdf72c5",
+                1
+              ],
+              [
+                "Order ORD-996271 created for user user2348 request_id=req-597131b9e200 trace_id=trc-482daf33c153",
+                1
+              ],
+              [
+                "Order ORD-991786 created for user user3871 request_id=req-dfde404beaa8 trace_id=trc-01877ccc3af8",
+                1
+              ]
+            ],
+            "template": "bg_orders_0.A"
+          },
+          {
+            "clusters": [
+              [
+                "GET /api/cart/9743 200",
+                2
+              ],
+              [
+                "GET /api/cart/948 200",
+                2
+              ],
+              [
+                "GET /api/cart/6559 200",
+                2
+              ],
+              [
+                "GET /api/cart/6445 200",
+                2
+              ]
+            ],
+            "template": "bg_gw_1.A"
+          },
+          {
+            "clusters": [
+              [
+                "charge succeeded order=ORD-999031 amount=346.52",
+                1
+              ],
+              [
+                "charge succeeded order=ORD-996878 amount=219.18",
+                1
+              ],
+              [
+                "charge succeeded order=ORD-996276 amount=166.75",
+                1
+              ],
+              [
+                "charge succeeded order=ORD-989600 amount=485.00",
+                1
+              ]
+            ],
+            "template": "bg_pay_0.A"
+          },
+          {
+            "clusters": [
+              [
+                "Fetched cart 9972 with 1 items request_id=req-fea7cbec07f9 trace_id=trc-d3c8d968a7c5",
+                1
+              ],
+              [
+                "Fetched cart 9968 with 9 items request_id=req-d48f95387ac4 trace_id=trc-485129d1375b",
+                1
+              ],
+              [
+                "Fetched cart 9959 with 9 items request_id=req-750c563ce914 trace_id=trc-93a98fa83964",
+                1
+              ],
+              [
+                "Fetched cart 9932 with 9 items request_id=req-d6952a710571 trace_id=trc-7e41ea7e8f59",
+                1
+              ]
+            ],
+            "template": "bg_orders_1.A"
+          }
+        ]
+      },
+      "extra_fragments": 7996,
+      "f1": 0.24109388356523237,
+      "merged_clusters": 0,
+      "precision": 1.0,
+      "predicted_clusters": 8061,
+      "recall": 0.13707035373435394,
+      "score_seconds": 0.01,
+      "split_templates": 52,
+      "true_templates": 65
+    },
+    "template": {
+      "entries": 10000,
+      "entries_in_minor_fragments": 200,
+      "entries_wrongly_merged": 0,
+      "examples": {
+        "merged_examples": [],
+        "split_examples": [
+          {
+            "clusters": [
+              [
+                "v1:cf5774206c787e49",
+                54
+              ],
+              [
+                "v1:0fb61e41dad4a035",
+                50
+              ],
+              [
+                "v1:048d8dcff850c0ee",
+                47
+              ],
+              [
+                "v1:082a781eb2c60fa0",
+                40
+              ]
+            ],
+            "template": "bg_orders_2.A"
+          },
+          {
+            "clusters": [
+              [
+                "v1:856ab0f7ff10c78f",
+                39
+              ],
+              [
+                "v1:15fc865a8fd2701f",
+                33
+              ],
+              [
+                "v1:5e68ca89face8260",
+                30
+              ]
+            ],
+            "template": "bg_worker_1.A"
+          }
+        ]
+      },
+      "extra_fragments": 5,
+      "f1": 0.9930887541583843,
+      "merged_clusters": 0,
+      "precision": 1.0,
+      "predicted_clusters": 70,
+      "recall": 0.9862723832509408,
+      "score_seconds": 0.003,
+      "split_templates": 2,
+      "true_templates": 65
+    }
+  }
+}

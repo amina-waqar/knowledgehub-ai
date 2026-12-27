@@ -5,7 +5,6 @@ from typing import Annotated, Optional
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwt
-from passlib.context import CryptContext
 from sqlalchemy.orm import Session
 
 import models
@@ -16,19 +15,26 @@ SECRET_KEY = settings.SECRET_KEY
 ALGORITHM = settings.ALGORITHM
 ACCESS_TOKEN_EXPIRE_MINUTES = settings.ACCESS_TOKEN_EXPIRE_MINUTES
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+import passwords
+
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """
-    Checks if a plain-text password matches a hashed password.
-    """
-    return pwd_context.verify(plain_password, hashed_password)
+    """Checks a password against a stored hash (bcrypt_sha256, or older plain bcrypt)."""
+    return passwords.verify(plain_password, hashed_password)
+
 
 def get_password_hash(password: str) -> str:
-    """
-    Hashes a plain-text password.
-    """
-    return pwd_context.hash(password)
+    """Hashes a password with bcrypt_sha256, which uses the whole password."""
+    return passwords.hash_password(password)
+
+
+# A real hash to compare against when the username does not exist, so a missing
+# account and a wrong password take about the same time.
+_DUMMY_HASH = passwords.hash_password("not-a-real-account-password")
+
+
+def waste_a_check(password: str) -> None:
+    passwords.verify(password, _DUMMY_HASH)
 
 def create_access_token(
     data: dict,

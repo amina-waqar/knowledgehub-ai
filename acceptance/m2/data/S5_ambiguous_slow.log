@@ -1,0 +1,306 @@
+2026-12-10T09:00:15Z INFO [cart-svc] GET /health/8528 200 9ms
+2026-12-10T09:00:18Z INFO [acct-api] GET /account/profile/5374 200 56ms
+2026-12-10T09:00:21Z INFO [acct-api] GET /account/profile/7246 200 22ms
+2026-12-10T09:01:23Z INFO [edge-lb] GET /static/app.js/7562 200 25ms
+2026-12-10T09:01:59Z INFO [acct-api] GET /catalog/search/1122 200 36ms
+2026-12-10T09:02:06Z INFO [acct-api] GET /static/app.js/7112 200 59ms
+2026-12-10T09:02:23Z INFO [edge-lb] GET /health/4808 200 48ms
+2026-12-10T09:02:42Z INFO [acct-api] GET /static/app.js/4698 200 24ms
+2026-12-10T09:02:49Z INFO [cart-svc] GET /static/app.js/1973 200 18ms
+2026-12-10T09:02:57Z INFO [cart-svc] GET /static/app.js/4276 200 43ms
+2026-12-10T09:03:14Z INFO [acct-api] GET /catalog/items/8678 200 43ms
+2026-12-10T09:04:14Z INFO [edge-lb] GET /health/2459 200 48ms
+2026-12-10T09:04:26Z INFO [cart-svc] GET /catalog/items/5141 200 57ms
+2026-12-10T09:04:27Z INFO [edge-lb] GET /catalog/search/8150 200 15ms
+2026-12-10T09:04:49Z INFO [edge-lb] GET /static/app.js/9770 200 22ms
+2026-12-10T09:05:03Z INFO [edge-lb] GET /account/profile/8773 200 15ms
+2026-12-10T09:05:30Z INFO [edge-lb] GET /catalog/items/7310 200 10ms
+2026-12-10T09:06:24Z INFO [edge-lb] GET /static/app.js/6239 200 41ms
+2026-12-10T09:06:25Z INFO [cart-svc] GET /catalog/items/9535 200 16ms
+2026-12-10T09:06:30Z INFO [cart-svc] GET /catalog/items/4561 200 21ms
+2026-12-10T09:06:30Z INFO [cart-svc] GET /catalog/items/9078 200 16ms
+2026-12-10T09:06:32Z INFO [edge-lb] GET /static/app.js/5751 200 45ms
+2026-12-10T09:07:18Z INFO [acct-api] GET /static/app.js/6202 200 55ms
+2026-12-10T09:08:52Z INFO [edge-lb] GET /account/profile/6851 200 11ms
+2026-12-10T09:09:29Z INFO [acct-api] GET /catalog/items/6697 200 24ms
+2026-12-10T09:09:43Z INFO [acct-api] GET /catalog/search/6150 200 29ms
+2026-12-10T09:09:45Z INFO [acct-api] GET /static/app.js/5610 200 12ms
+2026-12-10T09:09:49Z INFO [cart-svc] GET /account/profile/5086 200 40ms
+2026-12-10T09:09:59Z INFO [acct-api] GET /static/app.js/8344 200 23ms
+2026-12-10T09:10:04Z INFO [acct-api] GET /catalog/search/1992 200 46ms
+2026-12-10T09:10:28Z INFO [cart-svc] GET /catalog/search/9782 200 13ms
+2026-12-10T09:10:47Z INFO [edge-lb] GET /catalog/search/1276 200 59ms
+2026-12-10T09:11:33Z INFO [edge-lb] GET /catalog/search/4219 200 14ms
+2026-12-10T09:11:45Z INFO [cart-svc] GET /health/1284 200 41ms
+2026-12-10T09:11:46Z INFO [cart-svc] GET /account/profile/8266 200 22ms
+2026-12-10T09:11:57Z INFO [edge-lb] GET /catalog/items/5184 200 53ms
+2026-12-10T09:12:05Z WARN [tls-watch] certificate for shop.example.invalid expires in 57 days
+2026-12-10T09:12:46Z INFO [acct-api] GET /catalog/search/8837 200 25ms
+2026-12-10T09:13:05Z INFO [edge-lb] GET /static/app.js/5743 200 40ms
+2026-12-10T09:13:22Z INFO [acct-api] GET /health/9918 200 47ms
+2026-12-10T09:13:28Z INFO [cart-svc] GET /catalog/search/9208 200 47ms
+2026-12-10T09:13:37Z INFO [edge-lb] GET /catalog/items/6940 200 50ms
+2026-12-10T09:13:48Z INFO [acct-api] GET /account/profile/3202 200 19ms
+2026-12-10T09:13:51Z INFO [edge-lb] GET /account/profile/1703 200 38ms
+2026-12-10T09:14:15Z INFO [acct-api] GET /catalog/items/9541 200 10ms
+2026-12-10T09:14:24Z INFO [edge-lb] GET /static/app.js/4194 200 11ms
+2026-12-10T09:14:47Z INFO [edge-lb] GET /static/app.js/9606 200 43ms
+2026-12-10T09:14:58Z INFO [acct-api] GET /account/profile/3679 200 24ms
+2026-12-10T09:15:02Z INFO [cart-svc] GET /catalog/search/5171 200 33ms
+2026-12-10T09:15:04Z INFO [cart-svc] GET /health/5698 200 52ms
+2026-12-10T09:15:24Z INFO [edge-lb] GET /catalog/search/2192 200 52ms
+2026-12-10T09:15:25Z INFO [cart-svc] GET /static/app.js/3787 200 56ms
+2026-12-10T09:16:04Z INFO [edge-lb] GET /catalog/items/9962 200 25ms
+2026-12-10T09:16:14Z INFO [acct-api] GET /catalog/search/1101 200 28ms
+2026-12-10T09:16:21Z INFO [cart-svc] GET /catalog/search/7986 200 49ms
+2026-12-10T09:16:24Z INFO [acct-api] GET /catalog/search/8889 200 15ms
+2026-12-10T09:17:20Z INFO [acct-api] GET /health/2281 200 48ms
+2026-12-10T09:17:27Z INFO [edge-lb] GET /catalog/items/1146 200 29ms
+2026-12-10T09:17:35Z INFO [edge-lb] GET /account/profile/9769 200 40ms
+2026-12-10T09:17:41Z INFO [edge-lb] GET /health/2160 200 16ms
+2026-12-10T09:17:44Z INFO [edge-lb] GET /health/9448 200 57ms
+2026-12-10T09:17:45Z INFO [cart-svc] GET /account/profile/2655 200 11ms
+2026-12-10T09:17:50Z INFO [edge-lb] GET /catalog/items/4642 200 30ms
+2026-12-10T09:17:52Z INFO [cart-svc] GET /static/app.js/8445 200 33ms
+2026-12-10T09:17:58Z INFO [edge-lb] GET /account/profile/4745 200 30ms
+2026-12-10T09:18:35Z INFO [acct-api] GET /account/profile/4648 200 29ms
+2026-12-10T09:18:51Z INFO [cart-svc] GET /catalog/items/6945 200 14ms
+2026-12-10T09:18:52Z INFO [acct-api] GET /catalog/search/8275 200 16ms
+2026-12-10T09:18:55Z INFO [acct-api] GET /health/4933 200 15ms
+2026-12-10T09:19:16Z INFO [cart-svc] GET /account/profile/7946 200 40ms
+2026-12-10T09:19:20Z INFO [cart-svc] GET /account/profile/2777 200 17ms
+2026-12-10T09:19:49Z INFO [acct-api] GET /catalog/search/8359 200 40ms
+2026-12-10T09:20:07Z INFO [acct-api] GET /catalog/items/3115 200 52ms
+2026-12-10T09:20:11Z INFO [edge-lb] GET /static/app.js/9225 200 19ms
+2026-12-10T09:20:15Z INFO [edge-lb] GET /account/profile/4067 200 16ms
+2026-12-10T09:20:25Z INFO [acct-api] GET /health/4821 200 59ms
+2026-12-10T09:20:25Z INFO [edge-lb] GET /catalog/items/1130 200 56ms
+2026-12-10T09:20:27Z INFO [cart-svc] GET /catalog/search/1590 200 24ms
+2026-12-10T09:20:33Z INFO [cart-svc] GET /account/profile/3046 200 25ms
+2026-12-10T09:20:34Z INFO [cart-svc] GET /health/5998 200 31ms
+2026-12-10T09:21:10Z INFO [acct-api] GET /account/profile/3695 200 28ms
+2026-12-10T09:21:22Z INFO [cart-svc] GET /static/app.js/8856 200 53ms
+2026-12-10T09:21:29Z INFO [edge-lb] GET /static/app.js/6221 200 46ms
+2026-12-10T09:21:29Z INFO [cart-svc] GET /catalog/items/8088 200 21ms
+2026-12-10T09:21:30Z INFO [acct-api] GET /account/profile/8510 200 47ms
+2026-12-10T09:21:44Z INFO [cart-svc] GET /catalog/search/4752 200 16ms
+2026-12-10T09:21:59Z INFO [cart-svc] GET /catalog/search/1912 200 34ms
+2026-12-10T09:22:04Z INFO [edge-lb] GET /static/app.js/5162 200 25ms
+2026-12-10T09:22:11Z INFO [edge-lb] GET /health/9517 200 58ms
+2026-12-10T09:22:12Z INFO [edge-lb] GET /catalog/search/4933 200 57ms
+2026-12-10T09:22:32Z INFO [cart-svc] GET /catalog/items/7088 200 34ms
+2026-12-10T09:22:35Z INFO [acct-api] GET /account/profile/4994 200 45ms
+2026-12-10T09:22:56Z INFO [acct-api] GET /static/app.js/8600 200 58ms
+2026-12-10T09:23:04Z INFO [cart-svc] GET /static/app.js/6828 200 33ms
+2026-12-10T09:24:01Z INFO [cart-svc] GET /health/5544 200 40ms
+2026-12-10T09:24:15Z INFO [edge-lb] GET /catalog/search/6571 200 19ms
+2026-12-10T09:24:34Z INFO [acct-api] GET /health/2452 200 36ms
+2026-12-10T09:24:59Z INFO [acct-api] GET /health/1900 200 49ms
+2026-12-10T09:25:01Z WARN [cart-svc] request 472 took 5200ms (limit 500ms)
+2026-12-10T09:25:37Z INFO [edge-lb] GET /account/profile/4918 200 8ms
+2026-12-10T09:25:46Z WARN [cart-svc] request 228 took 4900ms (limit 500ms)
+2026-12-10T09:26:00Z INFO [cart-svc] GET /account/profile/6613 200 29ms
+2026-12-10T09:26:12Z INFO [edge-lb] GET /health/4604 200 39ms
+2026-12-10T09:26:24Z INFO [cart-svc] GET /static/app.js/6507 200 58ms
+2026-12-10T09:26:30Z WARN [cart-svc] request 379 took 4800ms (limit 500ms)
+2026-12-10T09:26:32Z INFO [cart-svc] GET /health/9777 200 30ms
+2026-12-10T09:26:32Z INFO [edge-lb] GET /catalog/search/2105 200 41ms
+2026-12-10T09:26:41Z INFO [acct-api] GET /catalog/items/3855 200 38ms
+2026-12-10T09:26:53Z INFO [edge-lb] GET /health/1075 200 58ms
+2026-12-10T09:27:14Z INFO [cart-svc] GET /account/profile/3109 200 14ms
+2026-12-10T09:27:15Z INFO [acct-api] GET /catalog/items/7536 200 29ms
+2026-12-10T09:27:15Z WARN [cart-svc] request 239 took 5200ms (limit 500ms)
+2026-12-10T09:27:17Z INFO [acct-api] GET /static/app.js/9373 200 27ms
+2026-12-10T09:27:34Z INFO [edge-lb] GET /account/profile/5160 200 8ms
+2026-12-10T09:27:37Z INFO [acct-api] GET /catalog/search/1558 200 45ms
+2026-12-10T09:28:00Z WARN [cart-svc] request 435 took 5500ms (limit 500ms)
+2026-12-10T09:28:07Z INFO [edge-lb] GET /static/app.js/9906 200 15ms
+2026-12-10T09:28:13Z INFO [acct-api] GET /catalog/search/3619 200 43ms
+2026-12-10T09:28:16Z INFO [acct-api] GET /catalog/items/5980 200 52ms
+2026-12-10T09:28:23Z INFO [acct-api] GET /catalog/search/2701 200 9ms
+2026-12-10T09:28:46Z WARN [cart-svc] request 666 took 3200ms (limit 500ms)
+2026-12-10T09:28:47Z INFO [edge-lb] GET /health/7245 200 38ms
+2026-12-10T09:29:05Z INFO [cart-svc] GET /health/9904 200 40ms
+2026-12-10T09:29:31Z INFO [cart-svc] GET /catalog/items/7931 200 36ms
+2026-12-10T09:29:34Z WARN [cart-svc] request 718 took 2300ms (limit 500ms)
+2026-12-10T09:29:50Z INFO [edge-lb] GET /static/app.js/4000 200 33ms
+2026-12-10T09:29:59Z INFO [cart-svc] GET /account/profile/5147 200 44ms
+2026-12-10T09:30:03Z WARN [search-api] query 496 took 5700ms (limit 800ms)
+2026-12-10T09:30:15Z WARN [cart-svc] request 596 took 3900ms (limit 500ms)
+2026-12-10T09:30:47Z INFO [edge-lb] GET /catalog/search/5393 200 22ms
+2026-12-10T09:30:51Z INFO [edge-lb] GET /static/app.js/4370 200 42ms
+2026-12-10T09:31:00Z WARN [search-api] query 205 took 3600ms (limit 800ms)
+2026-12-10T09:31:03Z WARN [cart-svc] request 585 took 5200ms (limit 500ms)
+2026-12-10T09:31:10Z INFO [edge-lb] GET /health/9094 200 22ms
+2026-12-10T09:31:14Z INFO [edge-lb] GET /health/9299 200 12ms
+2026-12-10T09:31:17Z INFO [acct-api] GET /account/profile/3342 200 49ms
+2026-12-10T09:31:20Z INFO [edge-lb] GET /health/1877 200 35ms
+2026-12-10T09:31:26Z INFO [acct-api] GET /catalog/items/8949 200 29ms
+2026-12-10T09:31:33Z INFO [acct-api] GET /catalog/search/8358 200 54ms
+2026-12-10T09:31:48Z INFO [edge-lb] GET /health/4484 200 12ms
+2026-12-10T09:31:49Z WARN [cart-svc] request 650 took 700ms (limit 500ms)
+2026-12-10T09:31:52Z INFO [acct-api] GET /health/3563 200 51ms
+2026-12-10T09:32:00Z WARN [search-api] query 195 took 5600ms (limit 800ms)
+2026-12-10T09:32:18Z INFO [acct-api] GET /static/app.js/8663 200 18ms
+2026-12-10T09:32:30Z WARN [cart-svc] request 884 took 1300ms (limit 500ms)
+2026-12-10T09:32:51Z INFO [acct-api] GET /account/profile/3771 200 52ms
+2026-12-10T09:32:53Z INFO [edge-lb] GET /catalog/search/1362 200 41ms
+2026-12-10T09:33:00Z WARN [search-api] query 430 took 2000ms (limit 800ms)
+2026-12-10T09:33:17Z WARN [cart-svc] request 249 took 2400ms (limit 500ms)
+2026-12-10T09:33:19Z INFO [acct-api] GET /static/app.js/8541 200 22ms
+2026-12-10T09:33:40Z INFO [acct-api] GET /account/profile/7992 200 38ms
+2026-12-10T09:33:47Z INFO [edge-lb] GET /catalog/search/2636 200 33ms
+2026-12-10T09:33:58Z INFO [edge-lb] GET /account/profile/9091 200 23ms
+2026-12-10T09:34:00Z WARN [search-api] query 378 took 1200ms (limit 800ms)
+2026-12-10T09:34:01Z WARN [cart-svc] request 671 took 4200ms (limit 500ms)
+2026-12-10T09:34:09Z INFO [edge-lb] GET /catalog/items/8773 200 44ms
+2026-12-10T09:34:48Z WARN [cart-svc] request 581 took 1600ms (limit 500ms)
+2026-12-10T09:34:54Z INFO [acct-api] GET /static/app.js/4791 200 37ms
+2026-12-10T09:35:02Z WARN [search-api] query 366 took 4000ms (limit 800ms)
+2026-12-10T09:35:13Z INFO [cart-svc] GET /health/1789 200 40ms
+2026-12-10T09:35:16Z INFO [cart-svc] GET /catalog/items/2943 200 52ms
+2026-12-10T09:35:19Z INFO [cart-svc] GET /catalog/items/4996 200 36ms
+2026-12-10T09:35:34Z WARN [cart-svc] request 604 took 4300ms (limit 500ms)
+2026-12-10T09:36:00Z WARN [search-api] query 739 took 3200ms (limit 800ms)
+2026-12-10T09:36:08Z INFO [edge-lb] GET /account/profile/5204 200 23ms
+2026-12-10T09:36:13Z INFO [edge-lb] GET /health/1900 200 40ms
+2026-12-10T09:36:17Z WARN [cart-svc] request 617 took 3800ms (limit 500ms)
+2026-12-10T09:36:39Z INFO [acct-api] GET /catalog/search/7105 200 14ms
+2026-12-10T09:36:46Z INFO [edge-lb] GET /account/profile/3374 200 43ms
+2026-12-10T09:36:59Z INFO [cart-svc] GET /static/app.js/7985 200 41ms
+2026-12-10T09:37:02Z WARN [cart-svc] request 546 took 1200ms (limit 500ms)
+2026-12-10T09:37:04Z WARN [search-api] query 500 took 3900ms (limit 800ms)
+2026-12-10T09:37:06Z INFO [edge-lb] GET /health/6796 200 23ms
+2026-12-10T09:37:06Z INFO [edge-lb] GET /health/1252 200 37ms
+2026-12-10T09:37:23Z INFO [acct-api] GET /health/8933 200 15ms
+2026-12-10T09:37:46Z WARN [cart-svc] request 849 took 3600ms (limit 500ms)
+2026-12-10T09:38:00Z WARN [search-api] query 266 took 2100ms (limit 800ms)
+2026-12-10T09:38:01Z INFO [acct-api] GET /health/2904 200 54ms
+2026-12-10T09:38:16Z INFO [edge-lb] GET /static/app.js/7954 200 37ms
+2026-12-10T09:38:31Z WARN [cart-svc] request 335 took 1400ms (limit 500ms)
+2026-12-10T09:38:32Z INFO [acct-api] GET /account/profile/8197 200 28ms
+2026-12-10T09:38:46Z INFO [edge-lb] GET /catalog/search/4435 200 49ms
+2026-12-10T09:38:52Z INFO [edge-lb] GET /catalog/search/9213 200 38ms
+2026-12-10T09:38:59Z INFO [edge-lb] GET /static/app.js/9517 200 21ms
+2026-12-10T09:39:00Z WARN [search-api] query 742 took 5100ms (limit 800ms)
+2026-12-10T09:39:15Z INFO [cart-svc] GET /catalog/search/4905 200 56ms
+2026-12-10T09:39:19Z WARN [cart-svc] request 302 took 800ms (limit 500ms)
+2026-12-10T09:39:32Z INFO [edge-lb] GET /account/profile/8099 200 44ms
+2026-12-10T09:39:32Z INFO [acct-api] GET /health/3847 200 49ms
+2026-12-10T09:39:38Z INFO [acct-api] GET /static/app.js/4874 200 38ms
+2026-12-10T09:40:00Z WARN [cart-svc] request 534 took 5300ms (limit 500ms)
+2026-12-10T09:40:03Z WARN [search-api] query 287 took 4700ms (limit 800ms)
+2026-12-10T09:40:05Z INFO [edge-lb] GET /health/1862 200 8ms
+2026-12-10T09:40:16Z INFO [cart-svc] GET /health/6187 200 31ms
+2026-12-10T09:40:43Z INFO [edge-lb] GET /health/3720 200 33ms
+2026-12-10T09:40:46Z WARN [cart-svc] request 434 took 2600ms (limit 500ms)
+2026-12-10T09:40:53Z INFO [acct-api] GET /static/app.js/9070 200 36ms
+2026-12-10T09:41:02Z WARN [search-api] query 461 took 2900ms (limit 800ms)
+2026-12-10T09:41:03Z INFO [cart-svc] GET /static/app.js/7926 200 12ms
+2026-12-10T09:41:22Z INFO [edge-lb] GET /static/app.js/9490 200 16ms
+2026-12-10T09:41:33Z INFO [cart-svc] GET /account/profile/1376 200 20ms
+2026-12-10T09:41:34Z WARN [cart-svc] request 330 took 2400ms (limit 500ms)
+2026-12-10T09:42:02Z WARN [search-api] query 962 took 4800ms (limit 800ms)
+2026-12-10T09:42:09Z INFO [cart-svc] GET /account/profile/4283 200 13ms
+2026-12-10T09:42:13Z INFO [cart-svc] GET /account/profile/8301 200 43ms
+2026-12-10T09:42:16Z WARN [cart-svc] request 127 took 5300ms (limit 500ms)
+2026-12-10T09:42:20Z INFO [cart-svc] GET /health/4881 200 31ms
+2026-12-10T09:42:38Z INFO [edge-lb] GET /health/7218 200 50ms
+2026-12-10T09:43:01Z WARN [cart-svc] request 391 took 5600ms (limit 500ms)
+2026-12-10T09:43:03Z WARN [search-api] query 702 took 3500ms (limit 800ms)
+2026-12-10T09:43:19Z INFO [acct-api] GET /account/profile/2847 200 10ms
+2026-12-10T09:43:46Z WARN [cart-svc] request 316 took 1300ms (limit 500ms)
+2026-12-10T09:43:47Z INFO [acct-api] GET /health/2773 200 44ms
+2026-12-10T09:43:56Z INFO [acct-api] GET /catalog/search/6772 200 13ms
+2026-12-10T09:44:03Z INFO [acct-api] GET /static/app.js/7597 200 59ms
+2026-12-10T09:44:03Z WARN [search-api] query 824 took 1100ms (limit 800ms)
+2026-12-10T09:44:06Z INFO [acct-api] GET /account/profile/4361 200 51ms
+2026-12-10T09:44:06Z INFO [cart-svc] GET /catalog/items/7126 200 13ms
+2026-12-10T09:44:14Z INFO [acct-api] GET /catalog/search/9704 200 57ms
+2026-12-10T09:44:20Z INFO [acct-api] GET /health/6006 200 56ms
+2026-12-10T09:44:31Z WARN [cart-svc] request 341 took 1000ms (limit 500ms)
+2026-12-10T09:44:43Z INFO [cart-svc] GET /catalog/search/4549 200 35ms
+2026-12-10T09:44:47Z INFO [edge-lb] GET /health/9147 200 53ms
+2026-12-10T09:45:03Z WARN [search-api] query 617 took 1800ms (limit 800ms)
+2026-12-10T09:45:11Z INFO [edge-lb] GET /catalog/search/5507 200 30ms
+2026-12-10T09:45:12Z INFO [cart-svc] GET /static/app.js/1468 200 29ms
+2026-12-10T09:45:18Z WARN [cart-svc] request 925 took 5300ms (limit 500ms)
+2026-12-10T09:45:22Z INFO [edge-lb] GET /account/profile/2580 200 39ms
+2026-12-10T09:45:40Z INFO [acct-api] GET /account/profile/7364 200 8ms
+2026-12-10T09:46:03Z WARN [cart-svc] request 549 took 4800ms (limit 500ms)
+2026-12-10T09:46:04Z WARN [search-api] query 220 took 500ms (limit 800ms)
+2026-12-10T09:46:10Z INFO [cart-svc] GET /static/app.js/7386 200 8ms
+2026-12-10T09:46:12Z INFO [edge-lb] GET /account/profile/7200 200 17ms
+2026-12-10T09:46:24Z INFO [cart-svc] GET /catalog/items/6381 200 21ms
+2026-12-10T09:46:26Z INFO [acct-api] GET /account/profile/3466 200 11ms
+2026-12-10T09:46:30Z INFO [edge-lb] GET /catalog/search/7017 200 15ms
+2026-12-10T09:46:30Z INFO [acct-api] GET /catalog/search/9304 200 32ms
+2026-12-10T09:46:43Z INFO [cart-svc] GET /static/app.js/2143 200 23ms
+2026-12-10T09:46:45Z WARN [cart-svc] request 452 took 1400ms (limit 500ms)
+2026-12-10T09:47:00Z INFO [acct-api] GET /account/profile/8201 200 33ms
+2026-12-10T09:47:01Z WARN [search-api] query 581 took 5400ms (limit 800ms)
+2026-12-10T09:47:22Z INFO [edge-lb] GET /static/app.js/7637 200 39ms
+2026-12-10T09:47:24Z INFO [acct-api] GET /catalog/items/8508 200 47ms
+2026-12-10T09:47:30Z WARN [cart-svc] request 770 took 5000ms (limit 500ms)
+2026-12-10T09:47:33Z INFO [edge-lb] GET /health/3043 200 50ms
+2026-12-10T09:48:00Z INFO [cart-svc] GET /static/app.js/9563 200 38ms
+2026-12-10T09:48:04Z WARN [search-api] query 799 took 5600ms (limit 800ms)
+2026-12-10T09:48:17Z WARN [cart-svc] request 416 took 1900ms (limit 500ms)
+2026-12-10T09:48:22Z INFO [edge-lb] GET /catalog/items/7352 200 59ms
+2026-12-10T09:48:29Z INFO [edge-lb] GET /catalog/search/8426 200 49ms
+2026-12-10T09:49:00Z WARN [search-api] query 972 took 2200ms (limit 800ms)
+2026-12-10T09:49:04Z WARN [cart-svc] request 425 took 700ms (limit 500ms)
+2026-12-10T09:49:23Z INFO [acct-api] GET /account/profile/9850 200 15ms
+2026-12-10T09:49:31Z INFO [acct-api] GET /static/app.js/1294 200 58ms
+2026-12-10T09:49:46Z WARN [cart-svc] request 796 took 2600ms (limit 500ms)
+2026-12-10T09:50:04Z WARN [search-api] query 697 took 1700ms (limit 800ms)
+2026-12-10T09:50:21Z INFO [edge-lb] GET /catalog/search/7949 200 16ms
+2026-12-10T09:50:22Z INFO [acct-api] GET /health/7705 200 19ms
+2026-12-10T09:50:22Z INFO [edge-lb] GET /catalog/search/7371 200 36ms
+2026-12-10T09:50:33Z WARN [cart-svc] request 569 took 1300ms (limit 500ms)
+2026-12-10T09:50:36Z INFO [edge-lb] GET /health/8535 200 39ms
+2026-12-10T09:50:38Z INFO [cart-svc] GET /catalog/search/1390 200 29ms
+2026-12-10T09:50:46Z INFO [cart-svc] GET /health/4729 200 52ms
+2026-12-10T09:51:02Z WARN [search-api] query 587 took 4100ms (limit 800ms)
+2026-12-10T09:51:17Z INFO [cart-svc] GET /account/profile/7042 200 22ms
+2026-12-10T09:51:18Z WARN [cart-svc] request 373 took 4200ms (limit 500ms)
+2026-12-10T09:51:22Z INFO [cart-svc] GET /catalog/items/2014 200 15ms
+2026-12-10T09:51:27Z INFO [cart-svc] GET /static/app.js/8104 200 11ms
+2026-12-10T09:51:30Z INFO [edge-lb] GET /catalog/search/6234 200 40ms
+2026-12-10T09:51:42Z INFO [acct-api] GET /account/profile/9821 200 16ms
+2026-12-10T09:51:42Z INFO [cart-svc] GET /static/app.js/3027 200 29ms
+2026-12-10T09:52:02Z WARN [cart-svc] request 891 took 600ms (limit 500ms)
+2026-12-10T09:52:03Z WARN [search-api] query 718 took 5100ms (limit 800ms)
+2026-12-10T09:52:22Z INFO [edge-lb] GET /catalog/items/3876 200 17ms
+2026-12-10T09:52:47Z WARN [cart-svc] request 174 took 1400ms (limit 500ms)
+2026-12-10T09:53:02Z WARN [search-api] query 731 took 1700ms (limit 800ms)
+2026-12-10T09:53:08Z INFO [acct-api] GET /account/profile/8529 200 44ms
+2026-12-10T09:53:26Z INFO [cart-svc] GET /catalog/search/6087 200 29ms
+2026-12-10T09:53:31Z WARN [cart-svc] request 689 took 3800ms (limit 500ms)
+2026-12-10T09:53:46Z INFO [cart-svc] GET /catalog/items/3098 200 26ms
+2026-12-10T09:54:03Z WARN [search-api] query 398 took 5200ms (limit 800ms)
+2026-12-10T09:54:08Z INFO [acct-api] GET /static/app.js/4628 200 17ms
+2026-12-10T09:54:17Z WARN [cart-svc] request 102 took 5800ms (limit 500ms)
+2026-12-10T09:54:27Z INFO [cart-svc] GET /account/profile/4660 200 54ms
+2026-12-10T09:54:31Z INFO [cart-svc] GET /health/4006 200 44ms
+2026-12-10T09:54:32Z INFO [acct-api] GET /catalog/search/7156 200 45ms
+2026-12-10T09:54:37Z INFO [edge-lb] GET /static/app.js/9279 200 22ms
+2026-12-10T09:54:59Z INFO [edge-lb] GET /static/app.js/1783 200 57ms
+2026-12-10T09:55:17Z INFO [edge-lb] GET /health/4564 200 30ms
+2026-12-10T09:56:05Z INFO [cart-svc] GET /catalog/items/8061 200 8ms
+2026-12-10T09:56:10Z INFO [cart-svc] GET /static/app.js/8880 200 10ms
+2026-12-10T09:56:43Z INFO [acct-api] GET /catalog/search/9533 200 9ms
+2026-12-10T09:56:56Z INFO [acct-api] GET /catalog/items/9112 200 30ms
+2026-12-10T09:57:15Z INFO [edge-lb] GET /catalog/items/4206 200 42ms
+2026-12-10T09:57:19Z INFO [acct-api] GET /account/profile/1418 200 43ms
+2026-12-10T09:57:20Z INFO [cart-svc] GET /account/profile/2512 200 12ms
+2026-12-10T09:57:23Z INFO [edge-lb] GET /static/app.js/9021 200 37ms
+2026-12-10T09:57:27Z INFO [edge-lb] GET /static/app.js/7079 200 41ms
+2026-12-10T09:57:46Z INFO [acct-api] GET /static/app.js/7403 200 14ms
+2026-12-10T09:57:49Z INFO [edge-lb] GET /catalog/search/8568 200 49ms
+2026-12-10T09:57:51Z INFO [acct-api] GET /static/app.js/6402 200 26ms
+2026-12-10T09:57:53Z INFO [acct-api] GET /catalog/search/3784 200 40ms
+2026-12-10T09:58:25Z INFO [edge-lb] GET /catalog/items/1108 200 13ms
+2026-12-10T09:59:19Z INFO [cart-svc] GET /static/app.js/4699 200 59ms
+2026-12-10T09:59:29Z INFO [edge-lb] GET /account/profile/2276 200 10ms
+2026-12-10T09:59:34Z INFO [edge-lb] GET /catalog/items/4791 200 25ms

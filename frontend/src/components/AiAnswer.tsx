@@ -102,12 +102,33 @@ function AiAnswer({ result, onOpenLog }: AiAnswerProps) {
 
           <SafetyNotices result={result} />
 
+          {/* Two separate questions: is there documentation, and do the logs fit the report. */}
           {!result.grounded && !blocked && (
             <p className="notice">
-              <strong>Insufficient evidence.</strong>{' '}
-              {patterns.length > 0
-                ? 'No runbook matched this question; only past log messages were found. Treat this as general guidance.'
-                : 'No runbook or log evidence matched this question. Treat this as general guidance.'}
+              {result.evidence_status?.logs.strength === 'strong' || result.evidence_status?.logs.strength === 'partial' ? (
+                <>
+                  <strong>No runbook matched this question.</strong> The logs do match the incident (
+                  {result.evidence_status.logs.strength} match), so the points below come from the logs, not from
+                  your documentation. Add a runbook to get documented steps.
+                </>
+              ) : patterns.length > 0 ? (
+                <>
+                  <strong>No runbook matched this question,</strong> and the log messages found are only loosely
+                  related. Treat this as general guidance.
+                </>
+              ) : (
+                <>
+                  <strong>Insufficient evidence.</strong> No runbook or log evidence matched this question. Treat this
+                  as general guidance.
+                </>
+              )}
+            </p>
+          )}
+
+          {result.grounding?.used === 'deterministic_fallback' && (
+            <p className="notice" role="status">
+              <strong>The generated answer was not used</strong> because {result.grounding.fallback_reason}. What you
+              see is the rule-based review of the same evidence.
             </p>
           )}
 
@@ -122,6 +143,14 @@ function AiAnswer({ result, onOpenLog }: AiAnswerProps) {
 
           {result.grounded && (
             <p className="grounding-status">Runbook excerpts were given to the model</p>
+          )}
+          {result.grounding && result.grounding.used === 'model' && result.grounding.citations > 0 && (
+            <p className="grounding-status">
+              Citation check: {result.grounding.invalid_citations.length === 0 ? 'every reference names a record that was provided' : `${result.grounding.invalid_citations.length} reference(s) named records that were not provided`}
+              {result.grounding.weakly_supported_count > 0 &&
+                `; ${result.grounding.weakly_supported_count} cited sentence(s) share few words with the record they cite`}
+              . This is a rough check, not proof that the answer is correct.
+            </p>
           )}
         </section>
       )}

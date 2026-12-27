@@ -155,12 +155,32 @@ describe('AI answer', () => {
   })
 
   it.each([
-    [[pattern], 'only past log messages were found'],
+    [[pattern], 'the log messages found are only loosely related'],
     [[], 'No runbook or log evidence matched'],
   ])('says when the evidence is insufficient', (patterns, text) => {
     show({ grounded: false, citations: [], historical_log_patterns: patterns, answer: 'Check things.' })
 
-    expect(screen.getByText(/Insufficient evidence/).parentElement).toHaveTextContent(text)
+    expect(screen.getByText(/No runbook matched|Insufficient evidence/).parentElement).toHaveTextContent(text)
+  })
+
+  it('does not call strong log evidence insufficient just because no runbook exists', () => {
+    show({
+      grounded: false, citations: [], historical_log_patterns: [pattern], answer: 'Check things.',
+      evidence_status: { runbooks: { available: false, excerpts_used: 0 }, logs: { strength: 'strong', records_used: 1 } },
+    })
+
+    expect(screen.queryByText(/Insufficient evidence/)).not.toBeInTheDocument()
+    expect(screen.getByText(/The logs do match the incident/)).toBeInTheDocument()
+  })
+
+  it('says when the generated answer was replaced by the rule-based review', () => {
+    show({
+      answer: 'What the logs show: ...',
+      grounding: { used: 'deterministic_fallback', fallback_reason: 'the answer cites records that were not in the evidence',
+        claims: 3, citations: 2, invalid_citations: ['L9'], uncited_factual_count: 0, weakly_supported_count: 0, supported_share: null, support_method: '' },
+    })
+
+    expect(screen.getByText(/The generated answer was not used/)).toBeInTheDocument()
   })
 
   it('renders model output as text, never as markup', () => {

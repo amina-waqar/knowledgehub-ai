@@ -13,7 +13,12 @@ function IncidentCard({ title, description, severity, status, onSelect }: Incide
   return (
     <button type="button" className="incident-row" onClick={onSelect}>
       <span className="incident-row-title">{title}</span>
-      {description && <span className="incident-row-description">{description}</span>}
+      {description && (
+        // Clamped to a few lines in the list; the full text is in the tooltip and on the incident page.
+        <span className="incident-row-description" title={description}>
+          {description}
+        </span>
+      )}
       <span className="incident-row-badges">
         {severity && (
           <span className={`badge ${severityTone(severity)}`}>

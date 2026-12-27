@@ -144,6 +144,23 @@ def build_runbook_context(chunks: list[dict]) -> tuple[list[dict], list[dict], i
     return records, citations, len(chunks) - len(citations)
 
 
+MAX_REPRESENTATIVES_SHOWN = 2
+
+
+def _context(pattern: dict) -> dict:
+    """Facts about a group the model may use, when the retrieval supplied them."""
+    context = {}
+    if pattern.get("first_timestamp"):
+        context["first_seen"] = pattern["first_timestamp"]
+    if pattern.get("window_occurrences"):
+        context["occurrences_in_suspected_window"] = pattern["window_occurrences"]
+    if pattern.get("services"):
+        context["services"] = pattern["services"][:5]
+    if pattern.get("related_via"):
+        context["seen_with"] = [one_line(label, 80) for label in pattern["related_via"][:3]]
+    return context
+
+
 def select_log_evidence(patterns: list[dict]) -> tuple[list[dict], list[dict]]:
     """
     The patterns that fit the budget, best first, exactly as the model sees
@@ -167,11 +184,18 @@ def select_log_evidence(patterns: list[dict]) -> tuple[list[dict], list[dict]]:
                 "occurrences": pattern["occurrence_count"],
                 "most_recent": pattern["latest_timestamp"],
                 "first_at_line": pattern.get("line_number"),
+                **_context(pattern),
                 "recorded_message": message,
             }
         )
+        # What the page may show passes the same guard as what the model reads.
+        shown = []
+        for representative in pattern.get("representatives", [])[:MAX_REPRESENTATIVES_SHOWN]:
+            text, cut, hidden = _guarded(representative["message"], MAX_LOG_MESSAGE_CHARS, rest_too=True)
+            shown.append({**representative, "message": text, "truncated": cut, "withheld": hidden})
+        extra = {"representatives": shown} if "representatives" in pattern else {}
         included.append(
-            {**pattern, "reference": reference, "message": message, "document_title": title,
+            {**pattern, **extra, "reference": reference, "message": message, "document_title": title,
              "truncated": truncated, "withheld": withheld}
         )
         used += len(message)

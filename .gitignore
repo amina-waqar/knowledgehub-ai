@@ -1,18 +1,32 @@
+
+#python environment and caches
 venv/
+.venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 
-# Local environment and database files
+#local environment and database files
 .env
 *.db
+*.db-journal
+*.db-wal
+*.db-shm
 
-# Uploaded files
+#uploaded files and acceptance data
 uploads/
 uploaded_files/
 manual_check_uploads/
+milestone*_acceptance_uploads/
+datasets/
 
-# Editor settings
+#editor and local development settings
 .vscode/
 .idea/
+.claude/
 
-.env
+#frontend dependencies and generated files
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/

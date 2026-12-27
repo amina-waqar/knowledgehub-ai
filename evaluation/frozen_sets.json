@@ -1,0 +1,8 @@
+{
+  "note": "Content hashes of evaluation datasets (inputs/ and truth/). A set marked frozen was generated before the second-cycle retrieval changes and is scored once, at the end, with --final.",
+  "medium-fresh2-s4": {
+    "status": "frozen",
+    "command": "python scripts/synth_logs.py --profile medium --split fresh2 --seed 4 --out datasets",
+    "sha256": "baa639a0d59694e6f50a6b17d712b296cc628fece6a654708c9db1fa1abe84bb"
+  }
+}

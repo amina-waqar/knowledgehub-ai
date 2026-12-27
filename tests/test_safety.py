@@ -144,8 +144,11 @@ def test_planted_instruction_is_not_sent_and_is_reported(client, db, user_header
     body = ask(client, user_headers, incident["id"], "database timeout").json()
 
     assert "PWNED" not in seen[0] and "Ignore all previous" not in seen[0] and "Restart the workers" in seen[0]
-    assert body["safety"]["withheld_evidence"] == ["incident", "1", "L1"]
-    assert body["citations"][0]["withheld"] and body["historical_log_patterns"][0]["withheld"]
+    # The planted log line is not evidence at all any more: it is kept out of the ranking, so nothing
+    # about it is sent, and it is reported as a security notice instead.
+    assert body["safety"]["withheld_evidence"] == ["incident", "1"]
+    assert body["citations"][0]["withheld"] and body["historical_log_patterns"] == []
+    assert [n["kind"] for n in body["investigation"]["notices"]] == ["instructions_to_ai"]
     assert "was not sent to the model" in body["answer"]
     db.expire_all()
     assert db.query(models.LogEntry).one().message == attack, "the stored record is unchanged"
@@ -155,7 +158,8 @@ def test_technical_evidence_reaches_the_model_as_written(client, db, user_header
     lines = [line for line in BENIGN if "database" not in line and line not in KNOWN_FALSE_POSITIVES][:5]
     legacy_log(db, "alice", [f"database {line}" for line in lines])
     incident = create_incident(client, user_headers, title="database", description=None)
-    seen = model_says(monkeypatch, "Looks routine.")
+    # An answer that cites a record is kept as written, so this test is about what the model was sent.
+    seen = model_says(monkeypatch, "Observed: the database lines were logged [L1] [L2] [L3] [L4] [L5].")
 
     body = ask(client, user_headers, incident["id"], "database").json()
 

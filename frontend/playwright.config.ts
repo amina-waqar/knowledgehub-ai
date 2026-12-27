@@ -3,7 +3,7 @@ import path from 'node:path'
 
 import { defineConfig, devices } from '@playwright/test'
 
-const PORT = 8765
+const PORT = Number(process.env.E2E_PORT ?? 8765)
 const python =
   process.env.E2E_PYTHON ??
   (process.platform === 'win32' ? 'venv\\Scripts\\python.exe' : 'venv/bin/python')
@@ -41,6 +41,11 @@ export default defineConfig({
       // Otherwise a value from the real .env would change who may upload.
       UPLOADS_REQUIRE_GLOBAL_ADMIN: 'false',
       USE_PGVECTOR: 'false',
+      // Registration is closed unless asked for, so the sign-up flow is tested with an explicit opt-in.
+      REGISTRATION_MODE: 'open',
+      // Many sign-ins come from one address during a run.
+      AUTH_RATE_LIMIT_ENABLED: 'false',
+      SEMANTIC_RETRIEVAL: 'false',
       HF_HUB_OFFLINE: '1',
       // Set explicitly so values from the real .env are never used.
       BOOTSTRAP_ADMIN_USERNAME: 'e2e_admin',

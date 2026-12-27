@@ -1,0 +1,95 @@
+{
+ "dataset": "stress-dev-s1",
+ "backend": "sqlite",
+ "events": null,
+ "calibration_ms": [
+  180.7,
+  149.1
+ ],
+ "ingest_seconds": 276.77,
+ "entries": 500953,
+ "templates": 99,
+ "statements_per_investigation": {
+  "min": 5,
+  "max": 11
+ },
+ "latency_ms": {
+  "investigate/text": {
+   "median": 1118.3,
+   "p95": 1761.5,
+   "max": 2033.9,
+   "n": 120
+  },
+  "investigate/timed": {
+   "median": 1252.1,
+   "p95": 2045.1,
+   "max": 2282.2,
+   "n": 120
+  },
+  "keyword": {
+   "median": 2501.3,
+   "p95": 4239.8,
+   "max": 4432.2,
+   "n": 240
+  }
+ },
+ "peak_memory_mb": 0.31,
+ "scanned": {
+  "groups": 99,
+  "truncated": false
+ },
+ "payload_bytes": {
+  "evidence": 6188,
+  "previous_patterns": 1742
+ },
+ "clusters_ms": {
+  "median": 411.9,
+  "p95": 412.7
+ },
+ "entries_by_template_ms": 41.1,
+ "plans": {
+  "SELECT incidents.id AS incidents_id, incidents.title AS incidents_title, incidents.description AS incidents_de": [
+   "2 | 0 | 0 | SEARCH incidents USING INTEGER PRIMARY KEY (rowid=?)"
+  ],
+  "SELECT DISTINCT log_entries.service  FROM log_entries  WHERE log_entries.workspace_id = ? AND log_entries.serv": [
+   "9 | 0 | 0 | SEARCH log_entries USING COVERING INDEX ix_log_entries_workspace_service (workspace_id=? AND service>?)"
+  ],
+  "SELECT log_entries.template_hash, log_entries.level, count(log_entries.id) AS matched, min(log_entries.timesta": [
+   "13 | 0 | 0 | SEARCH log_entries USING COVERING INDEX ix_log_entries_workspace_template (workspace_id=? AND template_hash>?)",
+   "68 | 0 | 0 | USE TEMP B-TREE FOR ORDER BY"
+  ],
+  "SELECT log_entries.id, log_entries.message  FROM log_entries  WHERE log_entries.workspace_id = ? AND log_entri": [
+   "3 | 0 | 0 | SEARCH log_entries USING INDEX ix_log_entries_workspace_service (workspace_id=?)"
+  ],
+  "SELECT log_entries.template_hash, log_entries.level, log_entries.service, log_entries.document_id, count(log_e": [
+   "7 | 0 | 0 | SEARCH log_entries USING INDEX ix_log_entries_workspace_template (workspace_id=? AND template_hash=?)",
+   "144 | 0 | 0 | USE TEMP B-TREE FOR GROUP BY"
+  ],
+  "SELECT log_entries.message, log_entries.level, documents.id AS document_id, documents.title AS document_title,": [
+   "13 | 0 | 0 | SEARCH log_entries USING INDEX ix_log_entries_workspace_service (workspace_id=?)",
+   "53 | 0 | 0 | SEARCH documents USING INTEGER PRIMARY KEY (rowid=?)",
+   "60 | 0 | 0 | USE TEMP B-TREE FOR GROUP BY"
+  ],
+  "SELECT anon_1.id, anon_1.timestamp, anon_1.service, anon_1.document_id, anon_1.line_number, anon_1.message, an": [
+   "2 | 0 | 0 | CO-ROUTINE anon_1",
+   "5 | 2 | 0 | CO-ROUTINE (subquery-3)",
+   "9 | 5 | 0 | SEARCH log_entries USING INDEX ix_log_entries_workspace_template (workspace_id=? AND template_hash=?)",
+   "58 | 5 | 0 | USE TEMP B-TREE FOR RIGHT PART OF ORDER BY",
+   "91 | 2 | 0 | SCAN (subquery-3)",
+   "155 | 0 | 0 | SCAN anon_1"
+  ],
+  "SELECT documents.id, documents.title  FROM documents  WHERE documents.workspace_id = ? AND documents.id IN (?)": [
+   "2 | 0 | 0 | SEARCH documents USING INTEGER PRIMARY KEY (rowid=?)"
+  ],
+  "SELECT log_entries.correlation_id, count(log_entries.id) AS count_1  FROM log_entries  WHERE log_entries.works": [
+   "6 | 0 | 0 | SEARCH log_entries USING COVERING INDEX ix_log_entries_workspace_correlation (workspace_id=? AND correlation_id=?)"
+  ],
+  "SELECT log_entries.id, log_entries.correlation_id, log_entries.template_hash, log_entries.level, log_entries.m": [
+   "4 | 0 | 0 | SEARCH log_entries USING INDEX ix_log_entries_workspace_timestamp (workspace_id=? AND timestamp>? AND timestamp<?)",
+   "29 | 0 | 0 | USE TEMP B-TREE FOR ORDER BY"
+  ],
+  "SELECT documents.id, documents.title  FROM documents  WHERE documents.workspace_id = ? AND documents.id IN (?,": [
+   "3 | 0 | 0 | SEARCH documents USING INDEX sqlite_autoindex_documents_2 (id=? AND workspace_id=? AND rowid=?)"
+  ]
+ }
+}

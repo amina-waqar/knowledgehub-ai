@@ -189,12 +189,22 @@ describe('documents', () => {
     )
   })
 
-  it('returns to the sign-in screen when the token has expired', async () => {
+  it('asks to sign in again over the page when the token has expired, without discarding the page', async () => {
     signedInApi((url) => (url === '/documents' ? { status: 401, body: { detail: 'Could not validate credentials' } } : undefined))
 
     await openDocuments()
 
-    expect(await screen.findByText('Your session has expired. Please sign in again.')).toBeInTheDocument()
+    expect(await screen.findByRole('dialog')).toHaveTextContent('Your session has ended')
+    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
+  })
+
+  it('leaving without signing in returns to the sign-in screen and removes the token', async () => {
+    signedInApi((url) => (url === '/documents' ? { status: 401, body: { detail: 'Could not validate credentials' } } : undefined))
+    await openDocuments()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Leave without signing in' }))
+
+    expect(await screen.findByText(/Sign in to return to where you were/)).toBeInTheDocument()
     expect(localStorage.getItem('token')).toBeNull()
   })
 
@@ -209,7 +219,7 @@ describe('documents', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Workspace' }))
 
-    expect(await screen.findByText('Your session has expired. Please sign in again.')).toBeInTheDocument()
+    expect(await screen.findByRole('dialog')).toHaveTextContent('Your session has ended')
   })
 
   it('drops a workspace the user was removed from', async () => {

@@ -1,0 +1,358 @@
+2026-12-10T09:00:20Z INFO [edge-lb] GET /health/7177 200 42ms
+2026-12-10T09:00:38Z INFO [cart-svc] GET /account/profile/5251 200 9ms
+2026-12-10T09:00:44Z INFO [cart-svc] GET /catalog/items/8617 200 19ms
+2026-12-10T09:00:44Z INFO [acct-api] GET /static/app.js/9762 200 10ms
+2026-12-10T09:00:44Z INFO [cart-svc] GET /catalog/items/5236 200 25ms
+2026-12-10T09:01:13Z INFO [acct-api] GET /static/app.js/6856 200 27ms
+2026-12-10T09:01:46Z INFO [acct-api] GET /catalog/search/2596 200 49ms
+2026-12-10T09:02:03Z INFO [acct-api] GET /static/app.js/1238 200 50ms
+2026-12-10T09:02:17Z INFO [cart-svc] GET /catalog/items/2226 200 12ms
+2026-12-10T09:02:32Z INFO [acct-api] GET /static/app.js/6604 200 34ms
+2026-12-10T09:02:33Z INFO [acct-api] GET /health/9434 200 38ms
+2026-12-10T09:02:47Z INFO [cart-svc] GET /catalog/search/3969 200 37ms
+2026-12-10T09:03:00Z INFO [acct-api] GET /health/7563 200 59ms
+2026-12-10T09:03:00Z INFO [nightly-janitor] removed 214 expired sessions in 1.2s
+2026-12-10T09:03:02Z INFO [cart-svc] GET /catalog/search/6597 200 13ms
+2026-12-10T09:03:12Z INFO [edge-lb] GET /catalog/items/8315 200 48ms
+2026-12-10T09:03:36Z INFO [edge-lb] GET /catalog/search/3921 200 21ms
+2026-12-10T09:04:41Z INFO [cart-svc] GET /catalog/search/4742 200 43ms
+2026-12-10T09:05:04Z INFO [acct-api] GET /catalog/items/4419 200 48ms
+2026-12-10T09:05:08Z INFO [cart-svc] GET /static/app.js/9947 200 55ms
+2026-12-10T09:05:17Z INFO [cart-svc] GET /catalog/items/6354 200 37ms
+2026-12-10T09:05:28Z INFO [cart-svc] GET /catalog/items/2893 200 34ms
+2026-12-10T09:05:34Z INFO [cart-svc] GET /account/profile/2726 200 13ms
+2026-12-10T09:05:43Z INFO [edge-lb] GET /health/9430 200 27ms
+2026-12-10T09:05:47Z INFO [acct-api] GET /static/app.js/4128 200 45ms
+2026-12-10T09:05:48Z INFO [cart-svc] GET /static/app.js/5557 200 43ms
+2026-12-10T09:05:59Z INFO [cart-svc] GET /account/profile/9797 200 24ms
+2026-12-10T09:06:17Z INFO [cart-svc] GET /account/profile/3267 200 29ms
+2026-12-10T09:07:05Z INFO [acct-api] GET /catalog/items/1634 200 24ms
+2026-12-10T09:07:22Z INFO [cart-svc] GET /catalog/search/5204 200 33ms
+2026-12-10T09:07:57Z INFO [edge-lb] GET /static/app.js/7893 200 8ms
+2026-12-10T09:08:03Z INFO [acct-api] GET /catalog/search/5036 200 14ms
+2026-12-10T09:08:47Z INFO [edge-lb] GET /catalog/search/8882 200 40ms
+2026-12-10T09:09:08Z INFO [acct-api] GET /catalog/search/3171 200 13ms
+2026-12-10T09:09:32Z INFO [acct-api] GET /static/app.js/8463 200 24ms
+2026-12-10T09:09:46Z INFO [acct-api] GET /health/4318 200 18ms
+2026-12-10T09:09:58Z INFO [acct-api] GET /catalog/search/3658 200 32ms
+2026-12-10T09:10:00Z INFO [edge-lb] GET /catalog/search/4023 200 21ms
+2026-12-10T09:10:28Z INFO [cart-svc] GET /health/6331 200 43ms
+2026-12-10T09:10:36Z INFO [cart-svc] GET /catalog/search/2021 200 9ms
+2026-12-10T09:10:49Z INFO [acct-api] GET /health/4220 200 32ms
+2026-12-10T09:10:52Z INFO [edge-lb] GET /static/app.js/4668 200 34ms
+2026-12-10T09:11:16Z INFO [edge-lb] GET /catalog/items/9397 200 28ms
+2026-12-10T09:11:23Z INFO [cart-svc] GET /catalog/items/9826 200 34ms
+2026-12-10T09:11:46Z INFO [acct-api] GET /catalog/search/5638 200 14ms
+2026-12-10T09:11:46Z INFO [acct-api] GET /account/profile/9982 200 38ms
+2026-12-10T09:12:05Z WARN [tls-watch] certificate for shop.example.invalid expires in 57 days
+2026-12-10T09:12:13Z INFO [cart-svc] GET /catalog/search/5462 200 42ms
+2026-12-10T09:12:47Z INFO [edge-lb] GET /static/app.js/2643 200 17ms
+2026-12-10T09:12:49Z INFO [acct-api] GET /static/app.js/4163 200 13ms
+2026-12-10T09:12:59Z INFO [cart-svc] GET /catalog/search/1492 200 28ms
+2026-12-10T09:13:01Z INFO [acct-api] GET /catalog/search/7868 200 32ms
+2026-12-10T09:13:26Z INFO [acct-api] GET /catalog/items/7173 200 44ms
+2026-12-10T09:13:29Z INFO [edge-lb] GET /catalog/search/6887 200 45ms
+2026-12-10T09:13:36Z INFO [edge-lb] GET /static/app.js/5194 200 53ms
+2026-12-10T09:13:43Z INFO [edge-lb] GET /static/app.js/9780 200 40ms
+2026-12-10T09:13:55Z INFO [cart-svc] GET /catalog/items/2133 200 34ms
+2026-12-10T09:14:07Z INFO [cart-svc] GET /catalog/search/2155 200 27ms
+2026-12-10T09:14:33Z INFO [edge-lb] GET /static/app.js/5231 200 57ms
+2026-12-10T09:14:34Z INFO [cart-svc] GET /catalog/search/1857 200 32ms
+2026-12-10T09:15:16Z INFO [cart-svc] GET /static/app.js/8825 200 56ms
+2026-12-10T09:15:17Z INFO [cart-svc] GET /static/app.js/4030 200 33ms
+2026-12-10T09:15:30Z INFO [cart-svc] GET /catalog/items/5654 200 54ms
+2026-12-10T09:15:40Z INFO [edge-lb] GET /health/5735 200 12ms
+2026-12-10T09:16:04Z INFO [acct-api] GET /health/8731 200 40ms
+2026-12-10T09:16:16Z INFO [cart-svc] GET /static/app.js/5210 200 46ms
+2026-12-10T09:16:35Z INFO [cart-svc] GET /catalog/items/7040 200 47ms
+2026-12-10T09:16:38Z INFO [edge-lb] GET /catalog/items/9574 200 59ms
+2026-12-10T09:16:43Z INFO [acct-api] GET /health/1700 200 18ms
+2026-12-10T09:17:06Z INFO [cart-svc] GET /catalog/search/9689 200 9ms
+2026-12-10T09:17:42Z INFO [cart-svc] GET /static/app.js/2589 200 34ms
+2026-12-10T09:18:25Z INFO [edge-lb] GET /health/5983 200 21ms
+2026-12-10T09:18:25Z INFO [edge-lb] GET /health/9649 200 38ms
+2026-12-10T09:18:44Z INFO [edge-lb] GET /catalog/items/4893 200 38ms
+2026-12-10T09:18:47Z INFO [cart-svc] GET /catalog/search/7782 200 48ms
+2026-12-10T09:18:53Z INFO [cart-svc] GET /catalog/search/2848 200 38ms
+2026-12-10T09:18:59Z INFO [acct-api] GET /catalog/items/2416 200 18ms
+2026-12-10T09:19:11Z INFO [cart-svc] GET /health/6803 200 49ms
+2026-12-10T09:19:14Z INFO [acct-api] GET /account/profile/9699 200 16ms
+2026-12-10T09:20:11Z INFO [edge-lb] GET /catalog/items/7926 200 45ms
+2026-12-10T09:20:14Z INFO [nightly-janitor] removed 187 expired sessions in 1.1s
+2026-12-10T09:20:24Z INFO [acct-api] GET /account/profile/4539 200 33ms
+2026-12-10T09:20:42Z INFO [acct-api] GET /catalog/search/2485 200 59ms
+2026-12-10T09:21:04Z INFO [cart-svc] GET /health/6884 200 25ms
+2026-12-10T09:21:10Z INFO [acct-api] GET /catalog/search/2338 200 27ms
+2026-12-10T09:21:13Z INFO [acct-api] GET /catalog/search/5087 200 20ms
+2026-12-10T09:21:14Z INFO [cart-svc] GET /account/profile/1248 200 56ms
+2026-12-10T09:21:19Z INFO [cart-svc] GET /account/profile/9690 200 38ms
+2026-12-10T09:21:30Z INFO [edge-lb] GET /catalog/search/4574 200 14ms
+2026-12-10T09:21:34Z INFO [edge-lb] GET /account/profile/7643 200 43ms
+2026-12-10T09:21:58Z INFO [acct-api] GET /catalog/search/5250 200 16ms
+2026-12-10T09:22:19Z INFO [edge-lb] GET /static/app.js/5105 200 48ms
+2026-12-10T09:23:03Z INFO [cart-svc] GET /account/profile/3239 200 39ms
+2026-12-10T09:23:16Z INFO [edge-lb] GET /account/profile/5579 200 55ms
+2026-12-10T09:23:16Z INFO [acct-api] GET /health/9855 200 34ms
+2026-12-10T09:24:10Z INFO [cart-svc] GET /catalog/search/6541 200 39ms
+2026-12-10T09:24:15Z INFO [edge-lb] GET /catalog/search/9172 200 39ms
+2026-12-10T09:24:25Z INFO [edge-lb] GET /account/profile/7003 200 28ms
+2026-12-10T09:24:32Z INFO [edge-lb] GET /account/profile/7640 200 46ms
+2026-12-10T09:25:21Z INFO [acct-api] GET /static/app.js/5039 200 34ms
+2026-12-10T09:25:39Z INFO [acct-api] GET /static/app.js/9672 200 18ms
+2026-12-10T09:26:01Z INFO [cart-svc] GET /health/4411 200 17ms
+2026-12-10T09:26:06Z INFO [acct-api] GET /static/app.js/1203 200 12ms
+2026-12-10T09:26:20Z INFO [cart-svc] GET /static/app.js/3770 200 42ms
+2026-12-10T09:26:23Z INFO [acct-api] GET /catalog/items/1276 200 8ms
+2026-12-10T09:27:00Z INFO [edge-lb] GET /health/7350 200 55ms
+2026-12-10T09:27:09Z INFO [edge-lb] GET /catalog/items/6230 200 59ms
+2026-12-10T09:27:16Z INFO [edge-lb] GET /health/5068 200 31ms
+2026-12-10T09:27:16Z INFO [edge-lb] GET /catalog/items/4562 200 59ms
+2026-12-10T09:27:39Z INFO [edge-lb] GET /static/app.js/4111 200 57ms
+2026-12-10T09:27:54Z INFO [cart-svc] GET /static/app.js/1864 200 55ms
+2026-12-10T09:28:12Z INFO [edge-lb] GET /health/9096 200 27ms
+2026-12-10T09:28:43Z INFO [cart-svc] GET /account/profile/9630 200 46ms
+2026-12-10T09:28:48Z INFO [cart-svc] GET /catalog/search/4611 200 56ms
+2026-12-10T09:29:00Z INFO [cart-svc] GET /health/5784 200 11ms
+2026-12-10T09:29:06Z INFO [cart-svc] GET /health/6809 200 21ms
+2026-12-10T09:29:24Z INFO [cart-svc] GET /catalog/search/4509 200 22ms
+2026-12-10T09:30:04Z INFO [acct-api] GET /health/4200 200 22ms
+2026-12-10T09:30:25Z INFO [edge-lb] GET /catalog/search/1990 200 19ms
+2026-12-10T09:30:52Z INFO [cart-svc] GET /health/8629 200 40ms
+2026-12-10T09:30:53Z INFO [edge-lb] GET /account/profile/2223 200 25ms
+2026-12-10T09:30:56Z INFO [acct-api] GET /catalog/search/8925 200 16ms
+2026-12-10T09:31:06Z INFO [edge-lb] GET /catalog/items/4336 200 30ms
+2026-12-10T09:31:43Z INFO [acct-api] GET /health/1398 200 31ms
+2026-12-10T09:32:00Z INFO [cart-svc] GET /catalog/items/1173 200 48ms
+2026-12-10T09:32:02Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 47 clients waiting
+2026-12-10T09:32:02Z ERROR [pay-bridge] charge attempt 907 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:32:11Z INFO [cart-svc] GET /account/profile/2881 200 49ms
+2026-12-10T09:32:21Z ERROR [pay-bridge] charge attempt 776 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:32:25Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 9 clients waiting
+2026-12-10T09:32:44Z ERROR [pay-bridge] charge attempt 118 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:32:51Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 47 clients waiting
+2026-12-10T09:32:56Z INFO [cart-svc] GET /health/2286 200 11ms
+2026-12-10T09:33:00Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 838)
+2026-12-10T09:33:01Z ERROR [orders-core] order 226 could not be saved: ledger unavailable
+2026-12-10T09:33:02Z ERROR [pay-bridge] charge attempt 293 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:33:05Z INFO [edge-lb] GET /static/app.js/5896 200 12ms
+2026-12-10T09:33:11Z INFO [cart-svc] GET /account/profile/1185 200 27ms
+2026-12-10T09:33:18Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 34 clients waiting
+2026-12-10T09:33:22Z ERROR [pay-bridge] charge attempt 766 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:33:31Z INFO [edge-lb] GET /account/profile/9520 200 54ms
+2026-12-10T09:33:31Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 512)
+2026-12-10T09:33:39Z INFO [cart-svc] GET /catalog/search/6565 200 38ms
+2026-12-10T09:33:40Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 33 clients waiting
+2026-12-10T09:33:40Z ERROR [pay-bridge] charge attempt 670 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:33:46Z INFO [edge-lb] GET /account/profile/5635 200 22ms
+2026-12-10T09:33:53Z INFO [acct-api] GET /account/profile/1664 200 12ms
+2026-12-10T09:34:01Z ERROR [pay-bridge] charge attempt 621 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:34:04Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 204)
+2026-12-10T09:34:04Z ERROR [orders-core] order 564 could not be saved: ledger unavailable
+2026-12-10T09:34:05Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 29 clients waiting
+2026-12-10T09:34:22Z ERROR [pay-bridge] charge attempt 944 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:34:27Z INFO [acct-api] GET /catalog/items/4202 200 32ms
+2026-12-10T09:34:31Z INFO [acct-api] GET /account/profile/9237 200 20ms
+2026-12-10T09:34:32Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 521)
+2026-12-10T09:34:33Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 23 clients waiting
+2026-12-10T09:34:44Z ERROR [pay-bridge] charge attempt 830 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:34:56Z INFO [edge-lb] GET /static/app.js/4050 200 36ms
+2026-12-10T09:34:59Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 34 clients waiting
+2026-12-10T09:35:02Z ERROR [pay-bridge] charge attempt 884 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:35:02Z ERROR [orders-core] order 349 could not be saved: ledger unavailable
+2026-12-10T09:35:04Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 876)
+2026-12-10T09:35:08Z INFO [acct-api] GET /static/app.js/4493 200 15ms
+2026-12-10T09:35:12Z INFO [edge-lb] GET /catalog/items/9915 200 44ms
+2026-12-10T09:35:15Z INFO [cart-svc] GET /health/8211 200 45ms
+2026-12-10T09:35:20Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 59 clients waiting
+2026-12-10T09:35:22Z ERROR [pay-bridge] charge attempt 661 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:35:29Z INFO [acct-api] GET /static/app.js/6167 200 47ms
+2026-12-10T09:35:32Z INFO [acct-api] GET /health/2632 200 36ms
+2026-12-10T09:35:32Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 597)
+2026-12-10T09:35:36Z INFO [cart-svc] GET /account/profile/8521 200 30ms
+2026-12-10T09:35:42Z ERROR [pay-bridge] charge attempt 726 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:35:46Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 14 clients waiting
+2026-12-10T09:35:50Z INFO [edge-lb] GET /account/profile/2779 200 34ms
+2026-12-10T09:36:02Z ERROR [orders-core] order 124 could not be saved: ledger unavailable
+2026-12-10T09:36:03Z INFO [cart-svc] GET /catalog/search/3036 200 36ms
+2026-12-10T09:36:03Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 944)
+2026-12-10T09:36:04Z ERROR [pay-bridge] charge attempt 245 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:36:09Z INFO [acct-api] GET /catalog/search/9895 200 45ms
+2026-12-10T09:36:12Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 29 clients waiting
+2026-12-10T09:36:21Z ERROR [pay-bridge] charge attempt 628 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:36:23Z INFO [cart-svc] GET /account/profile/3301 200 17ms
+2026-12-10T09:36:30Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 679)
+2026-12-10T09:36:32Z INFO [acct-api] GET /account/profile/2277 200 20ms
+2026-12-10T09:36:39Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 24 clients waiting
+2026-12-10T09:36:40Z INFO [cart-svc] GET /catalog/items/1757 200 56ms
+2026-12-10T09:36:41Z ERROR [pay-bridge] charge attempt 680 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:36:44Z INFO [acct-api] GET /catalog/search/9749 200 21ms
+2026-12-10T09:36:47Z INFO [edge-lb] GET /account/profile/8072 200 33ms
+2026-12-10T09:37:01Z ERROR [pay-bridge] charge attempt 895 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:37:01Z ERROR [orders-core] order 164 could not be saved: ledger unavailable
+2026-12-10T09:37:02Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 30 clients waiting
+2026-12-10T09:37:04Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 438)
+2026-12-10T09:37:05Z INFO [cart-svc] GET /catalog/search/4287 200 48ms
+2026-12-10T09:37:05Z INFO [edge-lb] GET /health/5974 200 58ms
+2026-12-10T09:37:06Z INFO [acct-api] GET /catalog/items/8077 200 44ms
+2026-12-10T09:37:11Z INFO [acct-api] GET /health/5472 200 39ms
+2026-12-10T09:37:19Z INFO [edge-lb] GET /account/profile/9936 200 29ms
+2026-12-10T09:37:21Z ERROR [pay-bridge] charge attempt 350 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:37:29Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 10 clients waiting
+2026-12-10T09:37:34Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 542)
+2026-12-10T09:37:35Z INFO [cart-svc] GET /catalog/search/7114 200 38ms
+2026-12-10T09:37:44Z ERROR [pay-bridge] charge attempt 527 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:37:52Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 17 clients waiting
+2026-12-10T09:38:00Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 428)
+2026-12-10T09:38:02Z ERROR [pay-bridge] charge attempt 437 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:38:03Z ERROR [orders-core] order 935 could not be saved: ledger unavailable
+2026-12-10T09:38:08Z INFO [acct-api] GET /account/profile/3692 200 40ms
+2026-12-10T09:38:18Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 12 clients waiting
+2026-12-10T09:38:22Z ERROR [pay-bridge] charge attempt 372 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:38:25Z INFO [edge-lb] GET /catalog/items/9045 200 52ms
+2026-12-10T09:38:26Z INFO [edge-lb] GET /catalog/items/7560 200 26ms
+2026-12-10T09:38:29Z INFO [acct-api] GET /account/profile/7393 200 17ms
+2026-12-10T09:38:32Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 842)
+2026-12-10T09:38:40Z ERROR [pay-bridge] charge attempt 563 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:38:42Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 22 clients waiting
+2026-12-10T09:38:52Z INFO [edge-lb] GET /catalog/search/9733 200 32ms
+2026-12-10T09:39:01Z ERROR [pay-bridge] charge attempt 344 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:39:03Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 849)
+2026-12-10T09:39:03Z ERROR [orders-core] order 244 could not be saved: ledger unavailable
+2026-12-10T09:39:09Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 51 clients waiting
+2026-12-10T09:39:24Z ERROR [pay-bridge] charge attempt 659 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:39:32Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 57 clients waiting
+2026-12-10T09:39:34Z INFO [acct-api] GET /catalog/items/3202 200 37ms
+2026-12-10T09:39:34Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 429)
+2026-12-10T09:39:38Z INFO [cart-svc] GET /catalog/items/8569 200 13ms
+2026-12-10T09:39:39Z INFO [cart-svc] GET /static/app.js/8217 200 42ms
+2026-12-10T09:39:40Z ERROR [pay-bridge] charge attempt 673 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:39:48Z INFO [edge-lb] GET /account/profile/4438 200 16ms
+2026-12-10T09:39:52Z INFO [cart-svc] GET /static/app.js/1595 200 14ms
+2026-12-10T09:39:58Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 11 clients waiting
+2026-12-10T09:40:01Z ERROR [pay-bridge] charge attempt 863 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:40:02Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 707)
+2026-12-10T09:40:04Z ERROR [orders-core] order 336 could not be saved: ledger unavailable
+2026-12-10T09:40:21Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 11 clients waiting
+2026-12-10T09:40:22Z ERROR [pay-bridge] charge attempt 715 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:40:31Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 227)
+2026-12-10T09:40:40Z ERROR [pay-bridge] charge attempt 944 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:40:46Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 45 clients waiting
+2026-12-10T09:41:01Z INFO [acct-api] GET /account/profile/1217 200 52ms
+2026-12-10T09:41:02Z INFO [edge-lb] GET /catalog/items/8879 200 22ms
+2026-12-10T09:41:02Z ERROR [pay-bridge] charge attempt 801 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:41:02Z ERROR [orders-core] order 131 could not be saved: ledger unavailable
+2026-12-10T09:41:03Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 348)
+2026-12-10T09:41:11Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 17 clients waiting
+2026-12-10T09:41:21Z ERROR [pay-bridge] charge attempt 876 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:41:22Z INFO [edge-lb] GET /catalog/search/7812 200 57ms
+2026-12-10T09:41:33Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 153)
+2026-12-10T09:41:37Z INFO [acct-api] GET /health/4113 200 25ms
+2026-12-10T09:41:38Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 58 clients waiting
+2026-12-10T09:41:39Z INFO [cart-svc] GET /account/profile/5854 200 12ms
+2026-12-10T09:41:42Z ERROR [pay-bridge] charge attempt 950 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:41:43Z INFO [cart-svc] GET /health/1959 200 39ms
+2026-12-10T09:42:00Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 638)
+2026-12-10T09:42:01Z ERROR [pay-bridge] charge attempt 711 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:42:02Z ERROR [orders-core] order 415 could not be saved: ledger unavailable
+2026-12-10T09:42:03Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 50 clients waiting
+2026-12-10T09:42:10Z INFO [edge-lb] GET /catalog/items/5263 200 52ms
+2026-12-10T09:42:20Z ERROR [pay-bridge] charge attempt 565 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:42:25Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 19 clients waiting
+2026-12-10T09:42:33Z INFO [edge-lb] GET /catalog/items/2678 200 42ms
+2026-12-10T09:42:34Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 413)
+2026-12-10T09:42:35Z INFO [cart-svc] GET /catalog/items/4802 200 50ms
+2026-12-10T09:42:43Z ERROR [pay-bridge] charge attempt 284 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:42:50Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 12 clients waiting
+2026-12-10T09:42:58Z INFO [cart-svc] GET /catalog/search/5420 200 13ms
+2026-12-10T09:43:01Z ERROR [pay-bridge] charge attempt 415 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:43:03Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 341)
+2026-12-10T09:43:03Z ERROR [orders-core] order 246 could not be saved: ledger unavailable
+2026-12-10T09:43:18Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 54 clients waiting
+2026-12-10T09:43:23Z ERROR [pay-bridge] charge attempt 729 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:43:29Z INFO [acct-api] GET /health/5366 200 42ms
+2026-12-10T09:43:32Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 987)
+2026-12-10T09:43:39Z INFO [cart-svc] GET /health/7873 200 57ms
+2026-12-10T09:43:40Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 57 clients waiting
+2026-12-10T09:43:40Z ERROR [pay-bridge] charge attempt 262 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:43:42Z INFO [edge-lb] GET /account/profile/9188 200 50ms
+2026-12-10T09:43:48Z INFO [edge-lb] GET /catalog/items/4494 200 32ms
+2026-12-10T09:44:03Z ERROR [pay-bridge] charge attempt 579 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:44:03Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 677)
+2026-12-10T09:44:03Z ERROR [orders-core] order 311 could not be saved: ledger unavailable
+2026-12-10T09:44:08Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 13 clients waiting
+2026-12-10T09:44:21Z ERROR [pay-bridge] charge attempt 640 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:44:27Z INFO [acct-api] GET /catalog/search/2621 200 59ms
+2026-12-10T09:44:31Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 14 clients waiting
+2026-12-10T09:44:31Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 327)
+2026-12-10T09:44:33Z INFO [cart-svc] GET /health/6621 200 28ms
+2026-12-10T09:44:34Z INFO [acct-api] GET /catalog/search/1647 200 11ms
+2026-12-10T09:44:36Z INFO [cart-svc] GET /health/2214 200 21ms
+2026-12-10T09:44:40Z ERROR [pay-bridge] charge attempt 683 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:44:43Z INFO [acct-api] GET /account/profile/5645 200 53ms
+2026-12-10T09:44:50Z INFO [acct-api] GET /health/3299 200 10ms
+2026-12-10T09:44:58Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 26 clients waiting
+2026-12-10T09:45:01Z ERROR [pay-bridge] charge attempt 444 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:45:03Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 680)
+2026-12-10T09:45:04Z INFO [cart-svc] GET /health/2514 200 22ms
+2026-12-10T09:45:21Z ERROR [pay-bridge] charge attempt 369 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:45:23Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 5 clients waiting
+2026-12-10T09:45:30Z WARN [edge-lb] upstream /checkout/pay answered 504 in 5003ms (request 200)
+2026-12-10T09:45:44Z ERROR [pay-bridge] charge attempt 440 failed: timed out acquiring a ledger connection after 5000ms
+2026-12-10T09:45:48Z ERROR [ledger-pg] remaining connection slots are reserved; pool 100/100 in use, 49 clients waiting
+2026-12-10T09:46:33Z INFO [cart-svc] GET /health/4086 200 40ms
+2026-12-10T09:46:35Z INFO [edge-lb] GET /account/profile/6919 200 53ms
+2026-12-10T09:46:41Z INFO [edge-lb] GET /catalog/search/6257 200 32ms
+2026-12-10T09:46:46Z INFO [cart-svc] GET /static/app.js/2272 200 58ms
+2026-12-10T09:46:46Z INFO [edge-lb] GET /catalog/items/2573 200 44ms
+2026-12-10T09:47:02Z INFO [cart-svc] GET /catalog/items/4627 200 41ms
+2026-12-10T09:47:20Z INFO [cart-svc] GET /catalog/items/7490 200 49ms
+2026-12-10T09:47:21Z INFO [acct-api] GET /static/app.js/2357 200 45ms
+2026-12-10T09:47:36Z INFO [acct-api] GET /health/9198 200 56ms
+2026-12-10T09:47:40Z INFO [acct-api] GET /catalog/items/9146 200 50ms
+2026-12-10T09:48:13Z INFO [acct-api] GET /catalog/items/1825 200 34ms
+2026-12-10T09:48:23Z INFO [edge-lb] GET /static/app.js/7877 200 44ms
+2026-12-10T09:48:25Z INFO [cart-svc] GET /static/app.js/5574 200 41ms
+2026-12-10T09:48:28Z INFO [cart-svc] GET /catalog/items/2801 200 34ms
+2026-12-10T09:49:02Z INFO [acct-api] GET /catalog/items/6709 200 13ms
+2026-12-10T09:49:18Z INFO [cart-svc] GET /static/app.js/3128 200 37ms
+2026-12-10T09:49:20Z INFO [edge-lb] GET /static/app.js/3365 200 46ms
+2026-12-10T09:49:42Z INFO [acct-api] GET /account/profile/7364 200 52ms
+2026-12-10T09:49:52Z INFO [edge-lb] GET /account/profile/6224 200 12ms
+2026-12-10T09:49:53Z INFO [acct-api] GET /health/3011 200 47ms
+2026-12-10T09:50:26Z INFO [acct-api] GET /health/3580 200 8ms
+2026-12-10T09:50:43Z INFO [edge-lb] GET /catalog/search/7645 200 29ms
+2026-12-10T09:50:46Z INFO [cart-svc] GET /health/3244 200 54ms
+2026-12-10T09:50:50Z INFO [edge-lb] GET /catalog/search/2218 200 36ms
+2026-12-10T09:51:01Z INFO [edge-lb] GET /account/profile/7391 200 31ms
+2026-12-10T09:51:02Z INFO [edge-lb] GET /account/profile/1440 200 57ms
+2026-12-10T09:51:25Z INFO [edge-lb] GET /catalog/search/4109 200 40ms
+2026-12-10T09:51:27Z INFO [cart-svc] GET /account/profile/8240 200 23ms
+2026-12-10T09:51:48Z INFO [acct-api] GET /catalog/search/8006 200 31ms
+2026-12-10T09:51:48Z INFO [edge-lb] GET /static/app.js/5611 200 22ms
+2026-12-10T09:52:00Z INFO [edge-lb] GET /static/app.js/1373 200 47ms
+2026-12-10T09:52:09Z ERROR [acct-api] request 4417 rejected: malformed cookie header
+2026-12-10T09:52:26Z INFO [edge-lb] GET /account/profile/8986 200 21ms
+2026-12-10T09:53:11Z INFO [edge-lb] GET /catalog/items/1583 200 17ms
+2026-12-10T09:53:20Z INFO [edge-lb] GET /static/app.js/4414 200 42ms
+2026-12-10T09:54:02Z INFO [acct-api] GET /health/1313 200 16ms
+2026-12-10T09:54:29Z INFO [acct-api] GET /static/app.js/9643 200 57ms
+2026-12-10T09:54:38Z INFO [edge-lb] GET /static/app.js/5410 200 38ms
+2026-12-10T09:54:48Z INFO [edge-lb] GET /catalog/items/8898 200 9ms
+2026-12-10T09:54:49Z INFO [cart-svc] GET /account/profile/8508 200 22ms
+2026-12-10T09:55:14Z INFO [edge-lb] GET /catalog/items/8027 200 19ms
+2026-12-10T09:55:14Z INFO [cart-svc] GET /health/4492 200 35ms
+2026-12-10T09:55:15Z INFO [cart-svc] GET /catalog/items/1739 200 18ms
+2026-12-10T09:55:19Z INFO [cart-svc] GET /account/profile/3967 200 46ms
+2026-12-10T09:56:04Z INFO [edge-lb] GET /catalog/search/3103 200 30ms
+2026-12-10T09:56:24Z INFO [cart-svc] GET /account/profile/1063 200 13ms
+2026-12-10T09:56:33Z INFO [cart-svc] GET /account/profile/1395 200 51ms
+2026-12-10T09:56:38Z INFO [edge-lb] GET /account/profile/4889 200 58ms
+2026-12-10T09:56:46Z INFO [edge-lb] GET /health/2034 200 10ms
+2026-12-10T09:57:05Z INFO [edge-lb] GET /health/3904 200 13ms
+2026-12-10T09:57:21Z INFO [cart-svc] GET /catalog/items/5161 200 56ms
+2026-12-10T09:57:35Z INFO [cart-svc] GET /health/5202 200 50ms
+2026-12-10T09:58:15Z INFO [cart-svc] GET /account/profile/8942 200 29ms
+2026-12-10T09:58:22Z INFO [edge-lb] GET /health/4111 200 59ms
+2026-12-10T09:58:29Z INFO [acct-api] GET /catalog/search/4811 200 48ms
+2026-12-10T09:59:09Z INFO [acct-api] GET /static/app.js/3995 200 17ms
+2026-12-10T09:59:35Z INFO [acct-api] GET /health/1679 200 53ms

@@ -1,0 +1,39 @@
+{
+ "dataset": "medium-dev-s1",
+ "entries": 10020,
+ "incidents": 12,
+ "ingestion_s": 2.7,
+ "ingestion_entries_per_s": 3662,
+ "working_set_mb": {
+  "after_ingestion": 357,
+  "after_model_load": 430,
+  "after_semantic": 491
+ },
+ "off": {
+  "label": "semantic off",
+  "n": 12,
+  "median_ms": 34,
+  "mean_ms": 43,
+  "max_ms": 118,
+  "first_ms": 41
+ },
+ "model_load_s": 3.4,
+ "cold": {
+  "label": "semantic on, empty cache (first pass; later incidents reuse what earlier ones embedded)",
+  "n": 12,
+  "median_ms": 56,
+  "mean_ms": 96,
+  "max_ms": 544,
+  "first_ms": 544
+ },
+ "cache_entries": 61,
+ "cache_mb_float32": 0.09,
+ "warm": {
+  "label": "semantic on, filled cache",
+  "n": 12,
+  "median_ms": 53,
+  "mean_ms": 51,
+  "max_ms": 61,
+  "first_ms": 43
+ }
+}

@@ -37,6 +37,9 @@ async function noPageOverflow(page: Page, label: string) {
     for (const element of document.querySelectorAll('body *')) {
       const box = element.getBoundingClientRect()
       if (box.width === 0 || box.right <= limit + 1) continue
+      // Contents of a closed disclosure are not displayed (the browser skips their layout).
+      const closed = element.closest('details:not([open])')
+      if (closed && !element.closest('summary') && element !== closed) continue
       let scrolls = false
       for (let parent = element.parentElement; parent; parent = parent.parentElement) {
         const overflow = getComputedStyle(parent).overflowX
@@ -174,6 +177,7 @@ test('no screen overflows the window at any width', async ({ page, browser, requ
     await capture(page, width, 'incidents')
 
     await page.getByText(incidentTitle).click()
+    await expect(page.getByRole('region', { name: 'What we found in your logs' })).toBeVisible()
     await page.getByLabel('Ask a question about this incident').fill('Why are there database timeouts?')
     await page.getByRole('button', { name: 'Ask AI' }).click()
     await expect(page.getByRole('heading', { name: 'AI-generated recommendation' })).toBeVisible()
@@ -197,7 +201,7 @@ test('no screen overflows the window at any width', async ({ page, browser, requ
     await expect(page.getByText('Showing 1–')).toBeVisible()
     await page.getByRole('checkbox', { name: 'Load raw lines' }).check()
     await page.getByText('Ingestion details').click()
-    await page.getByText('Most frequent messages').click()
+    await page.getByText('Recurring problems').click()
     await expect(page.getByText('Raw line', { exact: true }).first()).toBeVisible()
     await capture(page, width, 'log-explorer')
     await columnPlacement(page, width, 'log-explorer', false)

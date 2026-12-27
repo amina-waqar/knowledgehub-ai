@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { messageOf, type ApiClient } from '../api'
+import GettingStarted from '../components/GettingStarted'
 import IncidentCard from '../components/IncidentCard'
 import { useApiData } from '../hooks/useApiData'
 import type { Incident, IncidentListResponse } from '../types/Incident'
@@ -9,15 +10,18 @@ import IncidentDetail from './IncidentDetail'
 type IncidentsPageProps = {
   client: ApiClient
   canEdit: boolean
+  onGoToDocuments?: () => void
 }
 
-function IncidentsPage({ client, canEdit }: IncidentsPageProps) {
+function IncidentsPage({ client, canEdit, onGoToDocuments }: IncidentsPageProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const list = useApiData<IncidentListResponse>(client, selectedId === null ? '/incidents' : null)
 
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [severity, setSeverity] = useState('medium')
+  const [startedAt, setStartedAt] = useState('')
+  const [area, setArea] = useState('')
   const [isCreating, setIsCreating] = useState(false)
   const [createError, setCreateError] = useState('')
 
@@ -36,14 +40,19 @@ function IncidentsPage({ client, canEdit }: IncidentsPageProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           title: title.trim(),
-          description: description.trim(),
+          // The affected area, if given, is part of the description so it also guides the search.
+          description: [description.trim(), area.trim() && `Affected area: ${area.trim()}`].filter(Boolean).join('\n'),
           severity,
           status: 'open',
+          // The browser's own time zone; the server stores it as an exact moment.
+          ...(startedAt ? { started_at: new Date(startedAt).toISOString() } : {}),
         }),
       })
       setTitle('')
       setDescription('')
       setSeverity('medium')
+      setStartedAt('')
+      setArea('')
       setSelectedId(created.id)
     } catch (error) {
       setCreateError(messageOf(error))
@@ -77,6 +86,14 @@ function IncidentsPage({ client, canEdit }: IncidentsPageProps) {
           Select an incident to investigate it against your runbooks and logs.
         </p>
       </header>
+
+      {incidents.length === 0 && !list.isLoading && !list.error && (
+        <GettingStarted
+          canEdit={canEdit}
+          onGoToDocuments={() => onGoToDocuments?.()}
+          onStartIncident={() => document.getElementById('incident-title')?.focus()}
+        />
+      )}
 
       {!canEdit ? (
         <p className="workspace-note">You have view-only access to this workspace.</p>
@@ -125,11 +142,41 @@ function IncidentsPage({ client, canEdit }: IncidentsPageProps) {
               id="incident-description"
               className="textarea"
               rows={3}
-              placeholder="Describe what is happening..."
+              placeholder="Describe what people see, for example: customers cannot pay and the page keeps spinning."
               value={description}
               onChange={(event) => setDescription(event.target.value)}
             />
           </div>
+
+          <details className="disclosure">
+            <summary>More details (optional)</summary>
+            <div className="disclosure-body">
+              <div className="field">
+                <label htmlFor="incident-area">Which part is affected? (optional)</label>
+                <input
+                  id="incident-area"
+                  className="input"
+                  type="text"
+                  placeholder="e.g. checkout, login, reports, or a service name"
+                  value={area}
+                  onChange={(event) => setArea(event.target.value)}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="incident-started-at">When did it start? (optional)</label>
+                <input
+                  id="incident-started-at"
+                  className="input"
+                  type="datetime-local"
+                  value={startedAt}
+                  onChange={(event) => setStartedAt(event.target.value)}
+                />
+                <p className="section-note">
+                  In your time zone. It narrows which logs are searched and improves the results.
+                </p>
+              </div>
+            </div>
+          </details>
 
           {createError && <p className="error-message">{createError}</p>}
 

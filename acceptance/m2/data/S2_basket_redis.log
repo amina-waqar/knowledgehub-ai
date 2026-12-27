@@ -1,0 +1,367 @@
+2026-12-10T09:00:22Z INFO [edge-lb] GET /catalog/items/9567 200 42ms
+2026-12-10T09:00:29Z INFO [cart-svc] GET /catalog/search/4744 200 39ms
+2026-12-10T09:00:35Z INFO [edge-lb] GET /health/1655 200 47ms
+2026-12-10T09:00:51Z INFO [edge-lb] GET /catalog/search/4744 200 38ms
+2026-12-10T09:01:37Z INFO [acct-api] GET /account/profile/5578 200 15ms
+2026-12-10T09:01:39Z INFO [acct-api] GET /account/profile/2190 200 51ms
+2026-12-10T09:01:44Z INFO [edge-lb] GET /account/profile/1174 200 14ms
+2026-12-10T09:02:20Z INFO [cart-svc] GET /health/9950 200 14ms
+2026-12-10T09:02:49Z INFO [edge-lb] GET /static/app.js/9526 200 20ms
+2026-12-10T09:02:54Z INFO [edge-lb] GET /catalog/items/3802 200 18ms
+2026-12-10T09:03:51Z INFO [edge-lb] GET /catalog/items/5088 200 15ms
+2026-12-10T09:03:52Z INFO [cart-svc] GET /health/6591 200 23ms
+2026-12-10T09:03:55Z INFO [acct-api] GET /catalog/items/9415 200 23ms
+2026-12-10T09:04:04Z INFO [edge-lb] GET /static/app.js/3209 200 57ms
+2026-12-10T09:04:08Z INFO [edge-lb] GET /health/4657 200 35ms
+2026-12-10T09:04:36Z INFO [cart-svc] GET /catalog/items/8849 200 59ms
+2026-12-10T09:05:18Z INFO [cart-svc] GET /health/9552 200 43ms
+2026-12-10T09:05:27Z INFO [cart-svc] GET /catalog/items/5355 200 24ms
+2026-12-10T09:05:38Z INFO [cart-svc] GET /catalog/search/5285 200 31ms
+2026-12-10T09:06:41Z INFO [acct-api] GET /health/1101 200 16ms
+2026-12-10T09:06:42Z INFO [cart-svc] GET /account/profile/4095 200 25ms
+2026-12-10T09:06:49Z INFO [acct-api] GET /catalog/items/8732 200 35ms
+2026-12-10T09:06:53Z INFO [cart-svc] GET /catalog/search/3466 200 36ms
+2026-12-10T09:06:54Z INFO [cart-svc] GET /account/profile/3681 200 13ms
+2026-12-10T09:07:03Z INFO [acct-api] GET /catalog/search/5202 200 34ms
+2026-12-10T09:07:25Z INFO [cart-svc] GET /catalog/items/6369 200 22ms
+2026-12-10T09:07:55Z INFO [acct-api] GET /account/profile/9954 200 17ms
+2026-12-10T09:07:58Z INFO [edge-lb] GET /health/6034 200 18ms
+2026-12-10T09:08:21Z INFO [acct-api] GET /static/app.js/3239 200 25ms
+2026-12-10T09:08:25Z INFO [edge-lb] GET /catalog/items/2881 200 12ms
+2026-12-10T09:08:30Z INFO [acct-api] GET /catalog/search/9753 200 52ms
+2026-12-10T09:08:39Z INFO [acct-api] GET /health/8214 200 25ms
+2026-12-10T09:08:56Z INFO [cart-svc] GET /catalog/items/6391 200 8ms
+2026-12-10T09:09:12Z INFO [acct-api] GET /health/3763 200 38ms
+2026-12-10T09:09:21Z INFO [cart-svc] GET /catalog/search/9147 200 35ms
+2026-12-10T09:09:40Z INFO [cart-svc] GET /catalog/items/6119 200 52ms
+2026-12-10T09:09:44Z INFO [cart-svc] GET /static/app.js/1177 200 38ms
+2026-12-10T09:10:07Z INFO [acct-api] GET /catalog/search/5248 200 10ms
+2026-12-10T09:11:04Z INFO [edge-lb] GET /account/profile/4444 200 44ms
+2026-12-10T09:11:11Z INFO [acct-api] GET /health/4316 200 37ms
+2026-12-10T09:11:26Z INFO [cart-svc] GET /catalog/search/9983 200 22ms
+2026-12-10T09:11:32Z INFO [acct-api] GET /static/app.js/2583 200 35ms
+2026-12-10T09:11:37Z INFO [edge-lb] GET /catalog/search/8816 200 59ms
+2026-12-10T09:11:44Z INFO [edge-lb] GET /static/app.js/3878 200 42ms
+2026-12-10T09:12:05Z WARN [tls-watch] certificate for shop.example.invalid expires in 57 days
+2026-12-10T09:12:09Z INFO [edge-lb] GET /catalog/items/5485 200 35ms
+2026-12-10T09:12:13Z INFO [edge-lb] GET /health/3360 200 42ms
+2026-12-10T09:12:16Z INFO [edge-lb] GET /static/app.js/6990 200 9ms
+2026-12-10T09:12:28Z INFO [cart-svc] GET /catalog/search/4360 200 15ms
+2026-12-10T09:13:21Z INFO [edge-lb] GET /health/2019 200 15ms
+2026-12-10T09:13:25Z INFO [cart-svc] GET /health/1123 200 57ms
+2026-12-10T09:13:26Z INFO [edge-lb] GET /account/profile/4113 200 57ms
+2026-12-10T09:13:35Z INFO [cart-svc] GET /health/6693 200 48ms
+2026-12-10T09:14:10Z INFO [acct-api] GET /catalog/items/8190 200 53ms
+2026-12-10T09:14:15Z INFO [cart-svc] GET /account/profile/5618 200 38ms
+2026-12-10T09:14:16Z INFO [cart-svc] GET /static/app.js/8269 200 19ms
+2026-12-10T09:14:23Z INFO [acct-api] GET /catalog/items/7220 200 39ms
+2026-12-10T09:15:09Z INFO [cart-svc] GET /static/app.js/1712 200 21ms
+2026-12-10T09:15:40Z INFO [cart-svc] GET /health/9228 200 39ms
+2026-12-10T09:15:49Z INFO [edge-lb] GET /catalog/items/7931 200 59ms
+2026-12-10T09:16:02Z INFO [cart-svc] GET /account/profile/6952 200 40ms
+2026-12-10T09:16:30Z INFO [acct-api] GET /static/app.js/2428 200 46ms
+2026-12-10T09:17:04Z INFO [edge-lb] GET /catalog/items/7436 200 43ms
+2026-12-10T09:17:12Z INFO [edge-lb] GET /account/profile/7856 200 15ms
+2026-12-10T09:18:16Z INFO [edge-lb] GET /catalog/items/8164 200 31ms
+2026-12-10T09:18:17Z INFO [acct-api] GET /health/1867 200 55ms
+2026-12-10T09:18:33Z INFO [cart-svc] GET /health/1485 200 46ms
+2026-12-10T09:18:38Z INFO [acct-api] GET /catalog/search/4918 200 41ms
+2026-12-10T09:18:42Z INFO [acct-api] GET /static/app.js/4729 200 8ms
+2026-12-10T09:18:42Z INFO [acct-api] GET /catalog/items/4475 200 19ms
+2026-12-10T09:18:52Z INFO [acct-api] GET /static/app.js/6639 200 48ms
+2026-12-10T09:19:17Z INFO [edge-lb] GET /catalog/items/4820 200 20ms
+2026-12-10T09:19:17Z INFO [acct-api] GET /static/app.js/8466 200 28ms
+2026-12-10T09:19:47Z INFO [acct-api] GET /catalog/items/1841 200 49ms
+2026-12-10T09:20:01Z INFO [acct-api] GET /static/app.js/6831 200 32ms
+2026-12-10T09:20:12Z INFO [edge-lb] GET /catalog/search/9460 200 40ms
+2026-12-10T09:20:47Z INFO [acct-api] GET /account/profile/2947 200 45ms
+2026-12-10T09:20:55Z INFO [edge-lb] GET /catalog/search/1403 200 50ms
+2026-12-10T09:20:59Z INFO [edge-lb] GET /health/2526 200 17ms
+2026-12-10T09:21:09Z INFO [cart-svc] GET /account/profile/6813 200 40ms
+2026-12-10T09:21:09Z INFO [edge-lb] GET /account/profile/6630 200 14ms
+2026-12-10T09:21:17Z INFO [acct-api] GET /health/1355 200 14ms
+2026-12-10T09:21:20Z INFO [acct-api] GET /health/3679 200 11ms
+2026-12-10T09:21:27Z INFO [cart-svc] GET /catalog/search/5245 200 34ms
+2026-12-10T09:21:31Z INFO [acct-api] GET /static/app.js/7429 200 28ms
+2026-12-10T09:21:36Z INFO [acct-api] GET /account/profile/1843 200 28ms
+2026-12-10T09:21:42Z INFO [acct-api] GET /catalog/search/9935 200 58ms
+2026-12-10T09:21:44Z INFO [cart-svc] GET /static/app.js/5519 200 12ms
+2026-12-10T09:21:59Z INFO [acct-api] GET /static/app.js/6912 200 27ms
+2026-12-10T09:22:12Z INFO [acct-api] GET /catalog/items/5958 200 41ms
+2026-12-10T09:22:21Z INFO [edge-lb] GET /catalog/items/4675 200 31ms
+2026-12-10T09:22:31Z INFO [cart-svc] GET /catalog/search/4828 200 25ms
+2026-12-10T09:22:41Z INFO [acct-api] GET /static/app.js/1701 200 29ms
+2026-12-10T09:22:58Z INFO [cart-svc] GET /static/app.js/4869 200 20ms
+2026-12-10T09:22:59Z INFO [cart-svc] GET /static/app.js/9898 200 59ms
+2026-12-10T09:23:01Z INFO [edge-lb] GET /catalog/items/6934 200 27ms
+2026-12-10T09:23:14Z INFO [edge-lb] GET /catalog/items/2959 200 33ms
+2026-12-10T09:23:18Z INFO [acct-api] GET /static/app.js/5366 200 44ms
+2026-12-10T09:23:33Z INFO [cart-svc] GET /health/9134 200 51ms
+2026-12-10T09:24:17Z INFO [acct-api] GET /account/profile/2349 200 29ms
+2026-12-10T09:24:48Z INFO [edge-lb] GET /account/profile/6679 200 49ms
+2026-12-10T09:24:53Z INFO [edge-lb] GET /static/app.js/9785 200 36ms
+2026-12-10T09:25:01Z INFO [acct-api] GET /account/profile/4298 200 35ms
+2026-12-10T09:25:55Z INFO [cart-svc] GET /static/app.js/7302 200 59ms
+2026-12-10T09:26:15Z INFO [acct-api] GET /health/1499 200 54ms
+2026-12-10T09:26:32Z INFO [acct-api] GET /health/9206 200 23ms
+2026-12-10T09:26:44Z INFO [cart-svc] GET /static/app.js/8624 200 31ms
+2026-12-10T09:26:44Z INFO [acct-api] GET /catalog/search/3767 200 49ms
+2026-12-10T09:27:17Z INFO [acct-api] GET /catalog/search/6281 200 31ms
+2026-12-10T09:27:48Z INFO [acct-api] GET /account/profile/9440 200 33ms
+2026-12-10T09:28:04Z INFO [edge-lb] GET /static/app.js/3682 200 51ms
+2026-12-10T09:28:21Z INFO [cart-svc] GET /health/4279 200 58ms
+2026-12-10T09:28:41Z INFO [edge-lb] GET /catalog/search/4952 200 35ms
+2026-12-10T09:29:08Z INFO [acct-api] GET /health/7649 200 31ms
+2026-12-10T09:29:17Z INFO [cart-svc] GET /account/profile/5679 200 48ms
+2026-12-10T09:29:26Z INFO [cart-svc] GET /health/2521 200 58ms
+2026-12-10T09:29:30Z INFO [acct-api] GET /static/app.js/8168 200 9ms
+2026-12-10T09:29:31Z INFO [edge-lb] GET /static/app.js/4376 200 9ms
+2026-12-10T09:29:39Z INFO [edge-lb] GET /health/2922 200 13ms
+2026-12-10T09:29:45Z INFO [cart-svc] GET /account/profile/7640 200 29ms
+2026-12-10T09:30:02Z WARN [session-redis] GET cart:161 took 1700ms (slowlog)
+2026-12-10T09:30:17Z INFO [edge-lb] GET /catalog/items/7933 200 42ms
+2026-12-10T09:30:23Z WARN [session-redis] GET cart:206 took 2200ms (slowlog)
+2026-12-10T09:30:44Z WARN [session-redis] GET cart:386 took 2900ms (slowlog)
+2026-12-10T09:30:46Z INFO [cart-svc] GET /health/2484 200 49ms
+2026-12-10T09:31:02Z ERROR [acct-api] token lookup 673 failed: session-redis timeout
+2026-12-10T09:31:04Z WARN [session-redis] GET cart:292 took 4800ms (slowlog)
+2026-12-10T09:31:04Z ERROR [cart-svc] reading basket 854 from session-redis timed out after 2000ms
+2026-12-10T09:31:10Z INFO [acct-api] GET /static/app.js/2084 200 47ms
+2026-12-10T09:31:23Z WARN [session-redis] GET cart:312 took 2500ms (slowlog)
+2026-12-10T09:31:24Z INFO [edge-lb] GET /static/app.js/1806 200 34ms
+2026-12-10T09:31:27Z ERROR [cart-svc] reading basket 414 from session-redis timed out after 2000ms
+2026-12-10T09:31:41Z WARN [session-redis] GET cart:211 took 1500ms (slowlog)
+2026-12-10T09:31:41Z ERROR [acct-api] token lookup 556 failed: session-redis timeout
+2026-12-10T09:31:53Z ERROR [cart-svc] reading basket 362 from session-redis timed out after 2000ms
+2026-12-10T09:32:01Z WARN [session-redis] GET cart:843 took 3600ms (slowlog)
+2026-12-10T09:32:04Z ERROR [ledger-pg] deadlock detected on report_rollup; transaction 111 rolled back
+2026-12-10T09:32:12Z INFO [edge-lb] GET /catalog/items/5225 200 34ms
+2026-12-10T09:32:16Z ERROR [cart-svc] reading basket 376 from session-redis timed out after 2000ms
+2026-12-10T09:32:23Z INFO [acct-api] GET /account/profile/9669 200 30ms
+2026-12-10T09:32:23Z ERROR [acct-api] token lookup 588 failed: session-redis timeout
+2026-12-10T09:32:24Z WARN [session-redis] GET cart:565 took 5400ms (slowlog)
+2026-12-10T09:32:41Z INFO [edge-lb] GET /account/profile/8511 200 38ms
+2026-12-10T09:32:41Z WARN [session-redis] GET cart:882 took 1500ms (slowlog)
+2026-12-10T09:32:44Z ERROR [cart-svc] reading basket 302 from session-redis timed out after 2000ms
+2026-12-10T09:32:49Z INFO [cart-svc] GET /catalog/search/9524 200 44ms
+2026-12-10T09:32:53Z INFO [acct-api] GET /static/app.js/8009 200 23ms
+2026-12-10T09:33:00Z WARN [session-redis] GET cart:653 took 800ms (slowlog)
+2026-12-10T09:33:00Z ERROR [acct-api] token lookup 624 failed: session-redis timeout
+2026-12-10T09:33:06Z ERROR [cart-svc] reading basket 302 from session-redis timed out after 2000ms
+2026-12-10T09:33:20Z WARN [session-redis] GET cart:893 took 4100ms (slowlog)
+2026-12-10T09:33:24Z INFO [edge-lb] GET /health/9516 200 44ms
+2026-12-10T09:33:34Z ERROR [cart-svc] reading basket 432 from session-redis timed out after 2000ms
+2026-12-10T09:33:41Z WARN [session-redis] GET cart:543 took 5500ms (slowlog)
+2026-12-10T09:33:43Z INFO [cart-svc] GET /static/app.js/6884 200 13ms
+2026-12-10T09:33:43Z ERROR [acct-api] token lookup 607 failed: session-redis timeout
+2026-12-10T09:33:55Z ERROR [cart-svc] reading basket 690 from session-redis timed out after 2000ms
+2026-12-10T09:34:03Z WARN [session-redis] GET cart:479 took 1200ms (slowlog)
+2026-12-10T09:34:04Z ERROR [ledger-pg] deadlock detected on report_rollup; transaction 423 rolled back
+2026-12-10T09:34:08Z INFO [edge-lb] GET /health/1512 200 56ms
+2026-12-10T09:34:24Z WARN [session-redis] GET cart:492 took 4300ms (slowlog)
+2026-12-10T09:34:24Z ERROR [cart-svc] reading basket 617 from session-redis timed out after 2000ms
+2026-12-10T09:34:24Z ERROR [acct-api] token lookup 753 failed: session-redis timeout
+2026-12-10T09:34:44Z WARN [session-redis] GET cart:608 took 4400ms (slowlog)
+2026-12-10T09:34:45Z ERROR [cart-svc] reading basket 570 from session-redis timed out after 2000ms
+2026-12-10T09:35:01Z ERROR [acct-api] token lookup 971 failed: session-redis timeout
+2026-12-10T09:35:03Z WARN [session-redis] GET cart:157 took 4800ms (slowlog)
+2026-12-10T09:35:11Z ERROR [cart-svc] reading basket 482 from session-redis timed out after 2000ms
+2026-12-10T09:35:21Z WARN [session-redis] GET cart:248 took 2200ms (slowlog)
+2026-12-10T09:35:33Z INFO [acct-api] GET /account/profile/1467 200 8ms
+2026-12-10T09:35:39Z ERROR [cart-svc] reading basket 713 from session-redis timed out after 2000ms
+2026-12-10T09:35:41Z ERROR [acct-api] token lookup 846 failed: session-redis timeout
+2026-12-10T09:35:43Z WARN [session-redis] GET cart:558 took 1200ms (slowlog)
+2026-12-10T09:35:47Z INFO [cart-svc] GET /catalog/items/1736 200 49ms
+2026-12-10T09:35:54Z INFO [edge-lb] GET /health/2187 200 17ms
+2026-12-10T09:36:00Z ERROR [cart-svc] reading basket 412 from session-redis timed out after 2000ms
+2026-12-10T09:36:00Z ERROR [ledger-pg] deadlock detected on report_rollup; transaction 452 rolled back
+2026-12-10T09:36:02Z WARN [session-redis] GET cart:392 took 500ms (slowlog)
+2026-12-10T09:36:04Z INFO [edge-lb] GET /account/profile/4090 200 21ms
+2026-12-10T09:36:21Z WARN [session-redis] GET cart:345 took 4900ms (slowlog)
+2026-12-10T09:36:23Z INFO [cart-svc] GET /catalog/search/7604 200 43ms
+2026-12-10T09:36:23Z ERROR [acct-api] token lookup 407 failed: session-redis timeout
+2026-12-10T09:36:26Z INFO [edge-lb] GET /static/app.js/6508 200 51ms
+2026-12-10T09:36:26Z ERROR [cart-svc] reading basket 936 from session-redis timed out after 2000ms
+2026-12-10T09:36:43Z INFO [acct-api] GET /static/app.js/9542 200 36ms
+2026-12-10T09:36:44Z WARN [session-redis] GET cart:530 took 4400ms (slowlog)
+2026-12-10T09:36:53Z ERROR [cart-svc] reading basket 839 from session-redis timed out after 2000ms
+2026-12-10T09:37:04Z WARN [session-redis] GET cart:934 took 1300ms (slowlog)
+2026-12-10T09:37:04Z ERROR [acct-api] token lookup 844 failed: session-redis timeout
+2026-12-10T09:37:09Z INFO [cart-svc] GET /catalog/search/5126 200 10ms
+2026-12-10T09:37:17Z INFO [edge-lb] GET /static/app.js/7796 200 29ms
+2026-12-10T09:37:18Z ERROR [cart-svc] reading basket 524 from session-redis timed out after 2000ms
+2026-12-10T09:37:20Z WARN [session-redis] GET cart:138 took 3000ms (slowlog)
+2026-12-10T09:37:22Z INFO [edge-lb] GET /static/app.js/7636 200 48ms
+2026-12-10T09:37:24Z INFO [cart-svc] GET /catalog/search/5525 200 29ms
+2026-12-10T09:37:28Z INFO [edge-lb] GET /account/profile/3980 200 57ms
+2026-12-10T09:37:40Z WARN [session-redis] GET cart:626 took 4600ms (slowlog)
+2026-12-10T09:37:43Z ERROR [acct-api] token lookup 847 failed: session-redis timeout
+2026-12-10T09:37:44Z ERROR [cart-svc] reading basket 476 from session-redis timed out after 2000ms
+2026-12-10T09:37:53Z INFO [edge-lb] GET /catalog/search/9310 200 33ms
+2026-12-10T09:38:02Z WARN [session-redis] GET cart:414 took 1900ms (slowlog)
+2026-12-10T09:38:03Z ERROR [ledger-pg] deadlock detected on report_rollup; transaction 567 rolled back
+2026-12-10T09:38:07Z ERROR [cart-svc] reading basket 572 from session-redis timed out after 2000ms
+2026-12-10T09:38:12Z INFO [acct-api] GET /static/app.js/4662 200 52ms
+2026-12-10T09:38:21Z WARN [session-redis] GET cart:144 took 500ms (slowlog)
+2026-12-10T09:38:22Z ERROR [acct-api] token lookup 687 failed: session-redis timeout
+2026-12-10T09:38:25Z INFO [cart-svc] GET /account/profile/8410 200 48ms
+2026-12-10T09:38:32Z ERROR [cart-svc] reading basket 770 from session-redis timed out after 2000ms
+2026-12-10T09:38:44Z WARN [session-redis] GET cart:954 took 5000ms (slowlog)
+2026-12-10T09:38:59Z ERROR [cart-svc] reading basket 456 from session-redis timed out after 2000ms
+2026-12-10T09:39:03Z WARN [session-redis] GET cart:874 took 4300ms (slowlog)
+2026-12-10T09:39:04Z ERROR [acct-api] token lookup 625 failed: session-redis timeout
+2026-12-10T09:39:07Z INFO [edge-lb] GET /health/3939 200 32ms
+2026-12-10T09:39:24Z WARN [session-redis] GET cart:588 took 700ms (slowlog)
+2026-12-10T09:39:24Z ERROR [cart-svc] reading basket 113 from session-redis timed out after 2000ms
+2026-12-10T09:39:42Z WARN [session-redis] GET cart:201 took 4500ms (slowlog)
+2026-12-10T09:39:43Z ERROR [acct-api] token lookup 498 failed: session-redis timeout
+2026-12-10T09:39:46Z ERROR [cart-svc] reading basket 688 from session-redis timed out after 2000ms
+2026-12-10T09:40:00Z WARN [session-redis] GET cart:279 took 2200ms (slowlog)
+2026-12-10T09:40:00Z ERROR [ledger-pg] deadlock detected on report_rollup; transaction 712 rolled back
+2026-12-10T09:40:04Z INFO [cart-svc] GET /static/app.js/4384 200 56ms
+2026-12-10T09:40:12Z ERROR [cart-svc] reading basket 556 from session-redis timed out after 2000ms
+2026-12-10T09:40:20Z ERROR [acct-api] token lookup 824 failed: session-redis timeout
+2026-12-10T09:40:24Z WARN [session-redis] GET cart:920 took 4400ms (slowlog)
+2026-12-10T09:40:33Z INFO [cart-svc] GET /static/app.js/8946 200 20ms
+2026-12-10T09:40:35Z INFO [acct-api] GET /catalog/search/9595 200 24ms
+2026-12-10T09:40:37Z ERROR [cart-svc] reading basket 646 from session-redis timed out after 2000ms
+2026-12-10T09:40:44Z WARN [session-redis] GET cart:602 took 1600ms (slowlog)
+2026-12-10T09:40:50Z INFO [edge-lb] GET /static/app.js/2166 200 47ms
+2026-12-10T09:40:52Z INFO [acct-api] GET /account/profile/7374 200 28ms
+2026-12-10T09:41:00Z ERROR [acct-api] token lookup 108 failed: session-redis timeout
+2026-12-10T09:41:01Z WARN [session-redis] GET cart:934 took 3600ms (slowlog)
+2026-12-10T09:41:01Z ERROR [cart-svc] reading basket 527 from session-redis timed out after 2000ms
+2026-12-10T09:41:09Z INFO [acct-api] GET /catalog/search/3197 200 42ms
+2026-12-10T09:41:22Z WARN [session-redis] GET cart:676 took 4300ms (slowlog)
+2026-12-10T09:41:28Z INFO [cart-svc] GET /static/app.js/8693 200 46ms
+2026-12-10T09:41:29Z INFO [acct-api] GET /static/app.js/3754 200 55ms
+2026-12-10T09:41:29Z ERROR [cart-svc] reading basket 901 from session-redis timed out after 2000ms
+2026-12-10T09:41:37Z INFO [acct-api] GET /catalog/search/8058 200 29ms
+2026-12-10T09:41:40Z WARN [session-redis] GET cart:206 took 5800ms (slowlog)
+2026-12-10T09:41:40Z ERROR [acct-api] token lookup 268 failed: session-redis timeout
+2026-12-10T09:41:50Z INFO [cart-svc] GET /static/app.js/7093 200 30ms
+2026-12-10T09:41:51Z INFO [edge-lb] GET /static/app.js/7295 200 19ms
+2026-12-10T09:41:51Z ERROR [cart-svc] reading basket 247 from session-redis timed out after 2000ms
+2026-12-10T09:42:03Z INFO [cart-svc] GET /account/profile/3324 200 29ms
+2026-12-10T09:42:03Z WARN [session-redis] GET cart:470 took 2500ms (slowlog)
+2026-12-10T09:42:03Z ERROR [ledger-pg] deadlock detected on report_rollup; transaction 634 rolled back
+2026-12-10T09:42:10Z INFO [cart-svc] GET /account/profile/6567 200 57ms
+2026-12-10T09:42:19Z ERROR [cart-svc] reading basket 855 from session-redis timed out after 2000ms
+2026-12-10T09:42:21Z ERROR [acct-api] token lookup 623 failed: session-redis timeout
+2026-12-10T09:42:23Z WARN [session-redis] GET cart:328 took 5500ms (slowlog)
+2026-12-10T09:42:27Z INFO [cart-svc] GET /health/1157 200 47ms
+2026-12-10T09:42:28Z INFO [cart-svc] GET /account/profile/6864 200 14ms
+2026-12-10T09:42:29Z INFO [edge-lb] GET /account/profile/6105 200 27ms
+2026-12-10T09:42:36Z INFO [cart-svc] GET /catalog/items/6374 200 51ms
+2026-12-10T09:42:37Z INFO [edge-lb] GET /health/6925 200 22ms
+2026-12-10T09:42:40Z ERROR [cart-svc] reading basket 619 from session-redis timed out after 2000ms
+2026-12-10T09:42:44Z WARN [session-redis] GET cart:529 took 5300ms (slowlog)
+2026-12-10T09:42:48Z INFO [acct-api] GET /account/profile/5303 200 36ms
+2026-12-10T09:43:00Z ERROR [acct-api] token lookup 140 failed: session-redis timeout
+2026-12-10T09:43:01Z INFO [acct-api] GET /static/app.js/3996 200 11ms
+2026-12-10T09:43:02Z WARN [session-redis] GET cart:219 took 1900ms (slowlog)
+2026-12-10T09:43:08Z ERROR [cart-svc] reading basket 324 from session-redis timed out after 2000ms
+2026-12-10T09:43:22Z WARN [session-redis] GET cart:583 took 1300ms (slowlog)
+2026-12-10T09:43:32Z ERROR [cart-svc] reading basket 833 from session-redis timed out after 2000ms
+2026-12-10T09:43:42Z INFO [acct-api] GET /static/app.js/4507 200 26ms
+2026-12-10T09:43:43Z WARN [session-redis] GET cart:944 took 2400ms (slowlog)
+2026-12-10T09:43:44Z ERROR [acct-api] token lookup 926 failed: session-redis timeout
+2026-12-10T09:43:57Z ERROR [cart-svc] reading basket 620 from session-redis timed out after 2000ms
+2026-12-10T09:44:01Z WARN [session-redis] GET cart:166 took 4900ms (slowlog)
+2026-12-10T09:44:02Z ERROR [ledger-pg] deadlock detected on report_rollup; transaction 492 rolled back
+2026-12-10T09:44:12Z INFO [acct-api] GET /health/2207 200 41ms
+2026-12-10T09:44:20Z ERROR [cart-svc] reading basket 188 from session-redis timed out after 2000ms
+2026-12-10T09:44:21Z WARN [session-redis] GET cart:168 took 5500ms (slowlog)
+2026-12-10T09:44:22Z INFO [edge-lb] GET /static/app.js/4495 200 24ms
+2026-12-10T09:44:24Z ERROR [acct-api] token lookup 955 failed: session-redis timeout
+2026-12-10T09:44:40Z INFO [edge-lb] GET /static/app.js/2103 200 18ms
+2026-12-10T09:44:41Z WARN [session-redis] GET cart:863 took 1400ms (slowlog)
+2026-12-10T09:44:49Z ERROR [cart-svc] reading basket 986 from session-redis timed out after 2000ms
+2026-12-10T09:45:04Z INFO [edge-lb] GET /static/app.js/4338 200 47ms
+2026-12-10T09:45:04Z WARN [session-redis] GET cart:528 took 1200ms (slowlog)
+2026-12-10T09:45:04Z ERROR [acct-api] token lookup 123 failed: session-redis timeout
+2026-12-10T09:45:08Z INFO [cart-svc] GET /health/3380 200 31ms
+2026-12-10T09:45:13Z ERROR [cart-svc] reading basket 796 from session-redis timed out after 2000ms
+2026-12-10T09:45:15Z INFO [edge-lb] GET /catalog/search/1709 200 38ms
+2026-12-10T09:45:16Z INFO [acct-api] GET /catalog/items/2741 200 44ms
+2026-12-10T09:45:22Z WARN [session-redis] GET cart:972 took 1200ms (slowlog)
+2026-12-10T09:45:37Z ERROR [cart-svc] reading basket 856 from session-redis timed out after 2000ms
+2026-12-10T09:45:40Z ERROR [acct-api] token lookup 940 failed: session-redis timeout
+2026-12-10T09:45:44Z WARN [session-redis] GET cart:952 took 1100ms (slowlog)
+2026-12-10T09:45:53Z INFO [edge-lb] GET /catalog/items/1136 200 54ms
+2026-12-10T09:45:59Z INFO [cart-svc] GET /account/profile/3811 200 22ms
+2026-12-10T09:46:01Z ERROR [cart-svc] reading basket 959 from session-redis timed out after 2000ms
+2026-12-10T09:46:02Z WARN [session-redis] GET cart:547 took 3500ms (slowlog)
+2026-12-10T09:46:21Z INFO [edge-lb] GET /static/app.js/5026 200 34ms
+2026-12-10T09:46:22Z INFO [acct-api] GET /health/7434 200 56ms
+2026-12-10T09:46:22Z ERROR [acct-api] token lookup 683 failed: session-redis timeout
+2026-12-10T09:46:24Z WARN [session-redis] GET cart:792 took 1400ms (slowlog)
+2026-12-10T09:46:28Z INFO [acct-api] GET /account/profile/6738 200 9ms
+2026-12-10T09:46:28Z ERROR [cart-svc] reading basket 590 from session-redis timed out after 2000ms
+2026-12-10T09:46:41Z WARN [session-redis] GET cart:431 took 3100ms (slowlog)
+2026-12-10T09:46:52Z INFO [acct-api] GET /health/1459 200 22ms
+2026-12-10T09:46:53Z ERROR [cart-svc] reading basket 463 from session-redis timed out after 2000ms
+2026-12-10T09:47:01Z WARN [session-redis] GET cart:833 took 3200ms (slowlog)
+2026-12-10T09:47:16Z ERROR [cart-svc] reading basket 630 from session-redis timed out after 2000ms
+2026-12-10T09:47:21Z WARN [session-redis] GET cart:801 took 4800ms (slowlog)
+2026-12-10T09:47:23Z INFO [acct-api] GET /catalog/items/3158 200 25ms
+2026-12-10T09:47:31Z INFO [cart-svc] GET /account/profile/5206 200 38ms
+2026-12-10T09:47:34Z INFO [edge-lb] GET /static/app.js/4930 200 37ms
+2026-12-10T09:47:39Z INFO [acct-api] GET /account/profile/3659 200 37ms
+2026-12-10T09:47:41Z WARN [session-redis] GET cart:972 took 3900ms (slowlog)
+2026-12-10T09:47:44Z ERROR [cart-svc] reading basket 711 from session-redis timed out after 2000ms
+2026-12-10T09:47:52Z INFO [acct-api] GET /catalog/search/6313 200 45ms
+2026-12-10T09:48:13Z INFO [edge-lb] GET /catalog/search/2993 200 12ms
+2026-12-10T09:48:28Z INFO [edge-lb] GET /catalog/search/1506 200 12ms
+2026-12-10T09:48:51Z INFO [cart-svc] GET /health/6564 200 33ms
+2026-12-10T09:48:57Z INFO [edge-lb] GET /static/app.js/3528 200 20ms
+2026-12-10T09:49:01Z INFO [acct-api] GET /health/1163 200 22ms
+2026-12-10T09:49:21Z INFO [cart-svc] GET /catalog/search/1354 200 42ms
+2026-12-10T09:49:33Z INFO [cart-svc] GET /catalog/items/9421 200 31ms
+2026-12-10T09:49:40Z INFO [edge-lb] GET /catalog/search/1770 200 20ms
+2026-12-10T09:49:51Z INFO [edge-lb] GET /static/app.js/3291 200 13ms
+2026-12-10T09:50:13Z INFO [edge-lb] GET /static/app.js/3636 200 52ms
+2026-12-10T09:50:18Z INFO [edge-lb] GET /health/9068 200 31ms
+2026-12-10T09:50:26Z INFO [cart-svc] GET /catalog/search/8353 200 47ms
+2026-12-10T09:51:05Z INFO [cart-svc] GET /catalog/search/1109 200 57ms
+2026-12-10T09:51:13Z INFO [cart-svc] GET /health/6770 200 19ms
+2026-12-10T09:51:18Z INFO [edge-lb] GET /catalog/search/5123 200 26ms
+2026-12-10T09:51:27Z INFO [cart-svc] GET /catalog/items/3118 200 11ms
+2026-12-10T09:51:32Z INFO [edge-lb] GET /catalog/items/2015 200 38ms
+2026-12-10T09:51:39Z INFO [edge-lb] GET /catalog/search/3218 200 34ms
+2026-12-10T09:51:41Z INFO [acct-api] GET /account/profile/2688 200 58ms
+2026-12-10T09:52:14Z INFO [edge-lb] GET /health/2774 200 24ms
+2026-12-10T09:52:24Z INFO [cart-svc] GET /account/profile/1211 200 18ms
+2026-12-10T09:52:41Z INFO [acct-api] GET /health/2681 200 22ms
+2026-12-10T09:53:07Z INFO [acct-api] GET /health/6074 200 41ms
+2026-12-10T09:53:32Z INFO [acct-api] GET /static/app.js/9217 200 50ms
+2026-12-10T09:53:50Z INFO [acct-api] GET /health/7547 200 8ms
+2026-12-10T09:53:55Z INFO [acct-api] GET /account/profile/7394 200 26ms
+2026-12-10T09:54:08Z INFO [acct-api] GET /health/9056 200 47ms
+2026-12-10T09:54:08Z INFO [edge-lb] GET /account/profile/2131 200 33ms
+2026-12-10T09:54:09Z INFO [acct-api] GET /catalog/search/5509 200 43ms
+2026-12-10T09:54:39Z INFO [cart-svc] GET /static/app.js/9278 200 48ms
+2026-12-10T09:54:42Z INFO [edge-lb] GET /account/profile/3941 200 58ms
+2026-12-10T09:55:53Z INFO [acct-api] GET /catalog/search/2222 200 51ms
+2026-12-10T09:55:55Z INFO [edge-lb] GET /account/profile/7629 200 9ms
+2026-12-10T09:56:03Z INFO [edge-lb] GET /account/profile/6005 200 27ms
+2026-12-10T09:56:09Z INFO [acct-api] GET /static/app.js/1535 200 9ms
+2026-12-10T09:56:13Z INFO [cart-svc] GET /static/app.js/7089 200 31ms
+2026-12-10T09:56:19Z INFO [edge-lb] GET /catalog/search/1361 200 39ms
+2026-12-10T09:56:43Z INFO [edge-lb] GET /catalog/items/3329 200 36ms
+2026-12-10T09:56:48Z INFO [acct-api] GET /static/app.js/1319 200 17ms
+2026-12-10T09:56:52Z INFO [acct-api] GET /catalog/search/1402 200 27ms
+2026-12-10T09:57:15Z INFO [acct-api] GET /catalog/search/7224 200 24ms
+2026-12-10T09:57:17Z INFO [cart-svc] GET /catalog/items/8142 200 9ms
+2026-12-10T09:57:20Z INFO [acct-api] GET /health/2436 200 19ms
+2026-12-10T09:57:31Z INFO [cart-svc] GET /health/7200 200 35ms
+2026-12-10T09:57:40Z INFO [edge-lb] GET /account/profile/1336 200 39ms
+2026-12-10T09:57:42Z INFO [acct-api] GET /static/app.js/6116 200 27ms
+2026-12-10T09:57:49Z INFO [cart-svc] GET /health/7103 200 17ms
+2026-12-10T09:58:13Z INFO [edge-lb] GET /static/app.js/9464 200 53ms
+2026-12-10T09:58:27Z INFO [edge-lb] GET /catalog/items/7025 200 19ms
+2026-12-10T09:58:32Z INFO [edge-lb] GET /static/app.js/4761 200 39ms
+2026-12-10T09:58:41Z INFO [cart-svc] GET /catalog/items/1667 200 51ms
+2026-12-10T09:59:07Z INFO [edge-lb] GET /static/app.js/6077 200 24ms
+2026-12-10T09:59:31Z INFO [edge-lb] GET /health/6163 200 11ms
+2026-12-10T09:59:36Z INFO [cart-svc] GET /catalog/items/5559 200 40ms

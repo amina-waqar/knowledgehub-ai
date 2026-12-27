@@ -1,0 +1,557 @@
+{
+ "dataset": "medium-fresh-s3",
+ "descriptions": "all",
+ "k": 5,
+ "overall": {
+  "investigation/text": {
+   "p3": 0.3063973063973065,
+   "p5": 0.1919191919191919,
+   "returned_precision": 0.4766169154228856,
+   "distinct_precision": 0.48258706467661694,
+   "recall5": 0.304882154882155,
+   "rr": 0.4915824915824916,
+   "instance_hit5": 0.010101010101010102,
+   "entry_recall": 0.2825691965272614,
+   "entry_precision": 0.7384420970422862,
+   "n": 99
+  },
+  "investigation/timed": {
+   "p3": 0.5589225589225586,
+   "p5": 0.42222222222222205,
+   "returned_precision": 0.4635416666666665,
+   "distinct_precision": 0.4749999999999998,
+   "recall5": 0.614309764309764,
+   "rr": 0.8180134680134682,
+   "instance_hit5": 0.797979797979798,
+   "entry_recall": 0.5913254213021725,
+   "entry_precision": 0.8226646113990839,
+   "n": 99
+  },
+  "keyword/text": {
+   "p3": 0.3131313131313131,
+   "p5": 0.2929292929292929,
+   "returned_precision": 0.38157894736842096,
+   "distinct_precision": 0.4342105263157895,
+   "recall5": 0.13468013468013473,
+   "rr": 0.4090909090909091,
+   "instance_hit5": 0.15151515151515152,
+   "entry_recall": 0.12659154526274544,
+   "entry_precision": 0.7091166855224906,
+   "n": 99
+  },
+  "keyword/timed": {
+   "p3": 0.3131313131313131,
+   "p5": 0.2929292929292929,
+   "returned_precision": 0.38157894736842096,
+   "distinct_precision": 0.4342105263157895,
+   "recall5": 0.13468013468013473,
+   "rr": 0.4090909090909091,
+   "instance_hit5": 0.15151515151515152,
+   "entry_recall": 0.12659154526274544,
+   "entry_precision": 0.7091166855224906,
+   "n": 99
+  },
+  "severity/text": {
+   "p3": 0.0,
+   "p5": 0.0,
+   "returned_precision": 0.0,
+   "distinct_precision": 0.0,
+   "recall5": 0.0,
+   "rr": 0.0,
+   "instance_hit5": 0.0,
+   "entry_recall": 0.0,
+   "entry_precision": 0.0,
+   "n": 99
+  },
+  "severity/timed": {
+   "p3": 0.0,
+   "p5": 0.0,
+   "returned_precision": 0.0,
+   "distinct_precision": 0.0,
+   "recall5": 0.0,
+   "rr": 0.0,
+   "instance_hit5": 0.0,
+   "entry_recall": 0.0,
+   "entry_precision": 0.0,
+   "n": 99
+  },
+  "window/timed": {
+   "p3": 0.06060606060606059,
+   "p5": 0.05454545454545456,
+   "returned_precision": 0.05454545454545456,
+   "distinct_precision": 0.05909090909090909,
+   "recall5": 0.09090909090909091,
+   "rr": 0.18181818181818182,
+   "instance_hit5": 0.09090909090909091,
+   "entry_recall": 0.09071528881573905,
+   "entry_precision": 0.28243590342315417,
+   "n": 99
+  }
+ },
+ "by_style": {
+  "investigation/incomplete": {
+   "p3": 0.606060606060606,
+   "p5": 0.45454545454545453,
+   "returned_precision": 0.5373015873015873,
+   "distinct_precision": 0.5460317460317461,
+   "recall5": 0.6553030303030303,
+   "rr": 0.8636363636363636,
+   "instance_hit5": 0.8636363636363636,
+   "entry_recall": 0.641343417541461,
+   "entry_precision": 0.9021647550062722,
+   "n": 22
+  },
+  "investigation/misleading": {
+   "p3": 0.0606060606060606,
+   "p5": 0.07272727272727274,
+   "returned_precision": 0.07272727272727274,
+   "distinct_precision": 0.07272727272727274,
+   "recall5": 0.12424242424242422,
+   "rr": 0.17272727272727273,
+   "instance_hit5": 0.2727272727272727,
+   "entry_recall": 0.09644900322719506,
+   "entry_precision": 0.26302751330057694,
+   "n": 11
+  },
+  "investigation/nontechnical": {
+   "p3": 0.5606060606060607,
+   "p5": 0.42727272727272736,
+   "returned_precision": 0.48333333333333345,
+   "distinct_precision": 0.4880952380952382,
+   "recall5": 0.6181818181818183,
+   "rr": 0.8977272727272727,
+   "instance_hit5": 0.8636363636363636,
+   "entry_recall": 0.5874313511851431,
+   "entry_precision": 0.9062958143681309,
+   "n": 22
+  },
+  "investigation/precise": {
+   "p3": 0.6969696969696968,
+   "p5": 0.5181818181818184,
+   "returned_precision": 0.5181818181818184,
+   "distinct_precision": 0.5424242424242425,
+   "recall5": 0.7484848484848484,
+   "rr": 0.9772727272727273,
+   "instance_hit5": 0.9090909090909091,
+   "entry_recall": 0.7096092971207958,
+   "entry_precision": 0.9139744016504828,
+   "n": 22
+  },
+  "investigation/vague": {
+   "p3": 0.6212121212121211,
+   "p5": 0.4636363636363637,
+   "returned_precision": 0.5174603174603175,
+   "distinct_precision": 0.530952380952381,
+   "recall5": 0.6803030303030302,
+   "rr": 0.8560606060606062,
+   "instance_hit5": 0.8181818181818182,
+   "entry_recall": 0.6743558283987785,
+   "entry_precision": 0.8570186311825041,
+   "n": 22
+  },
+  "keyword/incomplete": {
+   "p3": 0.3181818181818181,
+   "p5": 0.26363636363636367,
+   "returned_precision": 0.32222222222222224,
+   "distinct_precision": 0.4444444444444444,
+   "recall5": 0.16212121212121214,
+   "rr": 0.5454545454545454,
+   "instance_hit5": 0.09090909090909091,
+   "entry_recall": 0.15304662960095972,
+   "entry_precision": 0.7462111222219026,
+   "n": 22
+  },
+  "keyword/misleading": {
+   "p3": 0.0,
+   "p5": 0.0,
+   "returned_precision": 0.0,
+   "distinct_precision": 0.0,
+   "recall5": 0.0,
+   "rr": 0.0,
+   "instance_hit5": 0.0,
+   "entry_recall": 0.0,
+   "entry_precision": 0.0,
+   "n": 11
+  },
+  "keyword/nontechnical": {
+   "p3": 0.15151515151515152,
+   "p5": 0.13636363636363635,
+   "returned_precision": 0.1875,
+   "distinct_precision": 0.23958333333333331,
+   "recall5": 0.0909090909090909,
+   "rr": 0.23863636363636365,
+   "instance_hit5": 0.045454545454545456,
+   "entry_recall": 0.08181356186217516,
+   "entry_precision": 0.5439137134052389,
+   "n": 22
+  },
+  "keyword/precise": {
+   "p3": 0.6666666666666666,
+   "p5": 0.6363636363636364,
+   "returned_precision": 0.7,
+   "distinct_precision": 0.7416666666666666,
+   "recall5": 0.2545454545454545,
+   "rr": 0.7727272727272727,
+   "instance_hit5": 0.4090909090909091,
+   "entry_recall": 0.2364666342608862,
+   "entry_precision": 0.9956150378128754,
+   "n": 22
+  },
+  "keyword/vague": {
+   "p3": 0.2727272727272727,
+   "p5": 0.2818181818181818,
+   "returned_precision": 0.3875,
+   "distinct_precision": 0.39583333333333337,
+   "recall5": 0.09848484848484848,
+   "rr": 0.2840909090909091,
+   "instance_hit5": 0.13636363636363635,
+   "entry_recall": 0.09833512795833341,
+   "entry_precision": 0.5376923076923077,
+   "n": 22
+  }
+ },
+ "strength": {
+  "timed": {
+   "insufficient": {
+    "partial": 8
+   },
+   "sufficient": {
+    "partial": 73,
+    "strong": 8
+   },
+   "partial": {
+    "partial": 9
+   },
+   "ambiguous": {
+    "none": 3,
+    "partial": 6
+   }
+  },
+  "text": {
+   "insufficient": {
+    "none": 5,
+    "partial": 3
+   },
+   "sufficient": {
+    "none": 28,
+    "partial": 53
+   },
+   "partial": {
+    "partial": 9
+   },
+   "ambiguous": {
+    "none": 4,
+    "partial": 5
+   }
+  }
+ },
+ "failures": [
+  [
+   "inc-002",
+   "cache_latency",
+   "misleading",
+   "partial",
+   [
+    "slow_query",
+    "pool_exhausted",
+    "bg_db_1",
+    "db_conn_limit",
+    "fatal_cron"
+   ]
+  ],
+  [
+   "inc-003",
+   "auth_failures",
+   "misleading",
+   "partial",
+   [
+    "bg_auth_0",
+    "pool_queue",
+    "orders_slow",
+    "deploy_marker",
+    "pool_exhausted"
+   ]
+  ],
+  [
+   "inc-004",
+   "pool_exhaustion",
+   "misleading",
+   "partial",
+   [
+    "gw_500_orders",
+    "npe_mapper",
+    "cert_warn",
+    "tls_expired",
+    "gw_504_orders"
+   ]
+  ],
+  [
+   "inc-005",
+   "deployment_regression",
+   "incomplete",
+   "partial",
+   [
+    "npe_mapper",
+    "orders_slow",
+    "pool_exhausted",
+    "pool_queue",
+    "bg_orders_2"
+   ]
+  ],
+  [
+   "inc-005",
+   "deployment_regression",
+   "misleading",
+   "partial",
+   [
+    "slow_query",
+    "npe_mapper",
+    "pool_exhausted",
+    "pool_queue",
+    "db_conn_limit"
+   ]
+  ],
+  [
+   "inc-006",
+   "upstream_partial",
+   "incomplete",
+   "partial",
+   [
+    "payment_failed",
+    "upstream_502",
+    "upstream_429",
+    "npe_mapper",
+    "bg_pay_2"
+   ]
+  ],
+  [
+   "inc-006",
+   "upstream_partial",
+   "misleading",
+   "partial",
+   [
+    "payment_failed",
+    "upstream_502",
+    "login_failed",
+    "sec_password",
+    "bg_auth_1"
+   ]
+  ],
+  [
+   "inc-006",
+   "upstream_partial",
+   "nontechnical",
+   "partial",
+   [
+    "payment_failed",
+    "upstream_502",
+    "npe_mapper",
+    "gw_500_orders",
+    "upstream_429"
+   ]
+  ],
+  [
+   "inc-007",
+   "upstream_failure",
+   "misleading",
+   "partial",
+   [
+    "bg_gw_2",
+    "bg_db_2",
+    "gw_504_orders",
+    "gw_500_orders",
+    "sec_injection0"
+   ]
+  ],
+  [
+   "inc-008",
+   "cert_expiry",
+   "misleading",
+   "partial",
+   [
+    "orders_slow",
+    "pool_queue",
+    "deploy_marker",
+    "npe_mapper",
+    "pool_exhausted"
+   ]
+  ],
+  [
+   "inc-008",
+   "cert_expiry",
+   "nontechnical",
+   "partial",
+   [
+    "upstream_502",
+    "tls_expired",
+    "upstream_429",
+    "gw_500_orders",
+    "payment_failed"
+   ]
+  ],
+  [
+   "inc-008",
+   "cert_expiry",
+   "vague",
+   "partial",
+   [
+    "upstream_429",
+    "pool_queue",
+    "upstream_502",
+    "gw_500_orders",
+    "orders_slow"
+   ]
+  ],
+  [
+   "inc-009",
+   "ambiguous",
+   "incomplete",
+   "none",
+   []
+  ],
+  [
+   "inc-009",
+   "ambiguous",
+   "misleading",
+   "partial",
+   [
+    "upstream_502",
+    "payment_failed",
+    "bg_pay_2",
+    "bg_pay_0",
+    "upstream_429"
+   ]
+  ],
+  [
+   "inc-009",
+   "ambiguous",
+   "nontechnical",
+   "none",
+   []
+  ],
+  [
+   "inc-009",
+   "ambiguous",
+   "vague",
+   "none",
+   []
+  ],
+  [
+   "inc-010",
+   "resource_exhaustion",
+   "incomplete",
+   "partial",
+   [
+    "worker_oom",
+    "bg_worker_1",
+    "bg_worker_1",
+    "bg_worker_1",
+    "tls_expired"
+   ]
+  ],
+  [
+   "inc-010",
+   "resource_exhaustion",
+   "incomplete",
+   "partial",
+   [
+    "worker_oom",
+    "bg_worker_1",
+    "bg_worker_1",
+    "tls_expired",
+    "bg_worker_2"
+   ]
+  ],
+  [
+   "inc-010",
+   "resource_exhaustion",
+   "misleading",
+   "strong",
+   [
+    "sec_injection0",
+    "gw_429_login",
+    "gw_401_login",
+    "account_locked",
+    "worker_oom"
+   ]
+  ],
+  [
+   "inc-010",
+   "resource_exhaustion",
+   "nontechnical",
+   "partial",
+   [
+    "worker_oom",
+    "bg_worker_1",
+    "bg_worker_1",
+    "tls_expired",
+    "bg_worker_2"
+   ]
+  ],
+  [
+   "inc-010",
+   "resource_exhaustion",
+   "nontechnical",
+   "partial",
+   [
+    "worker_oom",
+    "tls_expired",
+    "bg_worker_1",
+    "bg_worker_1",
+    "upstream_502"
+   ]
+  ],
+  [
+   "inc-010",
+   "resource_exhaustion",
+   "vague",
+   "partial",
+   [
+    "bg_worker_1",
+    "bg_worker_1",
+    "worker_oom",
+    "bg_worker_1",
+    "tls_expired"
+   ]
+  ],
+  [
+   "inc-011",
+   "cache_latency",
+   "misleading",
+   "partial",
+   [
+    "slow_query",
+    "bg_db_1",
+    "pool_exhausted",
+    "db_conn_limit",
+    "sec_injection0"
+   ]
+  ],
+  [
+   "inc-012",
+   "upstream_failure",
+   "misleading",
+   "strong",
+   [
+    "gw_500_orders",
+    "gw_504_orders",
+    "bg_db_2",
+    "bg_gw_2",
+    "img_resize_fail"
+   ]
+  ],
+  [
+   "inc-012",
+   "upstream_failure",
+   "nontechnical",
+   "partial",
+   [
+    "upstream_502",
+    "npe_mapper",
+    "upstream_429",
+    "gw_500_orders",
+    "tls_auth"
+   ]
+  ]
+ ]
+}

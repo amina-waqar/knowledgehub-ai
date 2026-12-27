@@ -71,3 +71,41 @@ sources, a per-claim support check, and comparison across models.
 - Opening a large log is limited by the summary query (about 87 ms for 50,000 entries, after a first request of about 200 ms); the table is shown before it. The summary is a backend matter.
 - Static assets are served without compression or cache headers by the application itself. A hosted deployment may add them in front; this was not checked or changed.
 - A reload asks for the workspace list before the incident list, because the list needs the workspace. Starting both together would save about 25 ms and needs a retry for a stale remembered workspace.
+
+## From Milestone 1 (investigation engine)
+
+- E-mail addresses and IP addresses are not redacted by log ingestion (only
+  credentials are); they appear in example messages and evidence.
+- Plain-word identifiers (user names, carrier names) split message groups.
+- One correlation id per entry; a side table is the smallest fix if needed.
+- Competing explanations are reported only from a small hand-written rule list; misleading descriptions (wrong component) remain weak (fresh-set P@5 0.07).
+- Before an external beta: mask e-mail/IP addresses and usernames, decide retention, review what goes to a hosted model.
+- A 3B local model ignores the citation instruction; measure a stronger model before relying on citations.
+- Descriptions that name the wrong component or none give weak results; ask for
+  a start time and service, or let the AI question refine the search.
+- Template hash collisions across files are not detected.
+- Backfill (`scripts/backfill_log_templates.py`) has only run on temporary
+  databases; run it with `--database-url` on a copy first.
+- Ingestion is 25-27% slower on SQLite at 10k and 100k entries (measured, synthetic); no measurable difference on PostgreSQL. Template computation is about 65-75 microseconds per entry.
+- Next product milestone: guided incident intake (ask for symptom, start time, affected service in plain words), a timeline view, saving a conclusion with the evidence it cites, and a first-run walkthrough.
+- A cache of per-workspace template statistics would be needed beyond a few
+  million entries.
+
+---
+
+## Second cycle additions
+
+| Item | Status |
+|---|---|
+| Rotate the administrator credentials exposed earlier; new `SECRET_KEY` | **Deployment blocker**, not done by the application. |
+| Email verification, password recovery | Designed in `docs/authentication.md`; needs a mail provider and approval. |
+| Refresh tokens and session revocation | Designed, not built; needs a table and a cookie decision. |
+| Shared rate-limit store for multi-worker deployments | Not built; the in-memory limiter is per process. |
+| Citation support is a word-overlap heuristic | An entailment or second-model check would be better; both cost more than they earn at this size. |
+| Raw log entries are not pseudonymised on the explorer page | Needs a role-based decision. |
+| Stored logs still contain emails, addresses and usernames | A backfill/redaction script, with approval, if the policy requires it. |
+| Weak-seed expansion (strict xfail in `tests/test_manual_defects.py`) | Hypothesis recorded; not changed after the frozen set was scored. |
+| Service coverage not improved on unseen data (+0.004) | Open. |
+| Misleading descriptions regressed on one development set | Open. |
+| Default model not changed; qwen2.5:7b and phi4-mini installed locally for comparison | The decision needs a larger independent question set. |
+| No independent adversarial testing of the new surfaces | Still wanted: signup, invitations, the re-authentication dialog, pseudonym bypasses. |
