@@ -20,7 +20,7 @@ The public demo contains sample data and is intended for portfolio and recruiter
 
 ## Application Preview
 
-![LogLens AI Login](docs/images/loglens-login.png)
+![LogLens AI Sign-in Interface](docs/images/loglens-login.png)
 
 ## The Problem
 
