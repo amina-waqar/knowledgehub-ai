@@ -1,254 +1,130 @@
+# LogLens AI
+
+**Evidence-driven incident investigation for software systems.**
+
+LogLens AI helps developers investigate technical incidents without manually searching through fragmented logs, runbooks and technical documentation.
+
+The platform analyzes operational evidence to identify failure patterns, surface potential root causes and provide actionable troubleshooting guidance. Investigation findings are supported by source evidence, with uncertainty communicated when the available information is insufficient.
+
 ## Live Demo
 
-[Try LogLens AI](https://loglens-ai-x44s.onrender.com/)
-
-### Demo Accounts
+[Explore LogLens AI](https://loglens-ai-x44s.onrender.com/)
 
 | Role | Username | Password |
 |---|---|---|
 | Standard User | `loglens_test` | `TestPassword123!` |
 
-The demo environment contains sample data and is intended for portfolio and recruiter testing. The standard user account can browse incidents and ask questions; administrator access is not shared publicly.
+The public demo contains sample data and is intended for portfolio and recruiter evaluation. Administrative access is not publicly available.
 
-**Note:** The demo is hosted on Render's free tier, so the first load may take up to a minute if the service has been inactive.
----
+**Note:** The demo is hosted on Render's free tier and may require additional time to start after inactivity. The deployed version may not include the latest development features described below.
 
 ## Application Preview
 
 ![LogLens AI Login](docs/images/loglens-login.png)
 
-> LogLens AI login interface. Additional application screenshots are included below.
-
----
-
 ## The Problem
 
-When a technical incident occurs, engineers may need to search across logs, runbooks, documentation, and previous incident information to understand what happened.
+Investigating software failures often requires engineers to search thousands of log records, identify relationships between service failures and consult technical documentation.
 
-That information can be spread across multiple files and difficult to search quickly.
+Traditional keyword search can help locate individual errors, but it does not necessarily explain how failures are related or which evidence is most relevant.
 
-I built LogLens to explore how semantic search and retrieval-augmented generation (RAG) can make technical knowledge easier to find and use during an investigation.
+LogLens brings these investigation workflows into a single platform, helping users move from fragmented operational data toward structured, evidence-backed findings.
 
----
+## Core Capabilities
 
-## What LogLens Does
-
-LogLens currently supports:
-
-- Uploading and processing technical documents
-- Organizing technical information in structured storage
-- Searching documents using semantic similarity
-- Asking incident-related questions using RAG
-- Retrieving relevant context before generating an AI-assisted response
-- Showing the sources supporting generated answers
-- Managing incident information through REST APIs
-- Authenticating users and controlling access
-- Separating standard-user and administrator functionality
-- Collecting feedback on generated answers
-- Tracking questions and analyzing system usage
-
----
+| Capability | Description |
+|---|---|
+| Incident Investigation | Identify potential root causes, affected services and relationships between failures. |
+| Intelligent Log Processing | Parse, index and group related log events across structured and unstructured formats. |
+| Hybrid Retrieval | Combine semantic and lexical search to retrieve relevant logs and technical documentation. |
+| Investigation Orchestration | Analyze failure patterns, temporal relationships and competing explanations through multi-stage investigation workflows. |
+| Evidence-Backed Guidance | Present supporting log records, relevant runbook guidance and recommended next steps. |
+| Contextual Follow-ups | Explore investigation findings through natural-language questions. |
+| Secure Workspaces | Manage incidents, documents and investigation history within isolated, authenticated workspaces. |
+| Feedback and Analytics | Collect investigation feedback and monitor application usage. |
 
 ## How It Works
 
-The core workflow is:
+1. Upload system logs, runbooks and technical documentation.
+2. Create an incident and describe the observed problem.
+3. LogLens retrieves and analyzes relevant operational evidence.
+4. Review potential causes, supporting evidence and troubleshooting guidance.
+5. Ask follow-up questions to investigate specific findings.
 
-```text
-Technical Documents
-        |
-        v
-Document Ingestion
-        |
-        v
-Processing + Storage
-        |
-        +------------------+
-        |                  |
-        v                  v
- Structured Data     Vector Embeddings
-                           |
-                           v
-                     Semantic Search
-                           |
-                           v
-                    Relevant Context
-                           |
-                           v
-                       RAG Q&A
-                           |
-                           v
-                  Answer + Sources
-                           |
-                           v
-                     User Feedback
+### Investigation Pipeline
+
+```mermaid
+flowchart TD
+    A[System Logs] --> C[Ingestion and Processing]
+    B[Runbooks and Documentation] --> C
+    C --> D[Structured Storage and Vector Embeddings]
+    E[Incident Description or Question] --> F[Query Interpretation]
+    D --> G[Hybrid Evidence Retrieval]
+    F --> G
+    G --> H[Multi-Stage Investigation]
+    H --> I[Evidence Ranking and Grounding Checks]
+    I --> J[Investigation Findings]
+    J --> K[Supporting Evidence and Next Steps]
+    K --> L[Contextual Follow-up]
+    L --> F
 ```
 
-When a user asks a question about an incident, LogLens retrieves relevant information from the available technical knowledge first. That context is then used to support the generated response.
+LogLens combines retrieval-augmented generation techniques with deterministic investigation orchestration. Rather than relying entirely on a language model, the system evaluates operational evidence, ranks potential explanations and communicates uncertainty.
 
-The goal is to make the answer traceable back to the information used during the investigation rather than relying only on an LLM's general knowledge.
+Local language models have also been evaluated for query interpretation and investigation assistance. Model-assisted query interpretation remains optional.
 
----
+## Engineering and Performance
 
-## System Architecture
+Development has focused on investigation quality, retrieval effectiveness, scalability and application reliability.
 
-```text
-                         LogLens AI
-                             |
-                             v
-                   React + TypeScript
-                         Frontend
-                             |
-                             v
-                         REST API
-                             |
-                             v
-                      FastAPI Backend
-                             |
-              +--------------+--------------+
-              |              |              |
-              v              v              v
-        Authentication   Incident Data   Documents
-                                             |
-                                             v
-                                    Document Processing
-                                             |
-                                             v
-                                         Embeddings
-                                             |
-                                             v
-                                      Semantic Search
-                                             |
-                                             v
-                                    Retrieved Context
-                                             |
-                                             v
-                                          RAG Q&A
-                                             |
-                                             v
-                                  Answer + Source Context
-                                             |
-                                             v
-                                      User Feedback
-```
-
----
-
-## Tech Stack
-
-| Area | Technologies |
+| Metric | Result |
 |---|---|
-| **Frontend** | React, TypeScript, Vite, CSS |
-| **Backend** | Python, FastAPI, REST APIs, SQLAlchemy, Uvicorn |
-| **AI / Retrieval** | RAG, Sentence Transformers, Vector Embeddings, Semantic Search, LLM Integration |
-| **Data** | SQLite, PostgreSQL / pgvector support |
-| **Development** | Docker, Docker Compose, Git, GitHub |
-| **Configuration** | Environment-based configuration |
+| Evidence Recall@10 | 26% to 80% |
+| Top-ranked root-cause identification | 3/26 to 20/26 scenarios |
+| PostgreSQL scalability | 500,000 log records |
+| Investigation latency at 500,000 records | 840 ms warm median |
+| PostgreSQL backend tests | 1,726 passed |
+| SQLite backend tests | 1,381 passed |
+| Frontend unit tests | 156 passed |
 
----
+Accuracy results are based on internally authored synthetic evaluation scenarios, not independent or real-world validation. Performance results were measured in controlled local environments.
 
-## AI Investigation
+## Technology Stack
 
-A user can select an incident and ask a question about what may have happened.
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite, CSS |
+| Backend | Python, FastAPI, REST APIs, SQLAlchemy |
+| AI and Retrieval | Hybrid RAG, Sentence Transformers, Vector Embeddings, Semantic and Lexical Search |
+| Investigation Engine | Deterministic Orchestration, Evidence Ranking, Grounding Checks |
+| Model Evaluation | Ollama |
+| Database | PostgreSQL, pgvector, SQLite |
+| Authentication | JWT, Refresh Token Rotation, Workspace-Based Access Control |
+| Testing | Pytest, Vitest, Playwright |
+| Infrastructure | Docker, Docker Compose, Alembic |
 
-```text
-User Question
-      |
-      v
-Semantic Retrieval
-      |
-      v
-Relevant Document Chunks
-      |
-      v
-Context + Question
-      |
-      v
-LLM
-      |
-      v
-Grounded Response
-      |
-      v
-Sources + Feedback
-```
+## Security and Reliability
 
-LogLens also surfaces the retrieved sources alongside the response so users can see what technical information contributed to the answer.
+The application includes:
 
----
+- Workspace-level data isolation and authorization.
+- Email verification and password recovery.
+- Refresh token rotation and session revocation.
+- Secure configuration and database migrations.
+- Grounding checks and prompt injection defenses.
+- Automated backend, frontend and browser testing.
 
-## Authentication and Access Control
-
-LogLens includes authentication and role-based functionality.
-
-**Standard users can:**
-
-- View incidents
-- Investigate incidents with AI
-- Browse the available knowledge base
-- Review supporting sources
-- Submit feedback
-
-**Administrators can additionally:**
-
-- Upload technical documents
-- Add information to the knowledge base
-
-The public demo account is intentionally configured as a standard user.
-
----
-
-## Knowledge Base
-
-Uploaded technical documents move through a retrieval pipeline:
-
-```text
-Document
-   |
-   v
-Content Extraction
-   |
-   v
-Chunking
-   |
-   v
-Embedding
-   |
-   v
-Storage
-   |
-   v
-Semantic Retrieval
-```
-
-When an incident question is submitted, LogLens searches this processed knowledge for relevant context before generating the response.
-
----
-
-## Feedback and Analytics
-
-I also wanted LogLens to capture what happens *after* an AI answer is generated.
-
-Users can mark responses as **Helpful** or **Not Helpful**, and LogLens stores that feedback alongside investigation activity.
-
-The analytics interface tracks information including:
-
-- Total questions
-- Feedback responses
-- Helpful response rate
-- Knowledge-base document counts
-- Document chunks
-- Recent questions
-
-This gives the application a basic feedback loop instead of treating generation as the end of the workflow.
-
----
+Investigation findings are presented as potential explanations rather than guaranteed diagnoses. The system can abstain from providing a diagnosis when supporting evidence is insufficient.
 
 ## Running Locally
+
+<details>
+<summary>Local development setup</summary>
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/waqara1-ui/knowledgehub-ai.git
+git clone https://github.com/amina-waqar/knowledgehub-ai.git
 cd knowledgehub-ai
 ```
 
@@ -281,15 +157,12 @@ cd frontend
 npm install
 ```
 
-### 5. Configure local development
+### 5. Configure the application
 
-Create:
+Configure the backend environment variables for database access,
+authentication and local development.
 
-```text
-frontend/.env.local
-```
-
-Add:
+Create `frontend/.env.local`:
 
 ```env
 VITE_API_URL=http://localhost:8000
@@ -297,18 +170,21 @@ VITE_API_URL=http://localhost:8000
 
 ### 6. Start the backend
 
-From the project root, apply database migrations first. The app refuses to start
-against a database that is not up to date. Run this again whenever you pull new
-migrations:
+From the project root:
 
 ```bash
 python migrate.py
 uvicorn main:app --reload --port 8000
 ```
 
-An existing database created by an older version of LogLens is detected and
-adopted without changing its data. In Docker, `migrate.py` runs automatically
-before the server starts.
+### 7. Start the frontend
+
+In a separate terminal:
+
+```bash
+cd frontend
+npm run dev
+```
 
 ### Running tests
 
@@ -317,80 +193,35 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-### 7. Start the frontend
-
-In another terminal:
-
-```bash
-cd frontend
-npm run dev
-```
-
----
-
-## Production Build
-
-Build the React frontend with:
+### Production frontend build
 
 ```bash
 cd frontend
 npm run build
 ```
 
-The production frontend is generated in:
+The compiled frontend is generated in `frontend/dist`
+and can be served through FastAPI.
 
-```text
-frontend/dist
-```
+</details>
 
-FastAPI serves the compiled frontend so the UI and API can run together as a single application.
+## Project Status
 
----
+LogLens AI is under active development and is being prepared for controlled private beta testing.
 
-## Project Structure
+The current development version has undergone automated testing, synthetic investigation evaluations, PostgreSQL scalability benchmarks and containerized deployment verification.
 
-```text
-knowledgehub-ai/
-|
-├── frontend/
-|   ├── src/
-|   └── dist/
-|
-├── sample_data/
-├── uploaded_files/
-|
-├── main.py
-├── database.py
-├── models.py
-├── llm.py
-├── config.py
-|
-├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
-└── README.md
-```
+Independent evaluation and supervised usability testing are planned to assess investigation accuracy, usability and real-world effectiveness.
 
----
+The upcoming beta is restricted to synthetic, non-confidential data.
 
-## Why I Built LogLens
+## Author
 
-I wanted to build something that went beyond connecting an LLM to a simple interface.
+**Amina Waqar**
 
-LogLens gave me a way to work through the full application flow: building the frontend, designing APIs, structuring application data, implementing authentication, processing documents, experimenting with semantic retrieval and RAG, and connecting those pieces into one usable system.
-
-It has also given me a way to explore a question I care about when building AI applications:
-
-> **How do you make generated answers more useful when users need information grounded in their own data?**
-
-LogLens is still evolving, and I plan to continue improving the retrieval, evaluation, and overall investigation experience.
-
----
-
-## About Me
-
-**Amina Waqar**  
-Computer Science, Intelligent Systems Specialization  
+Computer Science | Intelligent Systems Specialization  
 University of California, Irvine
 
-[LinkedIn](https://www.linkedin.com/in/amina-waqar-232b79376/) | [GitHub](https://github.com/waqara1-ui) | [Portfolio](https://waqara1-ui.github.io/)
+[LinkedIn](https://www.linkedin.com/in/amina-waqar/) |
+[GitHub](https://github.com/waqara1-ui) |
+[Portfolio](https://waqara1-ui.github.io/)
