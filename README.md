@@ -14,9 +14,9 @@ The platform analyzes operational evidence to identify failure patterns, surface
 |---|---|---|
 | Standard User | `loglens_test` | `TestPassword123!` |
 
-The public demo contains sample data and is intended for portfolio and recruiter evaluation. Administrative access is not publicly available.
+The public demo contains sample data so administrative access is not publicly available yet.
 
-**Note:** The demo is hosted on Render's free tier and may require additional time to start after inactivity. The deployed version may not include the latest development features described below.
+**Note:** The demo is hosted on Render's free tier and it may require additional time to start after inactivity. The deployed version may not include the latest development features described below.
 
 ## Application Preview
 
